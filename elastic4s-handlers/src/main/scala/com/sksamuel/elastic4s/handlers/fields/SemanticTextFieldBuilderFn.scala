@@ -1,6 +1,6 @@
 package com.sksamuel.elastic4s.handlers.fields
 
-import com.sksamuel.elastic4s.fields.{ChunkingSettings, SemanticTextField}
+import com.sksamuel.elastic4s.fields.{ChunkingSettings, SemanticTextField, SemanticTextIndexOptions}
 import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
 
 object SemanticTextFieldBuilderFn {
@@ -17,11 +17,17 @@ object SemanticTextFieldBuilderFn {
         )
     }
 
+  private def getIndexOptions(values: Map[String, Any]): SemanticTextIndexOptions = SemanticTextIndexOptions(
+    values.get("dense_vector").map(_.asInstanceOf[Map[String, Any]]).map(DenseVectorFieldBuilderFn.getIndexOptions),
+    values.get("sparse_vector").map(_.asInstanceOf[Map[String, Any]]).map(SparseVectorFieldBuilderFn.getIndexOptions)
+  )
+
   def toField(name: String, values: Map[String, Any]): SemanticTextField = SemanticTextField(
     name,
     values.get("inference_id").map(_.asInstanceOf[String]).get,
     values.get("search_inference_id").map(_.asInstanceOf[String]),
-    values.get("chunking_settings").map(_.asInstanceOf[Map[String, Any]]).map(getChunkingSettings)
+    values.get("chunking_settings").map(_.asInstanceOf[Map[String, Any]]).map(getChunkingSettings),
+    values.get("index_options").map(_.asInstanceOf[Map[String, Any]]).map(getIndexOptions)
   )
 
   def build(field: SemanticTextField): XContentBuilder = {
@@ -41,6 +47,20 @@ object SemanticTextFieldBuilderFn {
         case "sentence" =>
           chunkingSettings.maxChunkSize.foreach(builder.field("max_chunk_size", _))
           chunkingSettings.sentenceOverlap.foreach(builder.field("sentence_overlap", _))
+      }
+      builder.endObject()
+    }
+    field.indexOptions.foreach { indexOptions =>
+      builder.startObject("index_options")
+      indexOptions.denseVector.foreach { options =>
+        builder.startObject("dense_vector")
+        DenseVectorFieldBuilderFn.writeIndexOptions(builder, options)
+        builder.endObject()
+      }
+      indexOptions.sparseVector.foreach { options =>
+        builder.startObject("sparse_vector")
+        SparseVectorFieldBuilderFn.writeIndexOptions(builder, options)
+        builder.endObject()
       }
       builder.endObject()
     }

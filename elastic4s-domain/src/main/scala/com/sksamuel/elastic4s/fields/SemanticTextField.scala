@@ -19,14 +19,25 @@ object SemanticTextField {
   val `type`: String = "semantic_text"
 }
 
+/** Index options for the underlying vector field of a `semantic_text` field. Set the variant that matches the model's
+  * embedding type, either dense or sparse.
+  */
+case class SemanticTextIndexOptions(
+    denseVector: Option[DenseVectorIndexOptions] = None,
+    sparseVector: Option[SparseVectorIndexOptions] = None
+)
+
 case class SemanticTextField(
     override val name: String,
     inferenceId: String,
     searchInferenceId: Option[String] = None,
-    chunkingSettings: Option[ChunkingSettings] = None
+    chunkingSettings: Option[ChunkingSettings] = None,
+    indexOptions: Option[SemanticTextIndexOptions] = None
 ) extends ElasticField {
   override def `type`: String = SemanticTextField.`type`
 
   def chunkingSettings(chunkingSettings: ChunkingSettings): SemanticTextField =
     copy(chunkingSettings = Some(chunkingSettings))
+  def indexOptions(indexOptions: SemanticTextIndexOptions): SemanticTextField =
+    copy(indexOptions = Some(indexOptions))
 }
