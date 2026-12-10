@@ -33,7 +33,7 @@ object DenseVectorFieldBuilderFn {
   private def getDenseVectorIndexOptionsRescoreVector(values: Map[String, Any]): DenseVectorIndexOptionsRescoreVector =
     DenseVectorIndexOptionsRescoreVector(values.get("oversample").map(_.asInstanceOf[Double].toFloat).get)
 
-  private def getIndexOptions(values: Map[String, Any]): DenseVectorIndexOptions =
+  private[fields] def getIndexOptions(values: Map[String, Any]): DenseVectorIndexOptions =
     values("type").asInstanceOf[String] match {
       case DenseVectorField.Hnsw.name     => DenseVectorIndexOptions(
           DenseVectorField.Hnsw,
@@ -130,6 +130,29 @@ object DenseVectorFieldBuilderFn {
     flatIndexThreshold = values.get("flat_index_threshold").map(_.asInstanceOf[Int])
   )
 
+  private[fields] def writeIndexOptions(builder: XContentBuilder, options: DenseVectorIndexOptions): Unit = {
+    builder.field("type", options.`type`.name)
+    if (Seq(Hnsw, Int8Hnsw, Int4Hnsw, BbqHnsw).contains(options.`type`)) options.m.foreach(builder.field("m", _))
+    if (Seq(Hnsw, Int8Hnsw, Int4Hnsw, BbqHnsw).contains(options.`type`))
+      options.efConstruction.foreach(builder.field("ef_construction", _))
+    if (Seq(Int8Hnsw, Int4Hnsw, Int8Flat, Int4Flat).contains(options.`type`))
+      options.confidenceInterval.foreach(builder.field("confidence_interval", _))
+    if (options.`type` == BbqDisk) {
+      options.clusterSize.foreach(builder.field("cluster_size", _))
+      options.defaultVisitPercentage.foreach(builder.field("default_visit_percentage", _))
+      options.precondition.foreach(builder.field("precondition", _))
+      options.bits.foreach(builder.field("bits", _))
+      options.onDiskRescore.foreach(builder.field("on_disk_rescore", _))
+    }
+    if (Seq(Int8Hnsw, Int4Hnsw, Int8Flat, Int4Flat, BbqHnsw, BbqFlat, BbqDisk).contains(options.`type`)) {
+      options.rescoreVector.foreach { rescoreVector =>
+        builder.startObject("rescore_vector")
+        builder.field("oversample", rescoreVector.oversample)
+        builder.endObject()
+      }
+    }
+  }
+
   def build(field: DenseVectorField): XContentBuilder = {
     val builder = XContentFactory.jsonBuilder()
     builder.field("type", field.`type`)
@@ -140,26 +163,7 @@ object DenseVectorFieldBuilderFn {
       field.similarity.foreach(similarity => builder.field("similarity", similarity.name))
       field.indexOptions.foreach { options =>
         builder.startObject("index_options")
-        builder.field("type", options.`type`.name)
-        if (Seq(Hnsw, Int8Hnsw, Int4Hnsw, BbqHnsw).contains(options.`type`)) options.m.foreach(builder.field("m", _))
-        if (Seq(Hnsw, Int8Hnsw, Int4Hnsw, BbqHnsw).contains(options.`type`))
-          options.efConstruction.foreach(builder.field("ef_construction", _))
-        if (Seq(Int8Hnsw, Int4Hnsw, Int8Flat, Int4Flat).contains(options.`type`))
-          options.confidenceInterval.foreach(builder.field("confidence_interval", _))
-        if (options.`type` == BbqDisk) {
-          options.clusterSize.foreach(builder.field("cluster_size", _))
-          options.defaultVisitPercentage.foreach(builder.field("default_visit_percentage", _))
-          options.precondition.foreach(builder.field("precondition", _))
-          options.bits.foreach(builder.field("bits", _))
-          options.onDiskRescore.foreach(builder.field("on_disk_rescore", _))
-        }
-        if (Seq(Int8Hnsw, Int4Hnsw, Int8Flat, Int4Flat, BbqHnsw, BbqFlat, BbqDisk).contains(options.`type`)) {
-          options.rescoreVector.foreach { rescoreVector =>
-            builder.startObject("rescore_vector")
-            builder.field("oversample", rescoreVector.oversample)
-            builder.endObject()
-          }
-        }
+        writeIndexOptions(builder, options)
         builder.endObject()
       }
     }
