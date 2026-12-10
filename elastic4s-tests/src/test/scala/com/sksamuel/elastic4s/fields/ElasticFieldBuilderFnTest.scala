@@ -316,6 +316,42 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support KeywordField with time_series_dimension and meta" in {
+      val field      = KeywordField("keyword_field", timeSeriesDimension = Some(true), meta = Map("unit" -> "ms"))
+      val jsonString = """{"type":"keyword","time_series_dimension":true,"meta":{"unit":"ms"}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support IpField with time_series_dimension" in {
+      val field      = IpField("ip_field", timeSeriesDimension = Some(true))
+      val jsonString = """{"type":"ip","time_series_dimension":true}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support HistogramField with ignore_malformed" in {
+      val field      = HistogramField("histogram_field").ignoreMalformed(true)
+      val jsonString = """{"type":"histogram","ignore_malformed":true}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support CountedKeywordField" in {
+      val field      = CountedKeywordField("counted_keyword_field").index(false).store(true)
+      val jsonString = """{"type":"counted_keyword","index":false,"store":true}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
     "support ExponentialHistogramField" in {
       val field      = ExponentialHistogramField("exponential_histogram_field")
       val jsonString = """{"type":"exponential_histogram"}"""
