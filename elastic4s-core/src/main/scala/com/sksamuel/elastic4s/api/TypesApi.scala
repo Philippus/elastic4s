@@ -5,6 +5,7 @@ import com.sksamuel.elastic4s.fields.{
   BooleanField,
   ByteField,
   CompletionField,
+  CountedKeywordField,
   DateField,
   DoubleField,
   FloatField,
@@ -30,10 +31,11 @@ import com.sksamuel.elastic4s.requests.script.{Script, ScriptField}
 
 trait TypesApi {
 
-  def keywordField(name: String): KeywordField            = KeywordField(name)
-  def textField(name: String): TextField                  = TextField(name)
-  def wildcardField(name: String): WildcardField          = WildcardField(name)
-  def searchAsYouType(name: String): SearchAsYouTypeField = SearchAsYouTypeField(name)
+  def keywordField(name: String): KeywordField               = KeywordField(name)
+  def countedKeywordField(name: String): CountedKeywordField = CountedKeywordField(name)
+  def textField(name: String): TextField                     = TextField(name)
+  def wildcardField(name: String): WildcardField             = WildcardField(name)
+  def searchAsYouType(name: String): SearchAsYouTypeField    = SearchAsYouTypeField(name)
 
   def byteField(name: String)         = ByteField(name)
   def doubleField(name: String)       = DoubleField(name)

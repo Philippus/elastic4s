@@ -23,7 +23,8 @@ case class KeywordField(
     splitQueriesOnWhitespace: Option[Boolean] = None,
     store: Option[Boolean] = None,
     termVector: Option[String] = None,
-    meta: Map[String, String] = Map.empty
+    meta: Map[String, String] = Map.empty,
+    timeSeriesDimension: Option[Boolean] = None
 ) extends ElasticField {
   override def `type`: String = KeywordField.`type`
 

@@ -11,7 +11,8 @@ object IpFieldBuilderFn {
     values.get("ignore_malformed").map(_.asInstanceOf[Boolean]),
     values.get("index").map(_.asInstanceOf[Boolean]),
     values.get("null_value").map(_.asInstanceOf[String]),
-    values.get("store").map(_.asInstanceOf[Boolean])
+    values.get("store").map(_.asInstanceOf[Boolean]),
+    values.get("time_series_dimension").map(_.asInstanceOf[Boolean])
   )
 
   def build(field: IpField): XContentBuilder = {
@@ -24,6 +25,7 @@ object IpFieldBuilderFn {
     field.index.foreach(builder.field("index", _))
     field.nullValue.foreach(builder.field("null_value", _))
     field.store.foreach(builder.field("store", _))
+    field.timeSeriesDimension.foreach(builder.field("time_series_dimension", _))
     builder.endObject()
   }
 }
