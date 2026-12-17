@@ -430,8 +430,8 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
       ) shouldBe field
     }
     "support CountedKeywordField" in {
-      val field      = CountedKeywordField("counted_keyword_field").index(false)
-      val jsonString = """{"type":"counted_keyword","index":false}"""
+      val field      = CountedKeywordField("counted_keyword_field").index(false).store(true)
+      val jsonString = """{"type":"counted_keyword","index":false,"store":true}"""
       ElasticFieldBuilderFn(field).string shouldBe jsonString
       ElasticFieldBuilderFn.construct(
         field.name,
@@ -498,6 +498,22 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
     "support SearchAsYouTypeField with doc_values" in {
       val field      = SearchAsYouTypeField("search_as_you_type_field", docValues = Some(false))
       val jsonString = """{"type":"search_as_you_type","doc_values":false}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support FlattenedField with mapped sub-fields, passthrough, preserve_leaf_arrays and time_series_dimensions" in {
+      val field      = FlattenedField(
+        "flattened_field",
+        preserveLeafArrays = Some("exact"),
+        passthroughPriority = Some(10),
+        timeSeriesDimensions = Seq("host", "region"),
+        properties = Seq(KeywordField("host"), IpField("addr"))
+      )
+      val jsonString =
+        """{"type":"flattened","preserve_leaf_arrays":"exact","passthrough":{"priority":10},"time_series_dimensions":["host","region"],"properties":{"host":{"type":"keyword"},"addr":{"type":"ip"}}}"""
       ElasticFieldBuilderFn(field).string shouldBe jsonString
       ElasticFieldBuilderFn.construct(
         field.name,
