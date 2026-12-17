@@ -11,7 +11,8 @@ case class ExponentialDecayScore(
     decay: Option[Double] = None,
     weight: Option[Double] = None,
     multiValueMode: Option[MultiValueMode] = None,
-    override val filter: Option[Query] = None
+    override val filter: Option[Query] = None,
+    override val name: Option[String] = None
 ) extends ScoreFunction {
 
   def decay(decay: Double): ExponentialDecayScore                 = copy(decay = decay.some)
@@ -19,4 +20,5 @@ case class ExponentialDecayScore(
   def weight(weight: Double): ExponentialDecayScore               = copy(weight = weight.some)
   def multiValueMode(mode: MultiValueMode): ExponentialDecayScore = copy(multiValueMode = mode.some)
   def filter(filter: Query): ExponentialDecayScore                = copy(filter = filter.some)
+  def name(name: String): ExponentialDecayScore                   = copy(name = name.some)
 }

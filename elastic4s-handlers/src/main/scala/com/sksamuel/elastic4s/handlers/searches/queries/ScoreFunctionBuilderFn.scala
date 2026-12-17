@@ -13,8 +13,8 @@ import com.sksamuel.elastic4s.requests.searches.queries.funcscorer.{
 }
 
 object ScoreFunctionBuilderFn {
-  def apply(func: ScoreFunction): XContentBuilder =
-    func match {
+  def apply(func: ScoreFunction): XContentBuilder = {
+    val builder = func match {
       case r: RandomScoreFunction   => RandomScoreFunctionBuilderFn(r)
       case g: GaussianDecayScore    => GaussianDecayScoreBuilderFn(g)
       case s: ScriptScore           => ScriptScoreBuilderFn(s)
@@ -23,4 +23,7 @@ object ScoreFunctionBuilderFn {
       case w: WeightScore           => WeightBuilderFn(w)
       case l: LinearDecayScore      => LinearDecayScoreBuilderFn(l)
     }
+    func.name.foreach(builder.field("_name", _))
+    builder
+  }
 }

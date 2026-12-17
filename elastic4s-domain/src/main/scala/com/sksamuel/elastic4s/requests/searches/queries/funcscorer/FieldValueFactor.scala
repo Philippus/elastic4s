@@ -8,12 +8,14 @@ case class FieldValueFactor(
     factor: Option[Double] = None,
     modifier: Option[FieldValueFactorFunctionModifier] = None,
     missing: Option[Double] = None,
-    override val filter: Option[Query] = None
+    override val filter: Option[Query] = None,
+    override val name: Option[String] = None
 ) extends ScoreFunction {
   def factor(factor: Double): FieldValueFactor                               = copy(factor = factor.some)
   def missing(missing: Double): FieldValueFactor                             = copy(missing = missing.some)
   def modifier(modifier: FieldValueFactorFunctionModifier): FieldValueFactor = copy(modifier = modifier.some)
   def filter(filter: Query): FieldValueFactor                                = copy(filter = filter.some)
+  def name(name: String): FieldValueFactor                                   = copy(name = name.some)
 
 }
 

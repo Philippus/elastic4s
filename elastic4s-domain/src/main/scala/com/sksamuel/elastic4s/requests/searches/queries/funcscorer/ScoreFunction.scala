@@ -4,4 +4,5 @@ import com.sksamuel.elastic4s.requests.searches.queries.Query
 
 trait ScoreFunction {
   def filter: Option[Query]
+  def name: Option[String] = None
 }
