@@ -13,11 +13,9 @@ case class ReindexRequest(
     filter: Option[Query] = None,
     requestsPerSecond: Option[Float] = None,
     refresh: Option[RefreshPolicy] = None,
-    maxRetries: Option[Int] = None,
     waitForCompletion: Option[Boolean] = None,
     waitForActiveShards: Option[Int] = None,
     timeout: Option[FiniteDuration] = None,
-    retryBackoffInitialTime: Option[FiniteDuration] = None,
     shouldStoreResult: Option[Boolean] = None,
     proceedOnConflicts: Option[Boolean] = None,
     remoteHost: Option[String] = None,
@@ -48,16 +46,11 @@ case class ReindexRequest(
   def requestsPerSecond(requestsPerSecond: Float): ReindexRequest =
     copy(requestsPerSecond = requestsPerSecond.some)
 
-  def maxRetries(maxRetries: Int): ReindexRequest = copy(maxRetries = maxRetries.some)
-
   def waitForActiveShards(count: Int): ReindexRequest =
     copy(waitForActiveShards = count.some)
 
   def waitForCompletion(waitForCompletion: Boolean): ReindexRequest =
     copy(waitForCompletion = waitForCompletion.some)
-
-  def retryBackoffInitialTime(retryBackoffInitialTime: FiniteDuration): ReindexRequest =
-    copy(retryBackoffInitialTime = retryBackoffInitialTime.some)
 
   def maxDocs(maxDocs: Int): ReindexRequest = copy(maxDocs = maxDocs.some)
 
