@@ -392,8 +392,8 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
       ) shouldBe field
     }
     "support CountedKeywordField" in {
-      val field      = CountedKeywordField("counted_keyword_field").index(false).store(true)
-      val jsonString = """{"type":"counted_keyword","index":false,"store":true}"""
+      val field      = CountedKeywordField("counted_keyword_field").index(false)
+      val jsonString = """{"type":"counted_keyword","index":false}"""
       ElasticFieldBuilderFn(field).string shouldBe jsonString
       ElasticFieldBuilderFn.construct(
         field.name,
