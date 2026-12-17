@@ -78,6 +78,7 @@ trait UpdateHandlers {
       request.ifSeqNo.map(_.toString).foreach(params.put("if_seq_no", _))
       request.versionType.foreach(params.put("version_type", _))
       request.waitForActiveShards.foreach(params.put("wait_for_active_shards", _))
+      request.includeSourceOnError.foreach(v => params.put("include_source_on_error", v.toString))
 
       val body   = UpdateBuilderFn(request)
       val entity = HttpEntity(body.string, "application/json")

@@ -257,6 +257,31 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support DenseVectorField with flat_index_threshold and on_disk_merge index options" in {
+      val field      = DenseVectorField(
+        "dense_vector_field",
+        dims = Some(3),
+        indexOptions = Some(DenseVectorIndexOptions(
+          DenseVectorField.BbqDisk,
+          flatIndexThreshold = Some(1000),
+          onDiskMerge = Some(true)
+        ))
+      )
+      val jsonString =
+        """{"type":"dense_vector","dims":3,"index_options":{"type":"bbq_disk","flat_index_threshold":1000,"on_disk_merge":true}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "ignore flat_index_threshold in index options for types that do not support it" in {
+      val field = DenseVectorField(
+        "dense_vector_field",
+        indexOptions = Some(DenseVectorIndexOptions(DenseVectorField.Flat, flatIndexThreshold = Some(1000)))
+      )
+      ElasticFieldBuilderFn(field).string shouldBe """{"type":"dense_vector","index_options":{"type":"flat"}}"""
+    }
     "support RankFeaturesField with positive_score_impact" in {
       val field      = RankFeaturesField("rank_features_field", positiveScoreImpact = Some(false))
       val jsonString = """{"type":"rank_features","positive_score_impact":false}"""
@@ -327,6 +352,42 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support SemanticTextField with `recursive` strategy chunking settings using separator_group" in {
+      val field      =
+        SemanticTextField("semantic_text_field", "my-elser-endpoint")
+          .chunkingSettings(ChunkingSettings.recursive(100, "markdown"))
+      val jsonString =
+        """{"type":"semantic_text","inference_id":"my-elser-endpoint","chunking_settings":{"strategy":"recursive","max_chunk_size":100,"separator_group":"markdown"}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support SemanticTextField with `recursive` strategy chunking settings using separators" in {
+      val field      =
+        SemanticTextField("semantic_text_field", "my-elser-endpoint")
+          .chunkingSettings(ChunkingSettings.recursive(100, List("\n\n", "\n")))
+      val jsonString =
+        """{"type":"semantic_text","inference_id":"my-elser-endpoint","chunking_settings":{"strategy":"recursive","max_chunk_size":100,"separators":["\n\n","\n"]}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support SemanticTextField with an unknown chunking strategy" in {
+      val field      =
+        SemanticTextField("semantic_text_field", "my-elser-endpoint")
+          .chunkingSettings(ChunkingSettings(strategy = "future", maxChunkSize = Some(5)))
+      val jsonString =
+        """{"type":"semantic_text","inference_id":"my-elser-endpoint","chunking_settings":{"strategy":"future","max_chunk_size":5}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
     "support KeywordField with time_series_dimension and meta" in {
       val field      = KeywordField("keyword_field", timeSeriesDimension = Some(true), meta = Map("unit" -> "ms"))
       val jsonString = """{"type":"keyword","time_series_dimension":true,"meta":{"unit":"ms"}}"""
@@ -369,8 +430,8 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
       ) shouldBe field
     }
     "support CountedKeywordField" in {
-      val field      = CountedKeywordField("counted_keyword_field").index(false).store(true)
-      val jsonString = """{"type":"counted_keyword","index":false,"store":true}"""
+      val field      = CountedKeywordField("counted_keyword_field").index(false)
+      val jsonString = """{"type":"counted_keyword","index":false}"""
       ElasticFieldBuilderFn(field).string shouldBe jsonString
       ElasticFieldBuilderFn.construct(
         field.name,
@@ -424,6 +485,24 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         TokenCountField("f", analyzer = Some("standard"), nullValue = Some("0"))
       parse("""{"type":"geo_point","null_value":{"lat":41.12,"lon":-71.34}}""") shouldBe
         GeoPointField("f", nullValue = Some("41.12,-71.34"))
+    }
+    "support RankFeatureField with null_value" in {
+      val field      = RankFeatureField("rank_feature_field", positiveScoreImpact = Some(false), nullValue = Some(1.5F))
+      val jsonString = """{"type":"rank_feature","positive_score_impact":false,"null_value":1.5}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support SearchAsYouTypeField with doc_values" in {
+      val field      = SearchAsYouTypeField("search_as_you_type_field", docValues = Some(false))
+      val jsonString = """{"type":"search_as_you_type","doc_values":false}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
     }
   }
 }
