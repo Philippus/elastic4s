@@ -47,7 +47,11 @@ case class DenseVectorIndexOptions(
     defaultVisitPercentage: Option[Int] = None,
     precondition: Option[Boolean] = None,
     bits: Option[Int] = None,
-    onDiskRescore: Option[Boolean] = None
+    onDiskRescore: Option[Boolean] = None,
+    // Only applies to the hnsw types and bbq_disk. Segments with fewer docs than this skip graph or IVF construction.
+    flatIndexThreshold: Option[Int] = None,
+    // Uses direct I/O during merges where possible (preview since Elasticsearch 9.6).
+    onDiskMerge: Option[Boolean] = None
 )
 
 case class DenseVectorField(
@@ -57,6 +61,7 @@ case class DenseVectorField(
     index: Option[Boolean] = None,
     similarity: Option[Similarity] = None,
     indexOptions: Option[DenseVectorIndexOptions] = None,
+    // Prefer DenseVectorIndexOptions.flatIndexThreshold: Elasticsearch documents this option under index_options.
     flatIndexThreshold: Option[Int] = None
 ) extends ElasticField {
   override def `type`: String = DenseVectorField.`type`
