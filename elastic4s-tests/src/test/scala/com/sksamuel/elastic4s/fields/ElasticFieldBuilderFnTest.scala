@@ -396,5 +396,32 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support SemanticTextField with dense_vector element_type only" in {
+      val field      = SemanticTextField("semantic_text_field", "my-embedding-endpoint").indexOptions(
+        SemanticTextIndexOptions(denseVectorElementType = Some("bfloat16"))
+      )
+      val jsonString =
+        """{"type":"semantic_text","inference_id":"my-embedding-endpoint","index_options":{"dense_vector":{"element_type":"bfloat16"}}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support SemanticTextField with dense_vector type and element_type" in {
+      val field      = SemanticTextField("semantic_text_field", "my-embedding-endpoint").indexOptions(
+        SemanticTextIndexOptions(
+          denseVector = Some(DenseVectorIndexOptions(DenseVectorField.BbqHnsw, m = Some(16))),
+          denseVectorElementType = Some("float")
+        )
+      )
+      val jsonString =
+        """{"type":"semantic_text","inference_id":"my-embedding-endpoint","index_options":{"dense_vector":{"type":"bbq_hnsw","m":16,"element_type":"float"}}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
   }
 }
