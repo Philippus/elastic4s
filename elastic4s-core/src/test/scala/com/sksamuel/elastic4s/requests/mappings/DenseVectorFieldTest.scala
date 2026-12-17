@@ -146,7 +146,7 @@ class DenseVectorFieldTest extends AnyFlatSpec with Matchers with ElasticApi {
       ))
     )
     DenseVectorFieldBuilderFn.build(field).string shouldBe
-      """{"type":"dense_vector","dims":3,"index":true,"index_options":{"type":"bbq_disk","cluster_size":64,"default_visit_percentage":2,"precondition":true,"bits":7,"on_disk_rescore":true,"rescore_vector":{"oversample":1.0}}}"""
+      """{"type":"dense_vector","dims":3,"index":true,"index_options":{"type":"bbq_disk","cluster_size":64,"default_visit_percentage":2.0,"precondition":true,"bits":7,"on_disk_rescore":true,"rescore_vector":{"oversample":1.0}}}"""
 
     ElasticFieldBuilderFn.construct(
       field.name,
