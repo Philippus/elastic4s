@@ -255,6 +255,31 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support DenseVectorField with flat_index_threshold and on_disk_merge index options" in {
+      val field      = DenseVectorField(
+        "dense_vector_field",
+        dims = Some(3),
+        indexOptions = Some(DenseVectorIndexOptions(
+          DenseVectorField.BbqDisk,
+          flatIndexThreshold = Some(1000),
+          onDiskMerge = Some(true)
+        ))
+      )
+      val jsonString =
+        """{"type":"dense_vector","dims":3,"index_options":{"type":"bbq_disk","flat_index_threshold":1000,"on_disk_merge":true}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "ignore flat_index_threshold in index options for types that do not support it" in {
+      val field = DenseVectorField(
+        "dense_vector_field",
+        indexOptions = Some(DenseVectorIndexOptions(DenseVectorField.Flat, flatIndexThreshold = Some(1000)))
+      )
+      ElasticFieldBuilderFn(field).string shouldBe """{"type":"dense_vector","index_options":{"type":"flat"}}"""
+    }
     "support RankFeaturesField with positive_score_impact" in {
       val field      = RankFeaturesField("rank_features_field", positiveScoreImpact = Some(false))
       val jsonString = """{"type":"rank_features","positive_score_impact":false}"""

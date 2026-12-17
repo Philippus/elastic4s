@@ -47,7 +47,9 @@ case class DenseVectorIndexOptions(
     defaultVisitPercentage: Option[Int] = None,
     precondition: Option[Boolean] = None,
     bits: Option[Int] = None,
-    onDiskRescore: Option[Boolean] = None
+    onDiskRescore: Option[Boolean] = None,
+    flatIndexThreshold: Option[Int] = None,
+    onDiskMerge: Option[Boolean] = None
 )
 
 case class DenseVectorField(
