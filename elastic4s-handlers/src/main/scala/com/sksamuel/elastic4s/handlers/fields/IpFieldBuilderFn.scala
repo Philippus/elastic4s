@@ -19,7 +19,6 @@ object IpFieldBuilderFn {
 
     val builder = XContentFactory.jsonBuilder()
     builder.field("type", field.`type`)
-    field.boost.foreach(builder.field("boost", _))
     field.docValues.foreach(builder.field("doc_values", _))
     field.ignoreMalformed.foreach(builder.field("ignore_malformed", _))
     field.index.foreach(builder.field("index", _))
@@ -44,7 +43,6 @@ object IpRangeFieldBuilderFn {
 
     val builder = XContentFactory.jsonBuilder()
     builder.field("type", field.`type`)
-    field.boost.foreach(builder.field("boost", _))
     field.index.foreach(builder.field("index", _))
     field.format.foreach(builder.field("format", _))
     field.coerce.foreach(builder.field("coerce", _))
