@@ -12,17 +12,27 @@ object KnnBuilderFn {
     knn.filter.foreach(filter => builder.rawField("filter", QueryBuilderFn(filter)))
     knn.k.foreach(builder.field("k", _))
     knn.numCandidates.foreach(builder.field("num_candidates", _))
-    knn.queryVectorBuilder match {
-      case Some(qvb) =>
+    (knn.queryVectorBuilder, knn.lookupQueryVectorBuilder) match {
+      case (Some(qvb), _)     =>
         builder.startObject("query_vector_builder")
         builder.startObject("text_embedding")
-        builder.field("model_id", qvb.modelId)
+        qvb.modelId.foreach(builder.field("model_id", _))
         builder.field("model_text", qvb.modelText)
         builder.endObject()
         builder.endObject()
-      case None      =>
+      case (None, Some(lqvb)) =>
+        builder.startObject("query_vector_builder")
+        builder.startObject("lookup")
+        builder.field("id", lqvb.id)
+        builder.field("index", lqvb.index)
+        builder.field("path", lqvb.path)
+        lqvb.routing.foreach(builder.field("routing", _))
+        builder.endObject()
+        builder.endObject()
+      case (None, None)       =>
         builder.array("query_vector", knn.queryVector.toArray)
     }
+    knn.visitPercentage.foreach(builder.field("visit_percentage", _))
     knn.similarity.foreach(builder.field("similarity", _))
     knn.boost.foreach(builder.field("boost", _))
     knn.queryName.foreach(builder.field("_name", _))
