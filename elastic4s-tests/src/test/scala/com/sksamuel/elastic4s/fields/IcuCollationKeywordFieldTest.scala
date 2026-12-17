@@ -39,4 +39,21 @@ class IcuCollationKeywordFieldTest extends AnyFlatSpec with Matchers with Elasti
       JacksonSupport.mapper.readValue[Map[String, Any]](fields.ElasticFieldBuilderFn(field).string)
     ) shouldBe field
   }
+
+  it should "support rules, index options and norms" in {
+    val field = IcuCollationKeywordField(
+      name = "myfield",
+      rules = Some("&a < b"),
+      indexOptions = Some("freqs"),
+      norms = Some(true)
+    )
+
+    fields.ElasticFieldBuilderFn(field).string shouldBe
+      """{"type":"icu_collation_keyword","rules":"&a < b","index_options":"freqs","norms":true}"""
+
+    ElasticFieldBuilderFn.construct(
+      field.name,
+      JacksonSupport.mapper.readValue[Map[String, Any]](fields.ElasticFieldBuilderFn(field).string)
+    ) shouldBe field
+  }
 }
