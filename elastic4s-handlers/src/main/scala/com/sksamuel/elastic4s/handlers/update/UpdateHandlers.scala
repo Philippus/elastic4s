@@ -70,7 +70,6 @@ trait UpdateHandlers {
         FetchSourceContextQueryParameterFn(context).foreach { case (key, value) => params.put(key, value) }
       }
       request.retryOnConflict.foreach(params.put("retry_on_conflict", _))
-      request.parent.foreach(params.put("parent", _))
       request.routing.foreach(params.put("routing", _))
       request.refresh.map(RefreshPolicyHttpValue.apply).foreach(params.put("refresh", _))
       request.version.map(_.toString).foreach(params.put("version", _))
