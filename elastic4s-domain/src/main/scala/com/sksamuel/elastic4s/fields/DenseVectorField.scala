@@ -3,6 +3,13 @@ package com.sksamuel.elastic4s.fields
 object DenseVectorField {
   val `type`: String = "dense_vector"
 
+  object ElementType {
+    val Float: String    = "float"
+    val Byte: String     = "byte"
+    val Bit: String      = "bit"
+    val BFloat16: String = "bfloat16"
+  }
+
   sealed trait KnnType {
     def name: String
   }
