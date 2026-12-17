@@ -16,17 +16,21 @@ case class SynonymTokenFilter(
     expand: Option[Boolean] = None,
     updateable: Option[Boolean] = None,
     lenient: Option[Boolean] = None,
-    synonymsSet: Option[String] = None
+    synonymsSet: Option[String] = None,
+    synonymsSets: Seq[String] = Nil
 ) extends TokenFilter {
   require(
-    synonymsSet.isDefined || path.isDefined || synonyms.nonEmpty,
+    synonymsSet.isDefined || synonymsSets.nonEmpty || path.isDefined || synonyms.nonEmpty,
     "synonym requires either `synonyms_set`, `synonyms_path` or `synonyms` to be configured"
   )
+
+  private def allSynonymsSets: Seq[String] = synonymsSet.toSeq ++ synonymsSets
 
   override def build: XContentBuilder = {
     val b = XContentFactory.jsonBuilder()
     b.field("type", "synonym")
-    if (synonymsSet.nonEmpty) synonymsSet.foreach(b.field("synonyms_set", _))
+    if (allSynonymsSets.size == 1) b.field("synonyms_set", allSynonymsSets.head)
+    else if (allSynonymsSets.size > 1) b.array("synonyms_set", allSynonymsSets.toArray)
     else if (path.nonEmpty) path.foreach(b.field("synonyms_path", _))
     else b.array("synonyms", synonyms.toArray)
     format.foreach(b.field("format", _))
@@ -36,12 +40,14 @@ case class SynonymTokenFilter(
     b
   }
 
-  def path(path: String): SynonymTokenFilter                   = copy(path = Some(path))
-  def synonyms(synonyms: Iterable[String]): SynonymTokenFilter = copy(synonyms = synonyms.toSet)
-  def format(format: String): SynonymTokenFilter               = copy(format = format.some)
-  def expand(expand: Boolean): SynonymTokenFilter              = copy(expand = expand.some)
-  def updateable(updateable: Boolean): SynonymTokenFilter      = copy(updateable = updateable.some)
-  def lenient(lenient: Boolean): SynonymTokenFilter            = copy(lenient = lenient.some)
+  def path(path: String): SynonymTokenFilter                      = copy(path = Some(path))
+  def synonyms(synonyms: Iterable[String]): SynonymTokenFilter    = copy(synonyms = synonyms.toSet)
+  def format(format: String): SynonymTokenFilter                  = copy(format = format.some)
+  def expand(expand: Boolean): SynonymTokenFilter                 = copy(expand = expand.some)
+  def updateable(updateable: Boolean): SynonymTokenFilter         = copy(updateable = updateable.some)
+  def lenient(lenient: Boolean): SynonymTokenFilter               = copy(lenient = lenient.some)
+  def synonymsSet(synonymsSet: String): SynonymTokenFilter        = copy(synonymsSet = synonymsSet.some)
+  def synonymsSets(synonymsSets: Seq[String]): SynonymTokenFilter = copy(synonymsSets = synonymsSets)
 }
 
 case class WordDelimiterGraphTokenFilter(
@@ -111,18 +117,22 @@ case class SynonymGraphTokenFilter(
     expand: Option[Boolean] = None,
     updateable: Option[Boolean] = None,
     lenient: Option[Boolean] = None,
-    synonymsSet: Option[String] = None
+    synonymsSet: Option[String] = None,
+    synonymsSets: Seq[String] = Nil
 ) extends TokenFilter {
 
   require(
-    synonymsSet.isDefined || path.isDefined || synonyms.nonEmpty,
+    synonymsSet.isDefined || synonymsSets.nonEmpty || path.isDefined || synonyms.nonEmpty,
     "synonym requires either `synonyms_set`, `synonyms_path` or `synonyms` to be configured"
   )
+
+  private def allSynonymsSets: Seq[String] = synonymsSet.toSeq ++ synonymsSets
 
   override def build: XContentBuilder = {
     val b = XContentFactory.jsonBuilder()
     b.field("type", "synonym_graph")
-    if (synonymsSet.nonEmpty) synonymsSet.foreach(b.field("synonyms_set", _))
+    if (allSynonymsSets.size == 1) b.field("synonyms_set", allSynonymsSets.head)
+    else if (allSynonymsSets.size > 1) b.array("synonyms_set", allSynonymsSets.toArray)
     else if (path.nonEmpty) path.foreach(b.field("synonyms_path", _))
     else b.array("synonyms", synonyms.toArray)
     format.foreach(b.field("format", _))
@@ -132,12 +142,14 @@ case class SynonymGraphTokenFilter(
     b
   }
 
-  def path(path: String): SynonymGraphTokenFilter                   = copy(path = Some(path))
-  def synonyms(synonyms: Iterable[String]): SynonymGraphTokenFilter = copy(synonyms = synonyms.toSet)
-  def format(format: String): SynonymGraphTokenFilter               = copy(format = Some(format))
-  def expand(expand: Boolean): SynonymGraphTokenFilter              = copy(expand = expand.some)
-  def updateable(updateable: Boolean): SynonymGraphTokenFilter      = copy(updateable = updateable.some)
-  def lenient(lenient: Boolean): SynonymGraphTokenFilter            = copy(lenient = lenient.some)
+  def path(path: String): SynonymGraphTokenFilter                      = copy(path = Some(path))
+  def synonyms(synonyms: Iterable[String]): SynonymGraphTokenFilter    = copy(synonyms = synonyms.toSet)
+  def format(format: String): SynonymGraphTokenFilter                  = copy(format = Some(format))
+  def expand(expand: Boolean): SynonymGraphTokenFilter                 = copy(expand = expand.some)
+  def updateable(updateable: Boolean): SynonymGraphTokenFilter         = copy(updateable = updateable.some)
+  def lenient(lenient: Boolean): SynonymGraphTokenFilter               = copy(lenient = lenient.some)
+  def synonymsSet(synonymsSet: String): SynonymGraphTokenFilter        = copy(synonymsSet = synonymsSet.some)
+  def synonymsSets(synonymsSets: Seq[String]): SynonymGraphTokenFilter = copy(synonymsSets = synonymsSets)
 }
 
 case class TruncateTokenFilter(override val name: String, length: Int) extends TokenFilter {
