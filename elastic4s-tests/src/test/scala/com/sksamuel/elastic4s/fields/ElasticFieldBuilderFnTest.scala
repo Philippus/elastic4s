@@ -387,6 +387,19 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support AggregateMetricField with ignore_malformed, meta and time_series_metric" in {
+      val field      = AggregateMetricField("aggregate_metric_field", Seq("min", "max"), "max")
+        .ignoreMalformed(true)
+        .meta(Map("unit" -> "ms"))
+        .timeSeriesMetric("gauge")
+      val jsonString =
+        """{"type":"aggregate_metric_double","ignore_malformed":true,"metrics":["min","max"],"default_metric":"max","meta":{"unit":"ms"},"time_series_metric":"gauge"}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
     "support ExponentialHistogramField" in {
       val field      = ExponentialHistogramField("exponential_histogram_field")
       val jsonString = """{"type":"exponential_histogram"}"""
