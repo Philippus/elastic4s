@@ -387,6 +387,15 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support MatchOnlyTextField with doc_values" in {
+      val field      = MatchOnlyTextField("match_only_text_field", docValues = Some(true))
+      val jsonString = """{"type":"match_only_text","doc_values":true}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
     "support ExponentialHistogramField" in {
       val field      = ExponentialHistogramField("exponential_histogram_field")
       val jsonString = """{"type":"exponential_histogram"}"""
