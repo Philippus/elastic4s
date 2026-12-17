@@ -396,5 +396,14 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support SearchAsYouTypeField with doc_values" in {
+      val field      = SearchAsYouTypeField("search_as_you_type_field", docValues = Some(false))
+      val jsonString = """{"type":"search_as_you_type","doc_values":false}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
   }
 }
