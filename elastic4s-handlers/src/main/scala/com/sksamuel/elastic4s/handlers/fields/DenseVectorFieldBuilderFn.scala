@@ -113,7 +113,7 @@ object DenseVectorFieldBuilderFn {
             Any
           ]]).map(getDenseVectorIndexOptionsRescoreVector),
           values.get("cluster_size").map(_.asInstanceOf[Int]),
-          values.get("default_visit_percentage").map(_.asInstanceOf[Int]),
+          values.get("default_visit_percentage").map(_.asInstanceOf[Number].intValue),
           values.get("precondition").map(_.asInstanceOf[Boolean]),
           values.get("bits").map(_.asInstanceOf[Int]),
           values.get("on_disk_rescore").map(_.asInstanceOf[Boolean])

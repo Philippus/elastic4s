@@ -6,7 +6,7 @@ import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
 object ConstantKeywordFieldBuilderFn {
   def toField(name: String, values: Map[String, Any]): ConstantKeywordField = ConstantKeywordField(
     name,
-    values.get("value").map(_.asInstanceOf[String]).get
+    values.get("value").map(_.toString).getOrElse("")
   )
 
   def build(field: ConstantKeywordField): XContentBuilder = {

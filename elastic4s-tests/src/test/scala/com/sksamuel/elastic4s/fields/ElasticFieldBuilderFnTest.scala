@@ -1,7 +1,9 @@
 package com.sksamuel.elastic4s.fields
 
 import com.sksamuel.elastic4s.handlers.fields.ElasticFieldBuilderFn
+import com.sksamuel.elastic4s.fields.DenseVectorField.BbqDisk
 import com.sksamuel.elastic4s.jackson.JacksonSupport
+import com.sksamuel.elastic4s.requests.searches.queries.PruningConfig
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
@@ -395,6 +397,33 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         field.name,
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
+    }
+    "parse ES-shaped mappings with omitted or differently typed values" in {
+      def parse(json: String) =
+        ElasticFieldBuilderFn.construct("f", JacksonSupport.mapper.readValue[Map[String, Any]](json))
+      parse("""{"type":"sparse_vector"}""") shouldBe SparseVectorField("f")
+      parse(
+        """{"type":"sparse_vector","index_options":{"pruning_config":{"tokens_freq_ratio_threshold":5.0,"tokens_weight_threshold":0.4}}}"""
+      ) shouldBe
+        SparseVectorField(
+          "f",
+          indexOptions = Some(SparseVectorIndexOptions(false, Some(PruningConfig(Some(5), Some(0.4F)))))
+        )
+      parse("""{"type":"constant_keyword"}""") shouldBe ConstantKeywordField("f", "")
+      parse("""{"type":"aggregate_metric_double","metrics":["min","max"]}""") shouldBe
+        AggregateMetricField("f", Seq("min", "max"), "min")
+      parse(
+        """{"type":"dense_vector","dims":3,"index_options":{"type":"bbq_disk","default_visit_percentage":2.5}}"""
+      ) shouldBe
+        DenseVectorField(
+          "f",
+          dims = Some(3),
+          indexOptions = Some(DenseVectorIndexOptions(BbqDisk, defaultVisitPercentage = Some(2)))
+        )
+      parse("""{"type":"token_count","analyzer":"standard","null_value":0}""") shouldBe
+        TokenCountField("f", analyzer = Some("standard"), nullValue = Some("0"))
+      parse("""{"type":"geo_point","null_value":{"lat":41.12,"lon":-71.34}}""") shouldBe
+        GeoPointField("f", nullValue = Some("41.12,-71.34"))
     }
   }
 }
