@@ -213,6 +213,15 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
       ) shouldBe field
     }
 
+    "support DenseVectorField with bfloat16 element type" in {
+      val field      = DenseVectorField(
+        "dense_vector_field",
+        elementType = Some(DenseVectorField.ElementType.BFloat16),
+        dims = Some(3)
+      )
+      val jsonString = """{"type":"dense_vector","element_type":"bfloat16","dims":3}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+    }
     "support DenseVectorField with similarity" in {
       val field      = DenseVectorField(
         "dense_vector_field",
@@ -325,6 +334,20 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support SemanticTextField with dense_vector index options" in {
+      val field      = SemanticTextField("semantic_text_field", "my-embedding-endpoint").indexOptions(
+        SemanticTextIndexOptions(denseVector =
+          Some(DenseVectorIndexOptions(DenseVectorField.Int8Hnsw, m = Some(16), efConstruction = Some(100)))
+        )
+      )
+      val jsonString =
+        """{"type":"semantic_text","inference_id":"my-embedding-endpoint","index_options":{"dense_vector":{"type":"int8_hnsw","m":16,"ef_construction":100}}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
     "support IpField with time_series_dimension" in {
       val field      = IpField("ip_field", timeSeriesDimension = Some(true))
       val jsonString = """{"type":"ip","time_series_dimension":true}"""
@@ -346,6 +369,18 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
     "support CountedKeywordField" in {
       val field      = CountedKeywordField("counted_keyword_field").index(false).store(true)
       val jsonString = """{"type":"counted_keyword","index":false,"store":true}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support SemanticTextField with sparse_vector index options" in {
+      val field      = SemanticTextField("semantic_text_field", "my-elser-endpoint").indexOptions(
+        SemanticTextIndexOptions(sparseVector = Some(SparseVectorIndexOptions(prune = true, pruningConfig = None)))
+      )
+      val jsonString =
+        """{"type":"semantic_text","inference_id":"my-elser-endpoint","index_options":{"sparse_vector":{"prune":true}}}"""
       ElasticFieldBuilderFn(field).string shouldBe jsonString
       ElasticFieldBuilderFn.construct(
         field.name,

@@ -11,7 +11,7 @@ object Dependencies {
   val ElasticsearchVersion           = "9.5.7"
   val ExtsVersion                    = "1.61.1"
   val Http4sVersion                  = "0.23.39"
-  val JacksonVersion                 = "3.3.0"
+  val JacksonVersion                 = "3.3.1"
   val Json4sVersion                  = "4.1.1"
   val Log4jVersion                   = "2.26.1"
   val MockitoVersion                 = "5.25.0"
@@ -30,7 +30,7 @@ object Dependencies {
   val Sttp4Version                   = "4.0.27"
   val ZIOJson1Version                = "0.1.5"
   val ZIO1Version                    = "1.0.18"
-  val ZIOVersion                     = "2.1.27"
+  val ZIOVersion                     = "2.1.28"
   val ZIOJsonVersion                 = "1.0.0"
   val ZIOHttpVersion                 = "3.11.6"
 
