@@ -2,10 +2,6 @@
     "size": 5,
     "query": {
         "ids": {
-            "type": [
-                "a",
-                "b"
-            ],
             "values": [
                 "1",
                 "2",
