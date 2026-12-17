@@ -48,7 +48,8 @@ object DenseVectorFieldBuilderFn {
           values.get("rescore_vector").map(_.asInstanceOf[Map[
             String,
             Any
-          ]]).map(getDenseVectorIndexOptionsRescoreVector)
+          ]]).map(getDenseVectorIndexOptionsRescoreVector),
+          onDiskRescore = values.get("on_disk_rescore").map(_.asInstanceOf[Boolean])
         )
       case DenseVectorField.Int4Hnsw.name => DenseVectorIndexOptions(
           DenseVectorField.Int4Hnsw,
@@ -58,7 +59,8 @@ object DenseVectorFieldBuilderFn {
           values.get("rescore_vector").map(_.asInstanceOf[Map[
             String,
             Any
-          ]]).map(getDenseVectorIndexOptionsRescoreVector)
+          ]]).map(getDenseVectorIndexOptionsRescoreVector),
+          onDiskRescore = values.get("on_disk_rescore").map(_.asInstanceOf[Boolean])
         )
       case DenseVectorField.BbqHnsw.name  => DenseVectorIndexOptions(
           DenseVectorField.BbqHnsw,
@@ -68,7 +70,8 @@ object DenseVectorFieldBuilderFn {
           values.get("rescore_vector").map(_.asInstanceOf[Map[
             String,
             Any
-          ]]).map(getDenseVectorIndexOptionsRescoreVector)
+          ]]).map(getDenseVectorIndexOptionsRescoreVector),
+          onDiskRescore = values.get("on_disk_rescore").map(_.asInstanceOf[Boolean])
         )
       case DenseVectorField.Flat.name     => DenseVectorIndexOptions(
           DenseVectorField.Flat
@@ -142,8 +145,9 @@ object DenseVectorFieldBuilderFn {
       options.defaultVisitPercentage.foreach(builder.field("default_visit_percentage", _))
       options.precondition.foreach(builder.field("precondition", _))
       options.bits.foreach(builder.field("bits", _))
-      options.onDiskRescore.foreach(builder.field("on_disk_rescore", _))
     }
+    if (Seq(Int8Hnsw, Int4Hnsw, BbqHnsw, BbqDisk).contains(options.`type`))
+      options.onDiskRescore.foreach(builder.field("on_disk_rescore", _))
     if (Seq(Int8Hnsw, Int4Hnsw, Int8Flat, Int4Flat, BbqHnsw, BbqFlat, BbqDisk).contains(options.`type`)) {
       options.rescoreVector.foreach { rescoreVector =>
         builder.startObject("rescore_vector")

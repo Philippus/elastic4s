@@ -396,5 +396,47 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support DenseVectorField with int8_hnsw on_disk_rescore" in {
+      val field      = DenseVectorField("dense_vector_field", dims = Some(128)).indexOptions(
+        DenseVectorIndexOptions(DenseVectorField.Int8Hnsw, m = Some(16), onDiskRescore = Some(true))
+      )
+      val jsonString =
+        """{"type":"dense_vector","dims":128,"index_options":{"type":"int8_hnsw","m":16,"on_disk_rescore":true}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support DenseVectorField with int4_hnsw on_disk_rescore" in {
+      val field      = DenseVectorField("dense_vector_field", dims = Some(128)).indexOptions(
+        DenseVectorIndexOptions(DenseVectorField.Int4Hnsw, m = Some(16), onDiskRescore = Some(true))
+      )
+      val jsonString =
+        """{"type":"dense_vector","dims":128,"index_options":{"type":"int4_hnsw","m":16,"on_disk_rescore":true}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support DenseVectorField with bbq_hnsw on_disk_rescore" in {
+      val field      = DenseVectorField("dense_vector_field", dims = Some(128)).indexOptions(
+        DenseVectorIndexOptions(DenseVectorField.BbqHnsw, m = Some(16), onDiskRescore = Some(true))
+      )
+      val jsonString =
+        """{"type":"dense_vector","dims":128,"index_options":{"type":"bbq_hnsw","m":16,"on_disk_rescore":true}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "not write on_disk_rescore for dense_vector index types that only accept false" in {
+      val field = DenseVectorField("dense_vector_field").indexOptions(
+        DenseVectorIndexOptions(DenseVectorField.Int8Flat, onDiskRescore = Some(true))
+      )
+      ElasticFieldBuilderFn(field).string shouldBe """{"type":"dense_vector","index_options":{"type":"int8_flat"}}"""
+    }
   }
 }
