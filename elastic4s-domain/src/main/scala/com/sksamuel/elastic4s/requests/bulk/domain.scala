@@ -38,6 +38,13 @@ sealed trait BulkResponseItem {
 
   def shards: Option[Shards]
 
+  /** Set to `used` when the document was rejected but stored in the data stream's failure store, in which case the item
+    * status is 201 rather than an error.
+    */
+  def failureStore: Option[String]
+
+  def storedInFailureStore: Boolean = failureStore.contains("used")
+
 }
 
 case class IndexBulkResponseItem(
@@ -54,7 +61,8 @@ case class IndexBulkResponseItem(
     result: String,
     status: Int,
     error: Option[BulkError],
-    @JsonProperty("_shards") shards: Option[Shards]
+    @JsonProperty("_shards") shards: Option[Shards],
+    @JsonProperty("failure_store") failureStore: Option[String] = None
 ) extends BulkResponseItem {
   override type Self = IndexBulkResponseItem
 
@@ -75,7 +83,8 @@ case class DeleteBulkResponseItem(
     result: String,
     status: Int,
     error: Option[BulkError],
-    @JsonProperty("_shards") shards: Option[Shards]
+    @JsonProperty("_shards") shards: Option[Shards],
+    @JsonProperty("failure_store") failureStore: Option[String] = None
 ) extends BulkResponseItem {
   override type Self = DeleteBulkResponseItem
 
@@ -97,7 +106,8 @@ case class UpdateBulkResponseItem(
     status: Int,
     error: Option[BulkError],
     @JsonProperty("_shards") shards: Option[Shards],
-    private val get: Option[UpdateGet] = None
+    private val get: Option[UpdateGet] = None,
+    @JsonProperty("failure_store") failureStore: Option[String] = None
 ) extends BulkResponseItem {
   override type Self = UpdateBulkResponseItem
 
@@ -122,7 +132,8 @@ case class CreateBulkResponseItem(
     result: String,
     status: Int,
     error: Option[BulkError],
-    @JsonProperty("_shards") shards: Option[Shards]
+    @JsonProperty("_shards") shards: Option[Shards],
+    @JsonProperty("failure_store") failureStore: Option[String] = None
 ) extends BulkResponseItem {
   override type Self = CreateBulkResponseItem
 
@@ -166,4 +177,7 @@ case class BulkResponse(
   def hasSuccesses: Boolean = items.exists(_.status < 300)
 
   def hasFailures: Boolean = items.exists(_.status >= 300)
+
+  /** Items that failed validation or mapping but were stored in the failure store. These have a success status. */
+  def storedInFailureStore: Seq[BulkResponseItem] = items.filter(_.storedInFailureStore)
 }
