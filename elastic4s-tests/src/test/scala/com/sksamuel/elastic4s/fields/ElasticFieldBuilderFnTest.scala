@@ -396,5 +396,33 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support HistogramField with coerce, meta and time_series_metric" in {
+      val field      = HistogramField("histogram_field")
+        .ignoreMalformed(true)
+        .coerce(false)
+        .meta(Map("unit" -> "ms"))
+        .timeSeriesMetric("histogram")
+      val jsonString =
+        """{"type":"histogram","ignore_malformed":true,"coerce":false,"meta":{"unit":"ms"},"time_series_metric":"histogram"}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support ExponentialHistogramField with ignore_malformed, coerce, meta and time_series_metric" in {
+      val field      = ExponentialHistogramField("exponential_histogram_field")
+        .ignoreMalformed(true)
+        .coerce(false)
+        .meta(Map("unit" -> "ms"))
+        .timeSeriesMetric("histogram")
+      val jsonString =
+        """{"type":"exponential_histogram","ignore_malformed":true,"coerce":false,"meta":{"unit":"ms"},"time_series_metric":"histogram"}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
   }
 }
