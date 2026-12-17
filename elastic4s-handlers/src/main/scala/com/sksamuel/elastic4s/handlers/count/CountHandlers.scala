@@ -23,6 +23,7 @@ trait CountHandlers {
       request.analyzeWildcard.map(_.toString).foreach(params.put("analyze_wildcard", _))
       request.expandWildcards.foreach(params.put("expand_wildcards", _))
       request.lenient.map(_.toString).foreach(params.put("lenient", _))
+      request.routing.foreach(params.put("routing", _))
       request.terminateAfter.map(_.toString).foreach(params.put("terminate_after", _))
       request.minScore.map(_.toString).foreach(params.put("min_score", _))
       if (request.stats.nonEmpty) params.put("stats", request.stats.mkString(","))
