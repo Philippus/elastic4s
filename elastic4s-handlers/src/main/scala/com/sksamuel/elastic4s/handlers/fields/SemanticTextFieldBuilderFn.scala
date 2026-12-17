@@ -24,16 +24,17 @@ object SemanticTextFieldBuilderFn {
 
   def toField(name: String, values: Map[String, Any]): SemanticTextField = SemanticTextField(
     name,
-    values.get("inference_id").map(_.asInstanceOf[String]).get,
+    values.get("inference_id").map(_.asInstanceOf[String]),
     values.get("search_inference_id").map(_.asInstanceOf[String]),
     values.get("chunking_settings").map(_.asInstanceOf[Map[String, Any]]).map(getChunkingSettings),
-    values.get("index_options").map(_.asInstanceOf[Map[String, Any]]).map(getIndexOptions)
+    values.get("index_options").map(_.asInstanceOf[Map[String, Any]]).map(getIndexOptions),
+    values.get("meta").map(_.asInstanceOf[Map[String, String]]).getOrElse(Map.empty)
   )
 
   def build(field: SemanticTextField): XContentBuilder = {
     val builder = XContentFactory.jsonBuilder()
     builder.field("type", field.`type`)
-    builder.field("inference_id", field.inferenceId)
+    field.inferenceId.foreach(builder.field("inference_id", _))
     field.searchInferenceId.foreach(builder.field("search_inference_id", _))
     field.chunkingSettings.foreach { chunkingSettings =>
       builder.startObject("chunking_settings")
@@ -62,6 +63,11 @@ object SemanticTextFieldBuilderFn {
         SparseVectorFieldBuilderFn.writeIndexOptions(builder, options)
         builder.endObject()
       }
+      builder.endObject()
+    }
+    if (field.meta.nonEmpty) {
+      builder.startObject("meta")
+      field.meta.foreach { case (key, value) => builder.field(key, value) }
       builder.endObject()
     }
     builder.endObject()

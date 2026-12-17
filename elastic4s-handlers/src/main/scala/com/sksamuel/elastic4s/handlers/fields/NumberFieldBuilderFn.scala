@@ -114,7 +114,8 @@ object NumberFieldBuilderFn {
         values.get("time_series_metric").map(_.asInstanceOf[String]),
         values.get("fields").map(_.asInstanceOf[Map[String, Map[String, Any]]].map { case (key, value) =>
           ElasticFieldBuilderFn.construct(key, value)
-        }.toList).getOrElse(List.empty)
+        }.toList).getOrElse(List.empty),
+        values.get("index_terms").map(_.asInstanceOf[Boolean])
       )
     case LongField.`type`         => LongField(
         name,
@@ -131,7 +132,8 @@ object NumberFieldBuilderFn {
         values.get("time_series_metric").map(_.asInstanceOf[String]),
         values.get("fields").map(_.asInstanceOf[Map[String, Map[String, Any]]].map { case (key, value) =>
           ElasticFieldBuilderFn.construct(key, value)
-        }.toList).getOrElse(List.empty)
+        }.toList).getOrElse(List.empty),
+        values.get("index_terms").map(_.asInstanceOf[Boolean])
       )
     case ShortField.`type`        => ShortField(
         name,
@@ -213,8 +215,10 @@ object NumberFieldBuilderFn {
         f.timeSeriesDimension.foreach(builder.field("time_series_dimension", _))
       case f: IntegerField      =>
         f.timeSeriesDimension.foreach(builder.field("time_series_dimension", _))
+        f.indexTerms.foreach(builder.field("index_terms", _))
       case f: LongField         =>
         f.timeSeriesDimension.foreach(builder.field("time_series_dimension", _))
+        f.indexTerms.foreach(builder.field("index_terms", _))
       case f: UnsignedLongField =>
         f.timeSeriesDimension.foreach(builder.field("time_series_dimension", _))
       case _                    =>
