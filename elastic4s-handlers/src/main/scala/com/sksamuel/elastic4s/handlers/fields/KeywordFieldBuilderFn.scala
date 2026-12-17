@@ -24,7 +24,9 @@ object KeywordFieldBuilderFn {
     values.get("similarity").map(_.asInstanceOf[String]),
     values.get("split_queries_on_whitespace").map(_.asInstanceOf[Boolean]),
     values.get("store").map(_.asInstanceOf[Boolean]),
-    values.get("term_vector").map(_.asInstanceOf[String])
+    values.get("term_vector").map(_.asInstanceOf[String]),
+    values.get("meta").map(_.asInstanceOf[Map[String, String]]).getOrElse(Map.empty),
+    values.get("time_series_dimension").map(_.asInstanceOf[Boolean])
   )
 
   def build(field: KeywordField): XContentBuilder = {
@@ -55,6 +57,13 @@ object KeywordFieldBuilderFn {
     field.similarity.foreach(builder.field("similarity", _))
     field.termVector.foreach(builder.field("term_vector", _))
     field.splitQueriesOnWhitespace.foreach(builder.field("split_queries_on_whitespace", _))
+    field.timeSeriesDimension.foreach(builder.field("time_series_dimension", _))
+
+    if (field.meta.nonEmpty) {
+      builder.startObject("meta")
+      field.meta.foreach { case (key, value) => builder.field(key, value) }
+      builder.endObject()
+    }
 
     builder.endObject()
   }

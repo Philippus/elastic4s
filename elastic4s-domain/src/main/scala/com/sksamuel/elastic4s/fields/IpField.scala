@@ -12,7 +12,8 @@ case class IpField(
     ignoreMalformed: Option[Boolean] = None,
     index: Option[Boolean] = None,
     nullValue: Option[String] = None,
-    store: Option[Boolean] = None
+    store: Option[Boolean] = None,
+    timeSeriesDimension: Option[Boolean] = None
 ) extends ElasticField {
   override def `type`: String = IpField.`type`
 

@@ -2,7 +2,7 @@ package com.sksamuel.elastic4s.handlers.fields
 
 import com.sksamuel.elastic4s.fields.{
   AggregateMetricField, AliasField, AnnotatedTextField, BinaryField, BooleanField, CompletionField,
-  ConstantKeywordField, DateField, DateNanosField, DenseVectorField, DynamicField, ElasticField,
+  ConstantKeywordField, CountedKeywordField, DateField, DateNanosField, DenseVectorField, DynamicField, ElasticField,
   ExponentialHistogramField, FlattenedField, GeoPointField, GeoShapeField, HistogramField, IcuCollationKeywordField,
   IpField, IpRangeField, JoinField, KeywordField, MatchOnlyTextField, Murmur3Field, NestedField, NumberField,
   ObjectField, PatternTextField, PercolatorField, RangeField, RankFeatureField, RankFeaturesField, RankVectorsField,
@@ -21,6 +21,7 @@ object ElasticFieldBuilderFn {
       case f: BooleanField              => BooleanFieldBuilderFn.build(f)
       case f: ConstantKeywordField      => ConstantKeywordFieldBuilderFn.build(f)
       case f: CompletionField           => CompletionFieldBuilderFn.build(f)
+      case f: CountedKeywordField       => CountedKeywordFieldBuilderFn.build(f)
       case f: DateField                 => DateFieldBuilderFn.build(f)
       case f: DateNanosField            => DateNanosFieldBuilderFn.build(f)
       case f: DenseVectorField          => DenseVectorFieldBuilderFn.build(f)
@@ -65,6 +66,7 @@ object ElasticFieldBuilderFn {
       case BooleanField.`type`                                                            => BooleanFieldBuilderFn.toField(name, values)
       case ConstantKeywordField.`type`                                                    => ConstantKeywordFieldBuilderFn.toField(name, values)
       case CompletionField.`type`                                                         => CompletionFieldBuilderFn.toField(name, values)
+      case CountedKeywordField.`type`                                                     => CountedKeywordFieldBuilderFn.toField(name, values)
       case DateField.`type`                                                               => DateFieldBuilderFn.toField(name, values)
       case DateNanosField.`type`                                                          => DateNanosFieldBuilderFn.toField(name, values)
       case DenseVectorField.`type`                                                        => DenseVectorFieldBuilderFn.toField(name, values)
