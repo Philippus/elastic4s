@@ -73,7 +73,8 @@ case class PatternTextField(
     override val name: String,
     analyzer: Option[String] = None,
     indexOptions: Option[String] = None,
-    meta: Map[String, String] = Map.empty
+    meta: Map[String, String] = Map.empty,
+    disableTemplating: Option[Boolean] = None
 ) extends ElasticField {
   override def `type`: String = PatternTextField.`type`
 }
