@@ -18,8 +18,13 @@ object SemanticTextFieldBuilderFn {
     }
 
   private def getIndexOptions(values: Map[String, Any]): SemanticTextIndexOptions = SemanticTextIndexOptions(
-    values.get("dense_vector").map(_.asInstanceOf[Map[String, Any]]).map(DenseVectorFieldBuilderFn.getIndexOptions),
-    values.get("sparse_vector").map(_.asInstanceOf[Map[String, Any]]).map(SparseVectorFieldBuilderFn.getIndexOptions)
+    values.get("dense_vector").map(_.asInstanceOf[Map[String, Any]]).filter(_.contains("type")).map(
+      DenseVectorFieldBuilderFn.getIndexOptions
+    ),
+    values.get("sparse_vector").map(_.asInstanceOf[Map[String, Any]]).map(SparseVectorFieldBuilderFn.getIndexOptions),
+    values.get("dense_vector").map(_.asInstanceOf[Map[String, Any]]).flatMap(_.get("element_type")).map(
+      _.asInstanceOf[String]
+    )
   )
 
   def toField(name: String, values: Map[String, Any]): SemanticTextField = SemanticTextField(
@@ -52,9 +57,10 @@ object SemanticTextFieldBuilderFn {
     }
     field.indexOptions.foreach { indexOptions =>
       builder.startObject("index_options")
-      indexOptions.denseVector.foreach { options =>
+      if (indexOptions.denseVector.isDefined || indexOptions.denseVectorElementType.isDefined) {
         builder.startObject("dense_vector")
-        DenseVectorFieldBuilderFn.writeIndexOptions(builder, options)
+        indexOptions.denseVector.foreach(DenseVectorFieldBuilderFn.writeIndexOptions(builder, _))
+        indexOptions.denseVectorElementType.foreach(builder.field("element_type", _))
         builder.endObject()
       }
       indexOptions.sparseVector.foreach { options =>
