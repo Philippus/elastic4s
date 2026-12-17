@@ -19,7 +19,6 @@ object NodeHotThreadsHandler extends Handler[NodeHotThreadsRequest, String] {
     t.interval.foreach(params.put("interval", _))
     t.snapshots.map(_.toString).foreach(params.put("snapshots", _))
     t.threads.map(_.toString).foreach(params.put("threads", _))
-    t.masterTimeout.foreach(params.put("master_timeout", _))
     t.timeout.foreach(params.put("timeout", _))
     t.`type`.foreach(params.put("type", _))
 
