@@ -1,6 +1,7 @@
 package com.sksamuel.elastic4s.requests.cat
 
 import com.fasterxml.jackson.annotation.JsonProperty
+import tools.jackson.databind.annotation.JsonDeserialize
 
 case class CatAliasResponse(alias: String, index: String, filter: String, routing: Routing)
 case class Routing(index: String, search: String)
@@ -78,7 +79,10 @@ case class CatNodesResponse(
     load_15m: Double,
     @JsonProperty("node.role") nodeRole: String,
     master: String,
-    name: String
+    name: String,
+    @JsonProperty("available_processors") @JsonDeserialize(contentAs =
+      classOf[java.lang.Integer]
+    ) availableProcessors: Option[Int] = None
 )
 
 case class CatHealthResponse(
