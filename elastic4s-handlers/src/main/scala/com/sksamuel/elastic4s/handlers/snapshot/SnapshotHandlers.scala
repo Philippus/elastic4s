@@ -98,6 +98,7 @@ trait SnapshotHandlers {
       val params   = scala.collection.mutable.Map.empty[String, String]
       request.ignoreUnavailable.map(_.toString).foreach(params.put("ignore_unavailable", _))
       request.verbose.map(_.toString).foreach(params.put("verbose", _))
+      if (request.state.nonEmpty) params.put("state", request.state.mkString(","))
       ElasticRequest("GET", endpoint, params.toMap)
     }
   }
@@ -118,6 +119,7 @@ trait SnapshotHandlers {
       request.includeAliases.foreach(body.field("include_aliases", _))
       request.renamePattern.foreach(body.field("rename_pattern", _))
       request.renameReplacement.foreach(body.field("rename_replacement", _))
+      request.restoreOverExisting.foreach(body.field("restore_over_existing", _))
       val entity = HttpEntity(body.string, "application/json")
 
       ElasticRequest("POST", endpoint, params.toMap, entity)
