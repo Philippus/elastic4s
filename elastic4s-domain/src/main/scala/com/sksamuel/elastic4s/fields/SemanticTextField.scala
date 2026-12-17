@@ -17,6 +17,29 @@ object ChunkingSettings {
 
 object SemanticTextField {
   val `type`: String = "semantic_text"
+
+  def apply(name: String, inferenceId: String): SemanticTextField =
+    SemanticTextField(name, Some(inferenceId))
+
+  def apply(name: String, inferenceId: String, searchInferenceId: Option[String]): SemanticTextField =
+    SemanticTextField(name, Some(inferenceId), searchInferenceId)
+
+  def apply(
+      name: String,
+      inferenceId: String,
+      searchInferenceId: Option[String],
+      chunkingSettings: Option[ChunkingSettings]
+  ): SemanticTextField =
+    SemanticTextField(name, Some(inferenceId), searchInferenceId, chunkingSettings)
+
+  def apply(
+      name: String,
+      inferenceId: String,
+      searchInferenceId: Option[String],
+      chunkingSettings: Option[ChunkingSettings],
+      indexOptions: Option[SemanticTextIndexOptions]
+  ): SemanticTextField =
+    SemanticTextField(name, Some(inferenceId), searchInferenceId, chunkingSettings, indexOptions)
 }
 
 /** Index options for the underlying vector field of a `semantic_text` field. Set the variant that matches the model's
@@ -29,10 +52,11 @@ case class SemanticTextIndexOptions(
 
 case class SemanticTextField(
     override val name: String,
-    inferenceId: String,
+    inferenceId: Option[String] = None,
     searchInferenceId: Option[String] = None,
     chunkingSettings: Option[ChunkingSettings] = None,
-    indexOptions: Option[SemanticTextIndexOptions] = None
+    indexOptions: Option[SemanticTextIndexOptions] = None,
+    meta: Map[String, String] = Map.empty
 ) extends ElasticField {
   override def `type`: String = SemanticTextField.`type`
 

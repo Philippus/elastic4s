@@ -18,7 +18,8 @@ case class IntegerField(
     meta: Map[String, String] = Map.empty,
     timeSeriesDimension: Option[Boolean] = None,
     timeSeriesMetric: Option[String] = None,
-    fields: List[ElasticField] = Nil
+    fields: List[ElasticField] = Nil,
+    indexTerms: Option[Boolean] = None
 ) extends NumberField[Int] {
   override def `type`: String = IntegerField.`type`
 

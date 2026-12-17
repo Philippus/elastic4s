@@ -26,7 +26,8 @@ object KeywordFieldBuilderFn {
     values.get("store").map(_.asInstanceOf[Boolean]),
     values.get("term_vector").map(_.asInstanceOf[String]),
     values.get("meta").map(_.asInstanceOf[Map[String, String]]).getOrElse(Map.empty),
-    values.get("time_series_dimension").map(_.asInstanceOf[Boolean])
+    values.get("time_series_dimension").map(_.asInstanceOf[Boolean]),
+    values.get("normalizer_skip_store_original_value").map(_.asInstanceOf[Boolean])
   )
 
   def build(field: KeywordField): XContentBuilder = {
@@ -58,6 +59,7 @@ object KeywordFieldBuilderFn {
     field.termVector.foreach(builder.field("term_vector", _))
     field.splitQueriesOnWhitespace.foreach(builder.field("split_queries_on_whitespace", _))
     field.timeSeriesDimension.foreach(builder.field("time_series_dimension", _))
+    field.normalizerSkipStoreOriginalValue.foreach(builder.field("normalizer_skip_store_original_value", _))
 
     if (field.meta.nonEmpty) {
       builder.startObject("meta")
