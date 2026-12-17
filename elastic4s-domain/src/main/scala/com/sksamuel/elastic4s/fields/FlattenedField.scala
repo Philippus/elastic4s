@@ -15,7 +15,11 @@ case class FlattenedField(
     nullValue: Option[String] = None,
     similarity: Option[String] = None,
     splitQueriesOnWhitespace: Option[Boolean] = None,
-    meta: Map[String, String] = Map.empty
+    meta: Map[String, String] = Map.empty,
+    preserveLeafArrays: Option[String] = None,
+    passthroughPriority: Option[Int] = None,
+    timeSeriesDimensions: Seq[String] = Nil,
+    properties: Seq[ElasticField] = Nil
 ) extends ElasticField {
   override def `type`: String = FlattenedField.`type`
 }

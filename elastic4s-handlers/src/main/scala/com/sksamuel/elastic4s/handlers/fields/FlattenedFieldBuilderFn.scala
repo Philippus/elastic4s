@@ -15,7 +15,16 @@ object FlattenedFieldBuilderFn {
     values.get("index_options").map(_.asInstanceOf[String]),
     values.get("null_value").map(_.asInstanceOf[String]),
     values.get("similarity").map(_.asInstanceOf[String]),
-    values.get("split_queries_on_whitespace").map(_.asInstanceOf[Boolean])
+    values.get("split_queries_on_whitespace").map(_.asInstanceOf[Boolean]),
+    preserveLeafArrays = values.get("preserve_leaf_arrays").map(_.asInstanceOf[String]),
+    passthroughPriority = values.get("passthrough").map(_.asInstanceOf[Map[String, Any]]("priority").asInstanceOf[Int]),
+    timeSeriesDimensions = values.get("time_series_dimensions").map(_.asInstanceOf[Seq[String]]).getOrElse(Seq.empty),
+    properties = values
+      .get("properties")
+      .map(_.asInstanceOf[Map[String, Map[String, Any]]].map { case (key, value) =>
+        ElasticFieldBuilderFn.construct(key, value)
+      }.toSeq)
+      .getOrElse(Seq.empty)
   )
 
   def build(field: FlattenedField): XContentBuilder = {
@@ -32,6 +41,20 @@ object FlattenedFieldBuilderFn {
     field.nullValue.foreach(builder.field("null_value", _))
     field.similarity.foreach(builder.field("similarity", _))
     field.splitQueriesOnWhitespace.foreach(builder.field("split_queries_on_whitespace", _))
+    field.preserveLeafArrays.foreach(builder.field("preserve_leaf_arrays", _))
+    field.passthroughPriority.foreach { priority =>
+      builder.startObject("passthrough")
+      builder.field("priority", priority)
+      builder.endObject()
+    }
+    if (field.timeSeriesDimensions.nonEmpty) builder.array("time_series_dimensions", field.timeSeriesDimensions.toList)
+    if (field.properties.nonEmpty) {
+      builder.startObject("properties")
+      field.properties.foreach { property =>
+        builder.rawField(property.name, ElasticFieldBuilderFn(property))
+      }
+      builder.endObject()
+    }
 
     builder.endObject()
   }

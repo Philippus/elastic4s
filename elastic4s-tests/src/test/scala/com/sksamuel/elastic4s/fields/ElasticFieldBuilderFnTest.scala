@@ -396,5 +396,21 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support FlattenedField with mapped sub-fields, passthrough, preserve_leaf_arrays and time_series_dimensions" in {
+      val field      = FlattenedField(
+        "flattened_field",
+        preserveLeafArrays = Some("exact"),
+        passthroughPriority = Some(10),
+        timeSeriesDimensions = Seq("host", "region"),
+        properties = Seq(KeywordField("host"), IpField("addr"))
+      )
+      val jsonString =
+        """{"type":"flattened","preserve_leaf_arrays":"exact","passthrough":{"priority":10},"time_series_dimensions":["host","region"],"properties":{"host":{"type":"keyword"},"addr":{"type":"ip"}}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
   }
 }
