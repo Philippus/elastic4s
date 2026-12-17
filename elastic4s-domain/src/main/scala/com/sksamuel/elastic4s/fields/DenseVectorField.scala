@@ -44,7 +44,7 @@ case class DenseVectorIndexOptions(
     confidenceInterval: Option[Float] = None,
     rescoreVector: Option[DenseVectorIndexOptionsRescoreVector] = None,
     clusterSize: Option[Int] = None,
-    defaultVisitPercentage: Option[Int] = None,
+    defaultVisitPercentage: Option[Double] = None,
     precondition: Option[Boolean] = None,
     bits: Option[Int] = None,
     onDiskRescore: Option[Boolean] = None
