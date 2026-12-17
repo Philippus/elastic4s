@@ -109,11 +109,7 @@ object MappingBuilderFn {
       builder.endObject()
     }
 
-    d.routing.foreach(routing => {
-      builder.startObject("_routing").field("required", routing.required)
-      routing.path.foreach(path => builder.field("path", path))
-      builder.endObject()
-    })
+    d.routing.foreach(routing => builder.startObject("_routing").field("required", routing.required).endObject())
 
     if (d.templates.nonEmpty) {
       builder.startArray("dynamic_templates")

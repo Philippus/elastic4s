@@ -55,6 +55,12 @@ class MappingDefinitionDslTest extends AnyWordSpec with Matchers with JsonSugar 
       val output  = MappingBuilderFn.build(mapping).string
       output should include("""numeric_detection":false""")
     }
+    "insert routing required without a path" in {
+      val mapping = MappingDefinition().routing(required = true, path = Some("my_field"))
+      val output  = MappingBuilderFn.build(mapping).string
+      output should include(""""_routing":{"required":true}""")
+      output should not include "path"
+    }
 //    "include dynamic templates" in {
 //      val req = createIndex("docsAndTags").mappings(
 //        mapping("my_type") templates(
