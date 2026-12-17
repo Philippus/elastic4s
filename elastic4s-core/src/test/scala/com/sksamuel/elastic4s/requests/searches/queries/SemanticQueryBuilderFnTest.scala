@@ -15,10 +15,10 @@ class SemanticQueryBuilderFnTest extends AnyFunSuite with QueryApi with Matchers
     queryBody.string shouldBe """{"semantic":{"field":"test","query":"my_query"}}"""
   }
 
-  test("Should correctly build semantic query with boost, name and inner hits") {
-    val query = SemanticQuery("test", "my_query").boost(2.0).queryName("my_name").inner(InnerHit("my_inner"))
+  test("Should correctly build semantic query with boost, name and lenient") {
+    val query = SemanticQuery("test", "my_query").boost(2.0).queryName("my_name").lenient(true)
 
     SemanticQueryBuilderFn(query).string shouldBe
-      """{"semantic":{"field":"test","query":"my_query","boost":2.0,"_name":"my_name","inner_hits":{"name":"my_inner"}}}"""
+      """{"semantic":{"field":"test","query":"my_query","boost":2.0,"_name":"my_name","lenient":true}}"""
   }
 }
