@@ -2,6 +2,7 @@ package com.sksamuel.elastic4s.requests.get
 
 import com.sksamuel.elastic4s.HttpEntity.StringEntity
 import com.sksamuel.elastic4s.handlers.get.GetHandlers
+import com.sksamuel.elastic4s.requests.common.FetchSourceContext
 import com.sksamuel.elastic4s.{ElasticError, HttpResponse}
 import org.scalatest.EitherValues
 import org.scalatest.flatspec.AnyFlatSpec
@@ -24,6 +25,13 @@ class GetHandlerTest extends AnyFlatSpec with GetHandlers with EitherValues {
       Seq.empty,
       None
     )
+  }
+
+  it should "send _source_exclude_vectors" in {
+    val request = GetRequest("idx", "1").fetchSourceContext(FetchSourceContext(true).excludeVectors(false))
+    val built   = GetHandler.build(request)
+    built.params("_source_exclude_vectors") shouldBe "false"
+    built.params("_source") shouldBe "true"
   }
 
 }

@@ -13,7 +13,7 @@ object MultiGetBodyBuilder {
       builder.field("_index", get.index.index)
       builder.field("_id", get.id)
       get.routing.foreach(builder.field("routing", _))
-      get.fetchSource.foreach(FetchSourceContextBuilderFn(builder, _))
+      get.fetchSource.foreach(context => FetchSourceContextBuilderFn(builder, context.copy(excludeVectors = None)))
       if (get.storedFields.nonEmpty)
         builder.array("stored_fields", get.storedFields.toArray)
       builder.endObject()
