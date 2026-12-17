@@ -12,7 +12,7 @@ object TokenCountFieldBuilderFn {
     values.get("doc_values").map(_.asInstanceOf[Boolean]),
     values.get("enable_position_increments").map(_.asInstanceOf[Boolean]),
     values.get("index").map(_.asInstanceOf[Boolean]),
-    values.get("null_value").map(_.asInstanceOf[String]),
+    values.get("null_value").map(_.toString),
     values.get("store").map(_.asInstanceOf[Boolean])
   )
 

@@ -140,7 +140,7 @@ trait IndexAdminHandlers {
 
       val params = scala.collection.mutable.Map.empty[String, String]
       request.waitIfOngoing.map(_.toString).foreach(params.put("wait_if_ongoing", _))
-      request.force.map(_.toString).foreach(params.put("force.map", _))
+      request.force.map(_.toString).foreach(params.put("force", _))
 
       ElasticRequest("POST", endpoint, params.toMap)
     }

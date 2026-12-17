@@ -8,7 +8,7 @@ import com.sksamuel.elastic4s.requests.common.FetchSourceContext
 object FetchSourceContextBuilderFn {
   def apply(builder: XContentBuilder, context: FetchSourceContext) = {
     if (context.fetchSource)
-      if (context.includes.nonEmpty || context.excludes.nonEmpty) {
+      if (context.includes.nonEmpty || context.excludes.nonEmpty || context.excludeVectors.isDefined) {
         builder.startObject("_source")
         context.includes.toList match {
           case Nil      =>
@@ -18,6 +18,7 @@ object FetchSourceContextBuilderFn {
           case Nil      =>
           case excludes => builder.array("excludes", excludes.toArray)
         }
+        context.excludeVectors.foreach(builder.field("exclude_vectors", _))
         builder.endObject()
       } else
         builder.field("_source", true)
