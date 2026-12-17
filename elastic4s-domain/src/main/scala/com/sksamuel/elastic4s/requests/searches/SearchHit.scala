@@ -5,6 +5,7 @@ import com.sksamuel.elastic4s.Hit
 import com.sksamuel.elastic4s.requests.explain.Explanation
 import com.sksamuel.elastic4s.requests.get.{HitField, MetaDataFields}
 import com.sksamuel.elastic4s.requests.searches.aggs.responses.JacksonSupport
+import tools.jackson.databind.annotation.JsonDeserialize
 
 case class SearchHit(
     @JsonProperty("_id") id: String,
@@ -23,8 +24,15 @@ case class SearchHit(
     fields: Map[String, AnyRef],
     @JsonProperty("highlight") private val _highlight: Option[Map[String, Seq[String]]],
     private val inner_hits: Map[String, Map[String, Any]],
-    @JsonProperty("matched_queries") matchedQueries: Option[Set[String]]
+    @JsonProperty("matched_queries") @JsonDeserialize(contentUsing =
+      classOf[MatchedQueriesDeserializer]
+    ) matchedQueries: Option[Set[String]]
 ) extends Hit {
+
+  def matchedQueriesScores: Map[String, Double] = matchedQueries match {
+    case Some(scored: ScoredMatchedQueries) => scored.scores
+    case _                                  => Map.empty
+  }
 
   def highlight: Map[String, Seq[String]]           = _highlight.getOrElse(Map.empty)
   def highlightFragments(name: String): Seq[String] = highlight.getOrElse(name, Nil)
