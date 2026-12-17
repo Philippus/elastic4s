@@ -73,10 +73,8 @@ trait UpdateHandlers {
       request.parent.foreach(params.put("parent", _))
       request.routing.foreach(params.put("routing", _))
       request.refresh.map(RefreshPolicyHttpValue.apply).foreach(params.put("refresh", _))
-      request.version.map(_.toString).foreach(params.put("version", _))
       request.ifPrimaryTerm.map(_.toString).foreach(params.put("if_primary_term", _))
       request.ifSeqNo.map(_.toString).foreach(params.put("if_seq_no", _))
-      request.versionType.foreach(params.put("version_type", _))
       request.waitForActiveShards.foreach(params.put("wait_for_active_shards", _))
 
       val body   = UpdateBuilderFn(request)
