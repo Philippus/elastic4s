@@ -54,9 +54,9 @@ class TaskHandlersTest extends AnyFlatSpec with TaskHandlers {
     request.params shouldBe Map("detailed" -> "false", "wait_for_completion" -> "false")
   }
 
-  it should "include timeout and master_timeout" in {
+  it should "include timeout but not master_timeout" in {
     val request = ListTaskHandler.build(ListTasks(Nil).timeout(3.seconds).masterTimeout(1.second))
-    request.params shouldBe Map("timeout" -> "3000ms", "master_timeout" -> "1000ms")
+    request.params shouldBe Map("timeout" -> "3000ms")
   }
 
   "CancelTaskHandler" should "build a bare request" in {
@@ -71,12 +71,11 @@ class TaskHandlersTest extends AnyFlatSpec with TaskHandlers {
       Map("nodes" -> "n1", "actions" -> "a1,a2")
   }
 
-  it should "include timeout, parent_task_id and wait_for_completion" in {
+  it should "include parent_task_id and wait_for_completion but not timeout" in {
     val request = CancelTaskHandler.build(
       CancelTasksRequest(Nil).timeout(3.seconds).parentTaskId("n1:1").waitForCompletion(true)
     )
     request.params shouldBe Map(
-      "timeout"             -> "3000ms",
       "parent_task_id"      -> "n1:1",
       "wait_for_completion" -> "true"
     )
