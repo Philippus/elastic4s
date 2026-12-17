@@ -5,9 +5,9 @@ case class SemanticQuery(
     query: String,
     boost: Option[Double] = None,
     queryName: Option[String] = None,
-    inner: Option[InnerHit] = None
+    lenient: Option[Boolean] = None
 ) extends Query {
   def boost(boost: Double): SemanticQuery         = copy(boost = Some(boost))
   def queryName(queryName: String): SemanticQuery = copy(queryName = Some(queryName))
-  def inner(inner: InnerHit): SemanticQuery       = copy(inner = Some(inner))
+  def lenient(lenient: Boolean): SemanticQuery    = copy(lenient = Some(lenient))
 }
