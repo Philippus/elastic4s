@@ -10,7 +10,6 @@ class BooleanFieldTest extends AnyFunSuite with Matchers {
     val field = BooleanField(
       name = "myfield",
       store = Some(true),
-      boost = Some(1.2),
       nullValue = Some(false),
       index = Some(true),
       copyTo = List("q", "er"),
@@ -24,7 +23,7 @@ class BooleanFieldTest extends AnyFunSuite with Matchers {
     )
 
     val jsonStringValue =
-      """{"type":"boolean","boost":1.2,"copy_to":["q","er"],"index":true,"null_value":false,"store":true,"meta":{"banana":"yellow","strawberry":"red"},"ignore_malformed":false,"time_series_dimension":false,"fields":{"raw":{"type":"keyword"},"english":{"type":"text","analyzer":"english"}}}"""
+      """{"type":"boolean","copy_to":["q","er"],"index":true,"null_value":false,"store":true,"meta":{"banana":"yellow","strawberry":"red"},"ignore_malformed":false,"time_series_dimension":false,"fields":{"raw":{"type":"keyword"},"english":{"type":"text","analyzer":"english"}}}"""
     ElasticFieldBuilderFn(field).string shouldBe jsonStringValue
     ElasticFieldBuilderFn.construct(
       field.name,

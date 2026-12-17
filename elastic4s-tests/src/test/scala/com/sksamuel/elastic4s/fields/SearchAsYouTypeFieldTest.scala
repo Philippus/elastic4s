@@ -18,13 +18,12 @@ class SearchAsYouTypeFieldTest extends AnyFlatSpec with Matchers with ElasticApi
       .indexOptions("freqs")
       .norms(true)
       .copyTo("copy1", "copy2")
-      .boost(1.2)
       .ignoreAbove(30)
       .similarity("classic")
       .maxShingleSize(4)
 
     val expectedJson =
-      """{"type":"search_as_you_type","analyzer":"foo","search_analyzer":"bar","boost":1.2,"copy_to":["copy1","copy2"],"index":true,"norms":true,"store":true,"fielddata":true,"ignore_above":30,"index_options":"freqs","similarity":"classic","max_shingle_size":4}"""
+      """{"type":"search_as_you_type","analyzer":"foo","search_analyzer":"bar","copy_to":["copy1","copy2"],"index":true,"norms":true,"store":true,"fielddata":true,"ignore_above":30,"index_options":"freqs","similarity":"classic","max_shingle_size":4}"""
     SearchAsYouTypeFieldBuilderFn.build(field).string shouldBe expectedJson
     SearchAsYouTypeFieldBuilderFn.toField(
       field.name,

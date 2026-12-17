@@ -13,8 +13,7 @@
         },
         "properties": {
             "name": {
-                "type": "ip",
-                "boost": 1.0
+                "type": "ip"
             },
             "location": {
                 "type": "integer",

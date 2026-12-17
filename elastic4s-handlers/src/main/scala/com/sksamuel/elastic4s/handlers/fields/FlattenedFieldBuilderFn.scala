@@ -22,7 +22,6 @@ object FlattenedFieldBuilderFn {
     val builder = XContentFactory.jsonBuilder()
     builder.field("type", field.`type`)
 
-    field.boost.foreach(builder.field("boost", _))
     field.depthLimit.foreach(builder.field("depth_limit", _))
     field.docValues.foreach(builder.field("doc_values", _))
     field.eagerGlobalOrdinals.foreach(builder.field("eager_global_ordinals", _))
