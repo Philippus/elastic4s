@@ -325,6 +325,42 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support SemanticTextField with `recursive` strategy chunking settings using separator_group" in {
+      val field      =
+        SemanticTextField("semantic_text_field", "my-elser-endpoint")
+          .chunkingSettings(ChunkingSettings.recursive(100, "markdown"))
+      val jsonString =
+        """{"type":"semantic_text","inference_id":"my-elser-endpoint","chunking_settings":{"strategy":"recursive","max_chunk_size":100,"separator_group":"markdown"}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support SemanticTextField with `recursive` strategy chunking settings using separators" in {
+      val field      =
+        SemanticTextField("semantic_text_field", "my-elser-endpoint")
+          .chunkingSettings(ChunkingSettings.recursive(100, List("\n\n", "\n")))
+      val jsonString =
+        """{"type":"semantic_text","inference_id":"my-elser-endpoint","chunking_settings":{"strategy":"recursive","max_chunk_size":100,"separators":["\n\n","\n"]}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support SemanticTextField with an unknown chunking strategy" in {
+      val field      =
+        SemanticTextField("semantic_text_field", "my-elser-endpoint")
+          .chunkingSettings(ChunkingSettings(strategy = "future", maxChunkSize = Some(5)))
+      val jsonString =
+        """{"type":"semantic_text","inference_id":"my-elser-endpoint","chunking_settings":{"strategy":"future","max_chunk_size":5}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
     "support KeywordField with time_series_dimension and meta" in {
       val field      = KeywordField("keyword_field", timeSeriesDimension = Some(true), meta = Map("unit" -> "ms"))
       val jsonString = """{"type":"keyword","time_series_dimension":true,"meta":{"unit":"ms"}}"""
