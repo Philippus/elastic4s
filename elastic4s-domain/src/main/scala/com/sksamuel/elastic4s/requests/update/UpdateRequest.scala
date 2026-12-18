@@ -29,7 +29,8 @@ case class UpdateRequest(
     upsertSource: Option[String] = None,
     upsertFields: Map[String, Any] = Map.empty,
     documentFields: Map[String, Any] = Map.empty,
-    documentSource: Option[String] = None
+    documentSource: Option[String] = None,
+    includeSourceOnError: Option[Boolean] = None
 ) extends BulkCompatibleRequest {
   require(index != null, "index must not be null or empty")
   require(id.nonEmpty, "id must not be null or empty")
@@ -112,11 +113,13 @@ case class UpdateRequest(
   def upsert[T](t: T)(implicit indexable: Indexable[T]): UpdateRequest = upsert(indexable.json(t))
   def upsert(doc: String): UpdateRequest                               = copy(upsertSource = doc.some)
 
-  def versionType(versionType: String): UpdateRequest              = copy(versionType = versionType.some)
-  def version(version: Long): UpdateRequest                        = copy(version = version.some)
-  def ifSeqNo(ifSeqNo: Long): UpdateRequest                        = copy(ifSeqNo = ifSeqNo.some)
-  def ifPrimaryTerm(ifPrimaryTerm: Long): UpdateRequest            =
+  def versionType(versionType: String): UpdateRequest                    = copy(versionType = versionType.some)
+  def version(version: Long): UpdateRequest                              = copy(version = version.some)
+  def ifSeqNo(ifSeqNo: Long): UpdateRequest                              = copy(ifSeqNo = ifSeqNo.some)
+  def ifPrimaryTerm(ifPrimaryTerm: Long): UpdateRequest                  =
     copy(ifPrimaryTerm = ifPrimaryTerm.some)
-  def waitForActiveShards(waitForActiveShards: Int): UpdateRequest =
+  def waitForActiveShards(waitForActiveShards: Int): UpdateRequest       =
     copy(waitForActiveShards = waitForActiveShards.some)
+  def includeSourceOnError(includeSourceOnError: Boolean): UpdateRequest =
+    copy(includeSourceOnError = includeSourceOnError.some)
 }

@@ -21,7 +21,8 @@ case class IndexRequest(
     ifPrimaryTerm: Option[Long] = None,
     versionType: Option[VersionType] = None,
     fields: Seq[FieldValue] = Nil,
-    source: Option[String] = None
+    source: Option[String] = None,
+    includeSourceOnError: Option[Boolean] = None
 ) extends BulkCompatibleRequest {
   require(index != null, "index must not be null or empty")
 
@@ -53,6 +54,9 @@ case class IndexRequest(
 
   // if set to true then trying to update a document will fail
   def createOnly(createOnly: Boolean): IndexRequest = copy(createOnly = createOnly.some)
+
+  def includeSourceOnError(includeSourceOnError: Boolean): IndexRequest =
+    copy(includeSourceOnError = includeSourceOnError.some)
 
   def fields(_fields: (String, Any)*): IndexRequest          = fields(_fields.toMap)
   def fields(_fields: Iterable[(String, Any)]): IndexRequest = fields(_fields.toMap)

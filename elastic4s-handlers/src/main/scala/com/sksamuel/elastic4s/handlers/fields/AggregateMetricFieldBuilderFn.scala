@@ -5,10 +5,11 @@ import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
 
 object AggregateMetricFieldBuilderFn {
   def toField(name: String, values: Map[String, Any]): AggregateMetricField = {
+    val metrics = values.get("metrics").map(_.asInstanceOf[Seq[String]]).getOrElse(Seq.empty)
     AggregateMetricField(
       name,
-      values.get("metrics").map(_.asInstanceOf[Seq[String]]).getOrElse(Seq.empty),
-      values.get("default_metric").map(_.asInstanceOf[String]).get
+      metrics,
+      values.get("default_metric").map(_.asInstanceOf[String]).orElse(metrics.headOption).getOrElse("")
     )
   }
 

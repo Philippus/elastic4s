@@ -46,6 +46,7 @@ trait IndexHandlers {
       request.ifPrimaryTerm.map(_.toString).foreach(params.put("if_primary_term", _))
       request.ifSeqNo.map(_.toString).foreach(params.put("if_seq_no", _))
       request.versionType.map(VersionTypeHttpString.apply).foreach(params.put("version_type", _))
+      request.includeSourceOnError.foreach(v => params.put("include_source_on_error", v.toString))
 
       val body   = IndexContentBuilder(request)
       val entity = ByteArrayEntity(body.getBytes(StandardCharsets.UTF_8), Some("application/json"))
