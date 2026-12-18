@@ -459,6 +459,20 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support HistogramField with coerce, meta and time_series_metric" in {
+      val field      = HistogramField("histogram_field")
+        .ignoreMalformed(true)
+        .coerce(false)
+        .meta(Map("unit" -> "ms"))
+        .timeSeriesMetric("histogram")
+      val jsonString =
+        """{"type":"histogram","ignore_malformed":true,"coerce":false,"meta":{"unit":"ms"},"time_series_metric":"histogram"}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
     "parse ES-shaped mappings with omitted or differently typed values" in {
       def parse(json: String) =
         ElasticFieldBuilderFn.construct("f", JacksonSupport.mapper.readValue[Map[String, Any]](json))
@@ -489,6 +503,20 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
     "support RankFeatureField with null_value" in {
       val field      = RankFeatureField("rank_feature_field", positiveScoreImpact = Some(false), nullValue = Some(1.5F))
       val jsonString = """{"type":"rank_feature","positive_score_impact":false,"null_value":1.5}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support ExponentialHistogramField with ignore_malformed, coerce, meta and time_series_metric" in {
+      val field      = ExponentialHistogramField("exponential_histogram_field")
+        .ignoreMalformed(true)
+        .coerce(false)
+        .meta(Map("unit" -> "ms"))
+        .timeSeriesMetric("histogram")
+      val jsonString =
+        """{"type":"exponential_histogram","ignore_malformed":true,"coerce":false,"meta":{"unit":"ms"},"time_series_metric":"histogram"}"""
       ElasticFieldBuilderFn(field).string shouldBe jsonString
       ElasticFieldBuilderFn.construct(
         field.name,
