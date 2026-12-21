@@ -6,6 +6,9 @@ import com.sksamuel.elastic4s.jackson.JacksonSupport
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
+import scala.annotation.nowarn
+
+@nowarn("cat=deprecation")
 class SearchAsYouTypeFieldTest extends AnyFlatSpec with Matchers with ElasticApi {
 
   "search as you type def" should "support additional text properties" in {
