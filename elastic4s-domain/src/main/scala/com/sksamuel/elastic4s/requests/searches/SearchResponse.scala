@@ -3,7 +3,7 @@ package com.sksamuel.elastic4s.requests.searches
 import com.fasterxml.jackson.annotation.JsonProperty
 import com.sksamuel.elastic4s.HitReader
 import com.sksamuel.elastic4s.json.{SourceAsContentBuilder, XContentBuilder}
-import com.sksamuel.elastic4s.requests.common.Shards
+import com.sksamuel.elastic4s.requests.common.{Clusters, Shards}
 import com.sksamuel.elastic4s.requests.searches.aggs.responses.Aggregations
 import com.sksamuel.elastic4s.requests.searches.suggestion.{
   CompletionSuggestionResult,
@@ -24,7 +24,10 @@ case class SearchResponse(
     @JsonProperty("_scroll_id") scrollId: Option[String],
     @JsonProperty("pit_id") pitId: Option[String],
     @JsonProperty("aggregations") private val _aggregationsAsMap: Map[String, Any],
-    hits: SearchHits
+    hits: SearchHits,
+    @JsonProperty("_clusters") clusters: Option[Clusters] = None,
+    profile: Option[Map[String, Any]] = None,
+    @JsonProperty("num_reduce_phases") numReducePhases: Option[Int] = None
 ) {
 
   def aggregationsAsMap: Map[String, Any] = Option(_aggregationsAsMap).getOrElse(Map.empty)
