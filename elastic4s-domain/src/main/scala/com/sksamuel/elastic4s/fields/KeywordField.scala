@@ -2,10 +2,13 @@ package com.sksamuel.elastic4s.fields
 
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 
+import scala.annotation.nowarn
+
 object KeywordField {
   val `type`: String = "keyword"
 }
 // https://www.elastic.co/guide/en/elasticsearch/reference/current/keyword.html#keyword-field-type
+@nowarn("cat=deprecation")
 case class KeywordField(
     name: String,
     boost: Option[Double] = None,
@@ -22,6 +25,10 @@ case class KeywordField(
     similarity: Option[String] = None,
     splitQueriesOnWhitespace: Option[Boolean] = None,
     store: Option[Boolean] = None,
+    @deprecated(
+      "Elasticsearch no longer accepts the term_vector parameter for keyword fields and it is not sent",
+      "9.5.3"
+    )
     termVector: Option[String] = None,
     meta: Map[String, String] = Map.empty,
     timeSeriesDimension: Option[Boolean] = None
