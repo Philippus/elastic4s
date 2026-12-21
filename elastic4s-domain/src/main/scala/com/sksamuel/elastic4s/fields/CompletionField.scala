@@ -1,14 +1,20 @@
 package com.sksamuel.elastic4s.fields
 
+import scala.annotation.nowarn
+
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 
 object CompletionField {
   val `type`: String = "completion"
 }
+@nowarn("cat=deprecation")
 case class CompletionField(
     name: String,
     analyzer: Option[String] = None,
-    boost: Option[Double] = None,
+    @deprecated(
+      "Elasticsearch no longer accepts boost on field mappings; use the query-level boost instead",
+      "9.5.3"
+    ) boost: Option[Double] = None,
     copyTo: Seq[String] = Nil,
     index: Option[Boolean] = None,
     indexOptions: Option[String] = None,

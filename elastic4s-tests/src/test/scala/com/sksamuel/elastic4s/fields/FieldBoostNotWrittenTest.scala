@@ -5,6 +5,9 @@ import com.sksamuel.elastic4s.handlers.fields.ElasticFieldBuilderFn
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 
+import scala.annotation.nowarn
+
+@nowarn("cat=deprecation")
 class FieldBoostNotWrittenTest extends AnyFunSuite with Matchers {
   test("field mappings do not contain boost") {
     val fields = Seq(

@@ -1,14 +1,20 @@
 package com.sksamuel.elastic4s.fields
 
+import scala.annotation.nowarn
+
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 
 object KeywordField {
   val `type`: String = "keyword"
 }
 // https://www.elastic.co/guide/en/elasticsearch/reference/current/keyword.html#keyword-field-type
+@nowarn("cat=deprecation")
 case class KeywordField(
     name: String,
-    boost: Option[Double] = None,
+    @deprecated(
+      "Elasticsearch no longer accepts boost on field mappings; use the query-level boost instead",
+      "9.5.3"
+    ) boost: Option[Double] = None,
     copyTo: Seq[String] = Nil,
     docValues: Option[Boolean] = None,
     eagerGlobalOrdinals: Option[Boolean] = None,

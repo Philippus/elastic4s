@@ -1,15 +1,21 @@
 package com.sksamuel.elastic4s.fields
 
+import scala.annotation.nowarn
+
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 
 object SearchAsYouTypeField {
   val `type`: String = "search_as_you_type"
 }
+@nowarn("cat=deprecation")
 case class SearchAsYouTypeField(
     name: String,
     analyzer: Option[String] = None,
     searchAnalyzer: Option[String] = None,
-    boost: Option[Double] = None,
+    @deprecated(
+      "Elasticsearch no longer accepts boost on field mappings; use the query-level boost instead",
+      "9.5.3"
+    ) boost: Option[Double] = None,
     copyTo: Seq[String] = Nil,
     docValues: Option[Boolean] =
       None, // https://www.elastic.co/guide/en/elasticsearch/reference/current/doc-values.html
@@ -38,7 +44,10 @@ case class SearchAsYouTypeField(
   def norms(norms: Boolean): SearchAsYouTypeField               = copy(norms = norms.some)
   def termVector(termVector: String): SearchAsYouTypeField      = copy(termVector = termVector.some)
   def similarity(similarity: String): SearchAsYouTypeField      = copy(similarity = similarity.some)
-  def boost(boost: Double): SearchAsYouTypeField                = copy(boost = boost.some)
+  @deprecated(
+    "Elasticsearch no longer accepts boost on field mappings; use the query-level boost instead",
+    "9.5.3"
+  ) def boost(boost: Double): SearchAsYouTypeField              = copy(boost = boost.some)
   def ignoreAbove(ignoreAbove: Int): SearchAsYouTypeField       = copy(ignoreAbove = ignoreAbove.some)
   def maxShingleSize(maxShingleSize: Int): SearchAsYouTypeField = copy(maxShingleSize = maxShingleSize.some)
 }
