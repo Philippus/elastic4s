@@ -1,10 +1,12 @@
 package com.sksamuel.elastic4s.fields
 
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
+import scala.annotation.nowarn
 
 object GeoPointField {
   val `type`: String = "geo_point"
 }
+@nowarn("cat=deprecation")
 case class GeoPointField(
     name: String,
     boost: Option[Double] = None,
@@ -13,7 +15,10 @@ case class GeoPointField(
     ignoreMalformed: Option[Boolean] = None,
     ignoreZValue: Option[Boolean] = None,
     index: Option[Boolean] = None,
-    norms: Option[Boolean] = None,
+    @deprecated(
+      "The geo_point mapper does not support this parameter and it is not sent",
+      "9.5.3"
+    ) norms: Option[Boolean] = None,
     nullValue: Option[String] = None,
     store: Option[Boolean] = None,
     meta: Map[String, Any] = Map.empty
