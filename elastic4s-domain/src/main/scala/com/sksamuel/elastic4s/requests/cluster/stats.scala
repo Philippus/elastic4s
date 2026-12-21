@@ -1,9 +1,19 @@
 package com.sksamuel.elastic4s.requests.cluster
 
 import com.fasterxml.jackson.annotation.JsonProperty
+import com.sksamuel.elastic4s.ext.OptionImplicits.*
 import com.sksamuel.elastic4s.requests.cluster.ClusterStatsResponse.Indices
 
-case class ClusterStatsRequest()
+import scala.concurrent.duration.Duration
+
+case class ClusterStatsRequest(
+    includeRemotes: Option[Boolean] = None,
+    timeout: Option[String] = None
+) {
+  def includeRemotes(include: Boolean): ClusterStatsRequest = copy(includeRemotes = include.some)
+  def timeout(timeout: Duration): ClusterStatsRequest       = copy(timeout = s"${timeout.toNanos}nanos".some)
+  def timeout(timeout: String): ClusterStatsRequest         = copy(timeout = timeout.some)
+}
 
 object ClusterStatsResponse {
 
