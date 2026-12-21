@@ -4,7 +4,11 @@ case class PutPipelineRequest(
     id: String,
     description: String,
     processors: Seq[Processor] = Seq.empty,
-    version: Option[Int] = None
+    version: Option[Int] = None,
+    onFailure: Seq[Processor] = Seq.empty,
+    meta: Map[String, Any] = Map.empty,
+    deprecated: Option[Boolean] = None,
+    fieldAccessPattern: Option[String] = None
 )
 
 object PutPipelineRequest {
