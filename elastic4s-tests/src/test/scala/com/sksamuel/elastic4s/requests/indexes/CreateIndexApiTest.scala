@@ -32,10 +32,12 @@ import org.scalatest.OneInstancePerTest
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
+import scala.annotation.nowarn
 import scala.concurrent.duration.*
 import scala.io.Source
 import scala.util.Using
 
+@nowarn("cat=deprecation")
 class CreateIndexApiTest extends AnyFlatSpec with JsonSugar with Matchers with OneInstancePerTest {
 
   "the index dsl" should "generate json to include mapping properties" in {

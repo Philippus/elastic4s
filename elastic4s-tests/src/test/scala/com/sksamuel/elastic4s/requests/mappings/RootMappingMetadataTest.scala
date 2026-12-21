@@ -5,6 +5,9 @@ import com.sksamuel.elastic4s.handlers.index.mapping.MappingBuilderFn
 import org.scalatest.matchers.should.Matchers
 import org.scalatest.wordspec.AnyWordSpec
 
+import scala.annotation.nowarn
+
+@nowarn("cat=deprecation")
 class RootMappingMetadataTest extends AnyWordSpec with Matchers with ElasticApi {
 
   "mapping builder" should {
