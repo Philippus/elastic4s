@@ -32,12 +32,24 @@ case class ReindexRequest(
     slices: Option[Int] = None,
     slice: Option[Slice] = None,
     versionType: Option[VersionType] = None,
-    pipeline: Option[String] = None
+    pipeline: Option[String] = None,
+    remoteApiKey: Option[String] = None,
+    remoteHeaders: Map[String, String] = Map.empty,
+    remoteSocketTimeout: Option[FiniteDuration] = None,
+    remoteConnectTimeout: Option[FiniteDuration] = None
 ) {
 
   def remote(uri: String): ReindexRequest                             = copy(remoteHost = Option(uri))
   def remote(uri: String, user: String, pass: String): ReindexRequest =
     copy(remoteHost = Option(uri), remoteUser = Option(user), remotePass = Option(pass))
+
+  def remoteApiKey(apiKey: String): ReindexRequest = copy(remoteApiKey = apiKey.some)
+
+  def remoteHeaders(headers: Map[String, String]): ReindexRequest = copy(remoteHeaders = headers)
+
+  def remoteSocketTimeout(timeout: FiniteDuration): ReindexRequest = copy(remoteSocketTimeout = timeout.some)
+
+  def remoteConnectTimeout(timeout: FiniteDuration): ReindexRequest = copy(remoteConnectTimeout = timeout.some)
 
   def timeout(timeout: FiniteDuration): ReindexRequest = copy(timeout = timeout.some)
 
