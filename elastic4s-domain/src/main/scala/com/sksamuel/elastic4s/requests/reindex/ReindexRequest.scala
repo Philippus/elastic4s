@@ -5,17 +5,27 @@ import com.sksamuel.elastic4s.requests.common.{RefreshPolicy, Slice, Slicing, Ve
 import com.sksamuel.elastic4s.requests.script.Script
 import com.sksamuel.elastic4s.requests.searches.queries.Query
 import com.sksamuel.elastic4s.{Index, Indexes}
+import scala.annotation.nowarn
 import scala.concurrent.duration.FiniteDuration
 
+@nowarn("cat=deprecation")
 case class ReindexRequest(
     sourceIndexes: Indexes,
     targetIndex: Index,
     filter: Option[Query] = None,
     requestsPerSecond: Option[Float] = None,
     refresh: Option[RefreshPolicy] = None,
+    @deprecated(
+      "Elasticsearch does not support this option for reindex requests and it is not sent",
+      "9.5.3"
+    ) maxRetries: Option[Int] = None,
     waitForCompletion: Option[Boolean] = None,
     waitForActiveShards: Option[Int] = None,
     timeout: Option[FiniteDuration] = None,
+    @deprecated(
+      "Elasticsearch does not support this option for reindex requests and it is not sent",
+      "9.5.3"
+    ) retryBackoffInitialTime: Option[FiniteDuration] = None,
     shouldStoreResult: Option[Boolean] = None,
     proceedOnConflicts: Option[Boolean] = None,
     remoteHost: Option[String] = None,
@@ -46,11 +56,18 @@ case class ReindexRequest(
   def requestsPerSecond(requestsPerSecond: Float): ReindexRequest =
     copy(requestsPerSecond = requestsPerSecond.some)
 
+  @deprecated("Elasticsearch does not support this option for reindex requests and it is not sent", "9.5.3")
+  def maxRetries(maxRetries: Int): ReindexRequest = copy(maxRetries = maxRetries.some)
+
   def waitForActiveShards(count: Int): ReindexRequest =
     copy(waitForActiveShards = count.some)
 
   def waitForCompletion(waitForCompletion: Boolean): ReindexRequest =
     copy(waitForCompletion = waitForCompletion.some)
+
+  @deprecated("Elasticsearch does not support this option for reindex requests and it is not sent", "9.5.3")
+  def retryBackoffInitialTime(retryBackoffInitialTime: FiniteDuration): ReindexRequest =
+    copy(retryBackoffInitialTime = retryBackoffInitialTime.some)
 
   def maxDocs(maxDocs: Int): ReindexRequest = copy(maxDocs = maxDocs.some)
 
