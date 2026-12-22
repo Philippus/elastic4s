@@ -26,7 +26,7 @@ object Dependencies {
   val ScalatestVersion               = "3.2.20"
   val Slf4jVersion                   = "2.0.20"
   val SprayJsonVersion               = "1.3.6"
-  val SttpVersion                    = "3.11.0"
+  val SttpVersion                    = "3.11.1"
   val Sttp4Version                   = "4.0.27"
   val ZIOJson1Version                = "0.1.5"
   val ZIO1Version                    = "1.0.18"

@@ -34,6 +34,12 @@ object DenseVectorFieldBuilderFn {
     DenseVectorIndexOptionsRescoreVector(values.get("oversample").map(_.asInstanceOf[Double].toFloat).get)
 
   private[fields] def getIndexOptions(values: Map[String, Any]): DenseVectorIndexOptions =
+    getTypedIndexOptions(values).copy(
+      flatIndexThreshold = values.get("flat_index_threshold").map(_.asInstanceOf[Int]),
+      onDiskMerge = values.get("on_disk_merge").map(_.asInstanceOf[Boolean])
+    )
+
+  private def getTypedIndexOptions(values: Map[String, Any]): DenseVectorIndexOptions =
     values("type").asInstanceOf[String] match {
       case DenseVectorField.Hnsw.name     => DenseVectorIndexOptions(
           DenseVectorField.Hnsw,
@@ -113,7 +119,7 @@ object DenseVectorFieldBuilderFn {
             Any
           ]]).map(getDenseVectorIndexOptionsRescoreVector),
           values.get("cluster_size").map(_.asInstanceOf[Int]),
-          values.get("default_visit_percentage").map(_.asInstanceOf[Int]),
+          values.get("default_visit_percentage").map(_.asInstanceOf[Number].intValue),
           values.get("precondition").map(_.asInstanceOf[Boolean]),
           values.get("bits").map(_.asInstanceOf[Int]),
           values.get("on_disk_rescore").map(_.asInstanceOf[Boolean])
@@ -144,6 +150,9 @@ object DenseVectorFieldBuilderFn {
       options.bits.foreach(builder.field("bits", _))
       options.onDiskRescore.foreach(builder.field("on_disk_rescore", _))
     }
+    if (Seq(Hnsw, Int8Hnsw, Int4Hnsw, BbqHnsw, BbqDisk).contains(options.`type`))
+      options.flatIndexThreshold.foreach(builder.field("flat_index_threshold", _))
+    options.onDiskMerge.foreach(builder.field("on_disk_merge", _))
     if (Seq(Int8Hnsw, Int4Hnsw, Int8Flat, Int4Flat, BbqHnsw, BbqFlat, BbqDisk).contains(options.`type`)) {
       options.rescoreVector.foreach { rescoreVector =>
         builder.startObject("rescore_vector")

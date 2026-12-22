@@ -13,7 +13,15 @@ object GeoPointFieldBuilderFn {
     values.get("ignore_z_value").map(_.asInstanceOf[Boolean]),
     values.get("index").map(_.asInstanceOf[Boolean]),
     values.get("norms").map(_.asInstanceOf[Boolean]),
-    values.get("null_value").map(_.asInstanceOf[String]),
+    values.get("null_value").flatMap {
+      case s: String    => Some(s)
+      case m: Map[?, ?] =>
+        for {
+          lat <- m.asInstanceOf[Map[String, Any]].get("lat")
+          lon <- m.asInstanceOf[Map[String, Any]].get("lon")
+        } yield s"$lat,$lon"
+      case _            => None
+    },
     values.get("store").map(_.asInstanceOf[Boolean])
   )
 

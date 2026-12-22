@@ -29,7 +29,10 @@ object IcuCollationKeywordFieldBuilderFn {
       docValues = values.get("doc_values").map(_.asInstanceOf[Boolean]),
       ignoreAbove = values.get("ignore_above").map(_.asInstanceOf[Int]),
       nullValue = values.get("null_value").map(_.asInstanceOf[String]),
-      store = values.get("store").map(_.asInstanceOf[Boolean])
+      store = values.get("store").map(_.asInstanceOf[Boolean]),
+      rules = values.get("rules").map(_.asInstanceOf[String]),
+      indexOptions = values.get("index_options").map(_.asInstanceOf[String]),
+      norms = values.get("norms").map(_.asInstanceOf[Boolean])
     )
 
   def build(field: IcuCollationKeywordField): XContentBuilder = {
@@ -59,6 +62,9 @@ object IcuCollationKeywordFieldBuilderFn {
     field.ignoreAbove.foreach(builder.field("ignore_above", _))
     field.nullValue.foreach(builder.field("null_value", _))
     field.store.foreach(builder.field("store", _))
+    field.rules.foreach(builder.field("rules", _))
+    field.indexOptions.foreach(builder.field("index_options", _))
+    field.norms.foreach(builder.field("norms", _))
 
     builder.endObject()
   }
