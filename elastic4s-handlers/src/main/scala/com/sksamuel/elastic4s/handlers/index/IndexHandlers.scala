@@ -38,7 +38,6 @@ trait IndexHandlers {
           params.put("op_type", "create")
       )
       request.routing.foreach(params.put("routing", _))
-      request.parent.foreach(params.put("parent", _))
       request.timeout.foreach(params.put("timeout", _))
       request.pipeline.foreach(params.put("pipeline", _))
       request.refresh.map(RefreshPolicyHttpValue.apply).foreach(params.put("refresh", _))

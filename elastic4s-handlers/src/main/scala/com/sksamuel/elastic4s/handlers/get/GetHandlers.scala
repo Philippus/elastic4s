@@ -73,7 +73,6 @@ trait GetHandlers {
       }
       if (request.storedFields.nonEmpty)
         params.put("stored_fields", request.storedFields.mkString(","))
-      request.parent.foreach(params.put("parent", _))
       request.routing.foreach(params.put("routing", _))
       request.preference.foreach(params.put("preference", _))
       request.refresh.map(_.toString).foreach(params.put("refresh", _))
