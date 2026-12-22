@@ -54,7 +54,6 @@ object KeywordFieldBuilderFn {
     field.nullValue.foreach(builder.field("null_value", _))
     field.store.foreach(builder.field("store", _))
     field.similarity.foreach(builder.field("similarity", _))
-    field.termVector.foreach(builder.field("term_vector", _))
     field.splitQueriesOnWhitespace.foreach(builder.field("split_queries_on_whitespace", _))
     field.timeSeriesDimension.foreach(builder.field("time_series_dimension", _))
 

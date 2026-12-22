@@ -411,6 +411,10 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "not write term_vector for KeywordField" in {
+      val field = KeywordField("keyword_field", termVector = Some("yes"))
+      ElasticFieldBuilderFn(field).string shouldBe """{"type":"keyword"}"""
+    }
     "support IpField with time_series_dimension" in {
       val field      = IpField("ip_field", timeSeriesDimension = Some(true))
       val jsonString = """{"type":"ip","time_series_dimension":true}"""
