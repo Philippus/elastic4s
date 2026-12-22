@@ -33,7 +33,6 @@ object GeoPointFieldBuilderFn {
     field.ignoreMalformed.foreach(builder.field("ignore_malformed", _))
     field.ignoreZValue.foreach(builder.field("ignore_z_value", _))
     field.index.foreach(builder.field("index", _))
-    field.norms.foreach(builder.field("norms", _))
     field.nullValue.foreach(builder.field("null_value", _))
     field.store.foreach(builder.field("store", _))
 

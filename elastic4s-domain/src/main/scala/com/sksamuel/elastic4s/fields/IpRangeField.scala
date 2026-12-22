@@ -14,7 +14,10 @@ case class IpRangeField(
     ) boost: Option[Double] = None,
     coerce: Option[Boolean] = None,
     index: Option[Boolean] = None,
-    format: Option[String] = None,
+    @deprecated(
+      "The ip_range mapper does not support this parameter and it is not sent",
+      "9.5.3"
+    ) format: Option[String] = None,
     store: Option[Boolean] = None
 ) extends RangeField {
   override def `type`: String = "ip_range"

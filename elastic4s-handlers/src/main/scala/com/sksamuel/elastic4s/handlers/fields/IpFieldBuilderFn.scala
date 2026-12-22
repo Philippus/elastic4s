@@ -44,7 +44,6 @@ object IpRangeFieldBuilderFn {
     val builder = XContentFactory.jsonBuilder()
     builder.field("type", field.`type`)
     field.index.foreach(builder.field("index", _))
-    field.format.foreach(builder.field("format", _))
     field.coerce.foreach(builder.field("coerce", _))
     field.store.foreach(builder.field("store", _))
     builder.endObject()
