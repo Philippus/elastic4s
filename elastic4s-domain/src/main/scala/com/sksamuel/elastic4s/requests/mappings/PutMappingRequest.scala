@@ -6,6 +6,9 @@ import com.sksamuel.elastic4s.fields.ElasticField
 import com.sksamuel.elastic4s.requests.mappings.dynamictemplate.{DynamicMapping, DynamicTemplateRequest}
 import com.sksamuel.elastic4s.requests.searches.RuntimeMapping
 
+import scala.annotation.nowarn
+
+@nowarn("cat=deprecation")
 case class PutMappingRequest(
     indexes: Indexes,
     properties: Seq[ElasticField] = Nil,
@@ -13,6 +16,7 @@ case class PutMappingRequest(
     ignoreUnavailable: Option[Boolean] = None,
     allowNoIndices: Option[Boolean] = None,
     expandWildcards: Option[Boolean] = None,
+    @deprecated("Elasticsearch no longer accepts the _all root mapping parameter and it is not sent", "9.5.3")
     all: Option[Boolean] = None,
     source: Option[Boolean] = None,
     sourceExcludes: Seq[String] = Nil,
@@ -20,9 +24,13 @@ case class PutMappingRequest(
     numericDetection: Option[Boolean] = None,
     size: Option[Boolean] = None,
     dynamicDateFormats: Seq[String] = Nil,
+    @deprecated("Elasticsearch no longer accepts the _analyzer root mapping parameter and it is not sent", "9.5.3")
     analyzer: Option[String] = None,
+    @deprecated("Elasticsearch no longer accepts the _boost root mapping parameter and it is not sent", "9.5.3")
     boostName: Option[String] = None,
+    @deprecated("Elasticsearch no longer accepts the _boost root mapping parameter and it is not sent", "9.5.3")
     boostNullValue: Option[Double] = None,
+    @deprecated("Elasticsearch no longer accepts the _parent root mapping parameter and it is not sent", "9.5.3")
     parent: Option[String] = None,
     dynamic: Option[DynamicMapping] = None,
     meta: Map[String, Any] = Map.empty,
@@ -33,6 +41,7 @@ case class PutMappingRequest(
     runtimes: Seq[RuntimeMapping] = Nil
 ) extends MappingDefinitionLike {
 
+  @deprecated("Elasticsearch no longer accepts the _all root mapping parameter and it is not sent", "9.5.3")
   def all(all: Boolean): PutMappingRequest       = copy(all = all.some)
   def source(source: Boolean): PutMappingRequest = copy(source = source.some)
 
@@ -43,11 +52,15 @@ case class PutMappingRequest(
   def sourceExcludes(sourceExcludes: Iterable[String]): PutMappingRequest =
     copy(sourceExcludes = sourceExcludes.toSeq)
 
+  @deprecated("Elasticsearch no longer accepts the _analyzer root mapping parameter and it is not sent", "9.5.3")
   def analyzer(analyzer: String): PutMappingRequest = copy(analyzer = analyzer.some)
 
+  @deprecated("Elasticsearch no longer accepts the _boost root mapping parameter and it is not sent", "9.5.3")
   def boostName(boostName: String): PutMappingRequest = copy(boostName = boostName.some)
 
+  @deprecated("Elasticsearch no longer accepts the _boost root mapping parameter and it is not sent", "9.5.3")
   def boostNullValue(boostNullValue: Double): PutMappingRequest      = copy(boostNullValue = boostNullValue.some)
+  @deprecated("Elasticsearch no longer accepts the _parent root mapping parameter and it is not sent", "9.5.3")
   def parent(parent: String): PutMappingRequest                      = copy(parent = parent.some)
   def dynamic(dynamic: DynamicMapping): PutMappingRequest            = copy(dynamic = dynamic.some)
   def meta(map: Map[String, Any]): PutMappingRequest                 = copy(meta = map)
