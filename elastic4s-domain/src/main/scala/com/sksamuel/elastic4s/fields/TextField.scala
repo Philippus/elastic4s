@@ -1,15 +1,21 @@
 package com.sksamuel.elastic4s.fields
 
+import scala.annotation.nowarn
+
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 import com.sksamuel.elastic4s.requests.mappings.FielddataFrequencyFilter
 
 object TextField {
   val `type`: String = "text"
 }
+@nowarn("cat=deprecation")
 case class TextField(
     override val name: String,
     analyzer: Option[String] = None,
-    boost: Option[Double] = None,
+    @deprecated(
+      "Elasticsearch no longer accepts boost on field mappings; use the query-level boost instead",
+      "9.5.3"
+    ) boost: Option[Double] = None,
     copyTo: Seq[String] = Nil,
     eagerGlobalOrdinals: Option[Boolean] = None,
     fields: List[ElasticField] = Nil,
@@ -53,7 +59,10 @@ case class TextField(
   def termVector(termVector: String): TextField     = copy(termVector = termVector.some)
   def store(store: Boolean): TextField              = copy(store = store.some)
   def similarity(similarity: String): TextField     = copy(similarity = similarity.some)
-  def boost(boost: Double): TextField               = copy(boost = boost.some)
+  @deprecated(
+    "Elasticsearch no longer accepts boost on field mappings; use the query-level boost instead",
+    "9.5.3"
+  ) def boost(boost: Double): TextField             = copy(boost = boost.some)
 }
 
 case class IndexPrefixes(minChars: Int, maxChars: Int)

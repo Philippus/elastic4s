@@ -22,7 +22,6 @@ object TokenCountFieldBuilderFn {
     builder.field("type", field.`type`)
 
     field.analyzer.foreach(builder.field("analyzer", _))
-    field.boost.foreach(builder.field("boost", _))
     field.docValues.foreach(builder.field("doc_values", _))
     field.enablePositionIncrements.foreach(builder.field("enable_position_increments", _))
     field.index.foreach(builder.field("index", _))

@@ -63,7 +63,6 @@ object RangeFieldBuilderFn {
     val builder = XContentFactory.jsonBuilder()
     builder.field("type", field.`type`)
 
-    field.boost.foreach(builder.field("boost", _))
     field.index.foreach(builder.field("index", _))
     field.store.foreach(builder.field("store", _))
     field.coerce.foreach(builder.field("coerce", _))
