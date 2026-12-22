@@ -13,7 +13,8 @@ case class RestoreSnapshotRequest(
     renameReplacement: Option[String] = None,
     partial: Option[Boolean] = None,
     includeAliases: Option[Boolean] = None,
-    waitForCompletion: Option[Boolean] = None
+    waitForCompletion: Option[Boolean] = None,
+    restoreOverExisting: Option[Boolean] = None
 ) {
   require(snapshotName.nonEmpty, "snapshot name must not be null or empty")
   require(repositoryName.nonEmpty, "repo must not be null or empty")
@@ -24,6 +25,7 @@ case class RestoreSnapshotRequest(
   def waitForCompletion(wait: Boolean): RestoreSnapshotRequest        = copy(waitForCompletion = wait.some)
   def renamePattern(pattern: String): RestoreSnapshotRequest          = copy(renamePattern = pattern.some)
   def renameReplacement(str: String): RestoreSnapshotRequest          = copy(renameReplacement = str.some)
+  def restoreOverExisting(restore: Boolean): RestoreSnapshotRequest   = copy(restoreOverExisting = restore.some)
 
   def index(index: Index): RestoreSnapshotRequest       = copy(indices = index.toIndexes)
   def indices(indices: Indexes): RestoreSnapshotRequest = copy(indices = indices)
