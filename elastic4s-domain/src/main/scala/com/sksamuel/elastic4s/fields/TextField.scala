@@ -61,7 +61,11 @@ case class IndexPrefixes(minChars: Int, maxChars: Int)
 object MatchOnlyTextField {
   val `type`: String = "match_only_text"
 }
-case class MatchOnlyTextField(name: String, fields: List[ElasticField] = Nil) extends ElasticField {
+case class MatchOnlyTextField(
+    name: String,
+    fields: List[ElasticField] = Nil,
+    docValues: Option[Boolean] = None
+) extends ElasticField {
   override def `type`: String = MatchOnlyTextField.`type`
 }
 
