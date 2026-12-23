@@ -11,7 +11,8 @@ case class LinearDecayScore(
     decay: Option[Double] = None,
     weight: Option[Double] = None,
     multiValueMode: Option[MultiValueMode] = None,
-    override val filter: Option[Query] = None
+    override val filter: Option[Query] = None,
+    override val name: Option[String] = None
 ) extends ScoreFunction {
 
   def multiValueMode(multiValueMode: MultiValueMode): LinearDecayScore =
@@ -21,4 +22,5 @@ case class LinearDecayScore(
   def decay(decay: Double): LinearDecayScore   = copy(decay = decay.some)
   def offset(offset: Any): LinearDecayScore    = copy(offset = offset.some)
   def filter(filter: Query): LinearDecayScore  = copy(filter = filter.some)
+  def name(name: String): LinearDecayScore     = copy(name = name.some)
 }
