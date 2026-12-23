@@ -257,18 +257,19 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
-    "support DenseVectorField with flat_index_threshold and on_disk_merge index options" in {
+    "support DenseVectorField with on_disk_rescore, flat_index_threshold and on_disk_merge index options" in {
       val field      = DenseVectorField(
         "dense_vector_field",
         dims = Some(3),
         indexOptions = Some(DenseVectorIndexOptions(
           DenseVectorField.BbqDisk,
+          onDiskRescore = Some(true),
           flatIndexThreshold = Some(1000),
           onDiskMerge = Some(true)
         ))
       )
       val jsonString =
-        """{"type":"dense_vector","dims":3,"index_options":{"type":"bbq_disk","flat_index_threshold":1000,"on_disk_merge":true}}"""
+        """{"type":"dense_vector","dims":3,"index_options":{"type":"bbq_disk","on_disk_rescore":true,"flat_index_threshold":1000,"on_disk_merge":true}}"""
       ElasticFieldBuilderFn(field).string shouldBe jsonString
       ElasticFieldBuilderFn.construct(
         field.name,
@@ -472,6 +473,18 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support DenseVectorField with int8_hnsw on_disk_rescore" in {
+      val field      = DenseVectorField("dense_vector_field", dims = Some(128)).indexOptions(
+        DenseVectorIndexOptions(DenseVectorField.Int8Hnsw, m = Some(16), onDiskRescore = Some(true))
+      )
+      val jsonString =
+        """{"type":"dense_vector","dims":128,"index_options":{"type":"int8_hnsw","m":16,"on_disk_rescore":true}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
     "support HistogramField with coerce, meta and time_series_metric" in {
       val field      = HistogramField("histogram_field")
         .ignoreMalformed(true)
@@ -480,6 +493,18 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         .timeSeriesMetric("histogram")
       val jsonString =
         """{"type":"histogram","ignore_malformed":true,"coerce":false,"meta":{"unit":"ms"},"time_series_metric":"histogram"}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support DenseVectorField with int4_hnsw on_disk_rescore" in {
+      val field      = DenseVectorField("dense_vector_field", dims = Some(128)).indexOptions(
+        DenseVectorIndexOptions(DenseVectorField.Int4Hnsw, m = Some(16), onDiskRescore = Some(true))
+      )
+      val jsonString =
+        """{"type":"dense_vector","dims":128,"index_options":{"type":"int4_hnsw","m":16,"on_disk_rescore":true}}"""
       ElasticFieldBuilderFn(field).string shouldBe jsonString
       ElasticFieldBuilderFn.construct(
         field.name,
@@ -522,6 +547,18 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support DenseVectorField with bbq_hnsw on_disk_rescore" in {
+      val field      = DenseVectorField("dense_vector_field", dims = Some(128)).indexOptions(
+        DenseVectorIndexOptions(DenseVectorField.BbqHnsw, m = Some(16), onDiskRescore = Some(true))
+      )
+      val jsonString =
+        """{"type":"dense_vector","dims":128,"index_options":{"type":"bbq_hnsw","m":16,"on_disk_rescore":true}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
     "support ExponentialHistogramField with ignore_malformed, coerce, meta and time_series_metric" in {
       val field      = ExponentialHistogramField("exponential_histogram_field")
         .ignoreMalformed(true)
@@ -535,6 +572,12 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         field.name,
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
+    }
+    "not write on_disk_rescore for dense_vector index types that only accept false" in {
+      val field = DenseVectorField("dense_vector_field").indexOptions(
+        DenseVectorIndexOptions(DenseVectorField.Int8Flat, onDiskRescore = Some(true))
+      )
+      ElasticFieldBuilderFn(field).string shouldBe """{"type":"dense_vector","index_options":{"type":"int8_flat"}}"""
     }
     "support SearchAsYouTypeField with doc_values" in {
       val field      = SearchAsYouTypeField("search_as_you_type_field", docValues = Some(false))
