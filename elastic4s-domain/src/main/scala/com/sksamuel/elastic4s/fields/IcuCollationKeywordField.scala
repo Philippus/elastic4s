@@ -22,7 +22,10 @@ case class IcuCollationKeywordField(
     docValues: Option[Boolean] = None,
     ignoreAbove: Option[Int] = None,
     nullValue: Option[String] = None,
-    store: Option[Boolean] = None
+    store: Option[Boolean] = None,
+    rules: Option[String] = None,
+    indexOptions: Option[String] = None,
+    norms: Option[Boolean] = None
 ) extends ElasticField {
   override def `type`: String = "icu_collation_keyword"
 }

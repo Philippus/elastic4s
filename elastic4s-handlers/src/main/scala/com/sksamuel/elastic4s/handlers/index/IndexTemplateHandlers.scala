@@ -28,7 +28,25 @@ case class IndexTemplate(
     settings: Map[String, Any],
     mappings: Map[String, Any],
     aliases: Map[String, Any],
-    version: Option[Int]
+    version: Option[Int],
+    priority: Option[Int] = None,
+    template: Option[IndexTemplateBody] = None,
+    @JsonProperty("composed_of") composedOf: Seq[String] = Seq.empty,
+    @JsonProperty("_meta") meta: Map[String, Any] = Map.empty,
+    @JsonProperty("data_stream") dataStream: Option[Map[String, Any]] = None,
+    @JsonProperty("allow_auto_create") allowAutoCreate: Option[Boolean] = None,
+    @JsonProperty("ignore_missing_component_templates") ignoreMissingComponentTemplates: Seq[String] = Seq.empty,
+    deprecated: Option[Boolean] = None,
+    @JsonProperty("created_date_millis") createdDateMillis: Option[Long] = None,
+    @JsonProperty("created_date") createdDate: Option[String] = None,
+    @JsonProperty("modified_date_millis") modifiedDateMillis: Option[Long] = None,
+    @JsonProperty("modified_date") modifiedDate: Option[String] = None
+)
+
+case class IndexTemplateBody(
+    settings: Map[String, Any] = Map.empty,
+    mappings: Map[String, Any] = Map.empty,
+    aliases: Map[String, Any] = Map.empty
 )
 
 trait IndexTemplateHandlers {
@@ -50,7 +68,8 @@ trait IndexTemplateHandlers {
       val endpoint = "/_index_template/" + request.name
       val body     = CreateIndexTemplateBodyFn(request)
       val entity   = HttpEntity(body.string, "application/json")
-      ElasticRequest("PUT", endpoint, entity)
+      val params   = request.create.map(create => "create" -> create.toString).toMap
+      ElasticRequest("PUT", endpoint, params, entity)
     }
   }
 
@@ -68,9 +87,30 @@ trait IndexTemplateHandlers {
         response.statusCode match {
           case 200 =>
             val templates = ResponseHandler.fromResponse[GetIndexTemplatesResponse](response)
-            Right(templates)
+            Right(templates.copy(indexTemplates = templates.indexTemplates.map(normalize)))
           case _   => Left(ElasticErrorParser.parse(response))
         }
+
+    private def normalize(templates: Templates): Templates = {
+      val t        = templates.template
+      val body     = Option(t.template).flatten.map { b =>
+        IndexTemplateBody(
+          Option(b.settings).getOrElse(Map.empty),
+          Option(b.mappings).getOrElse(Map.empty),
+          Option(b.aliases).getOrElse(Map.empty)
+        )
+      }
+      val template = t.copy(
+        settings = Option(t.settings).filter(_.nonEmpty).orElse(body.map(_.settings)).getOrElse(Map.empty),
+        mappings = Option(t.mappings).filter(_.nonEmpty).orElse(body.map(_.mappings)).getOrElse(Map.empty),
+        aliases = Option(t.aliases).filter(_.nonEmpty).orElse(body.map(_.aliases)).getOrElse(Map.empty),
+        template = body,
+        composedOf = Option(t.composedOf).getOrElse(Seq.empty),
+        meta = Option(t.meta).getOrElse(Map.empty),
+        ignoreMissingComponentTemplates = Option(t.ignoreMissingComponentTemplates).getOrElse(Seq.empty)
+      )
+      templates.copy(template = template)
+    }
 
     override def build(request: GetIndexTemplateRequest): ElasticRequest = {
       val endpoint = s"/_index_template/" + request.indexes.string(true)

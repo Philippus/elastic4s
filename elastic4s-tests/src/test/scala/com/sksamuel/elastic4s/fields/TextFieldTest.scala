@@ -16,7 +16,6 @@ class TextFieldTest extends AnyFlatSpec with Matchers with ElasticApi {
       searchQuoteAnalyzer = Some(LanguageAnalyzers.english),
       fielddata = Some(true),
       store = Some(true),
-      boost = Some(1.2),
       index = Some(true),
       copyTo = List("q", "er"),
       positionIncrementGap = Some(3),
@@ -26,7 +25,7 @@ class TextFieldTest extends AnyFlatSpec with Matchers with ElasticApi {
     )
 
     val jsonStringValue =
-      """{"type":"text","analyzer":"bengali","boost":1.2,"copy_to":["q","er"],"index":true,"norms":true,"store":true,"fielddata":true,"position_increment_gap":3,"index_options":"freqs","search_analyzer":"norwegian","search_quote_analyzer":"english","similarity":"Classic1"}"""
+      """{"type":"text","analyzer":"bengali","copy_to":["q","er"],"index":true,"norms":true,"store":true,"fielddata":true,"position_increment_gap":3,"index_options":"freqs","search_analyzer":"norwegian","search_quote_analyzer":"english","similarity":"Classic1"}"""
     ElasticFieldBuilderFn(field).string shouldBe jsonStringValue
     ElasticFieldBuilderFn.construct(
       field.name,

@@ -13,8 +13,7 @@
         },
         "properties": {
             "name": {
-                "type": "ip",
-                "boost": 1.0
+                "type": "ip"
             },
             "location": {
                 "type": "integer",
@@ -27,9 +26,7 @@
                 "type": "float"
             },
             "area": {
-                "type": "geo_shape",
-                "tree": "quadtree",
-                "precision": "1m"
+                "type": "geo_shape"
             }
         }
     }

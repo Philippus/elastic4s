@@ -22,4 +22,15 @@ class PatternTextFieldTest extends AnyFunSuite with Matchers {
       JacksonSupport.mapper.readValue[Map[String, Any]](jsonStringValue)
     ) shouldBe (field)
   }
+
+  test("Pattern Text fields with disable_templating") {
+    val field = PatternTextField(name = "myfield", disableTemplating = Some(true))
+
+    val jsonStringValue = """{"type":"pattern_text","disable_templating":true}"""
+    ElasticFieldBuilderFn(field).string shouldBe jsonStringValue
+    ElasticFieldBuilderFn.construct(
+      field.name,
+      JacksonSupport.mapper.readValue[Map[String, Any]](jsonStringValue)
+    ) shouldBe (field)
+  }
 }

@@ -11,7 +11,6 @@ object DynamicFieldBuilderFn {
     builder.field("type", field.`type`)
 
     field.analyzer.foreach(builder.field("analyzer", _))
-    field.boost.foreach(builder.field("boost", _))
     field.coerce.foreach(builder.field("coerce", _))
     if (field.copyTo.nonEmpty)
       builder.array("copy_to", field.copyTo.toArray)

@@ -1,11 +1,17 @@
 package com.sksamuel.elastic4s.fields
 
+import scala.annotation.nowarn
+
 object LongRangeField {
   val `type`: String = "long_range"
 }
+@nowarn("cat=deprecation")
 case class LongRangeField(
     name: String,
-    boost: Option[Double] = None,
+    @deprecated(
+      "Elasticsearch no longer accepts boost on field mappings; use the query-level boost instead",
+      "9.5.3"
+    ) boost: Option[Double] = None,
     coerce: Option[Boolean] = None,
     index: Option[Boolean] = None,
     store: Option[Boolean] = None

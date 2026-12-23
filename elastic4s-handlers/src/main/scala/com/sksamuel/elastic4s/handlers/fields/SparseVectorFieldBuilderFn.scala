@@ -7,20 +7,20 @@ import com.sksamuel.elastic4s.requests.searches.queries.PruningConfig
 object SparseVectorFieldBuilderFn {
   private def getPruningConfig(values: Map[String, Any]): PruningConfig =
     PruningConfig(
-      values.get("tokens_freq_ratio_threshold").map(_.asInstanceOf[Int]),
+      values.get("tokens_freq_ratio_threshold").map(_.asInstanceOf[Number].intValue),
       values.get("tokens_weight_threshold").map(_.asInstanceOf[Double].toFloat)
     )
 
   private[fields] def getIndexOptions(values: Map[String, Any]): SparseVectorIndexOptions = {
     SparseVectorIndexOptions(
-      values("prune").asInstanceOf[Boolean],
+      values.get("prune").exists(_.asInstanceOf[Boolean]),
       pruningConfig = values.get("pruning_config").map(_.asInstanceOf[Map[String, Any]]).map(getPruningConfig)
     )
   }
 
   def toField(name: String, values: Map[String, Any]): SparseVectorField = SparseVectorField(
     name,
-    values("store").asInstanceOf[Boolean],
+    values.get("store").exists(_.asInstanceOf[Boolean]),
     indexOptions = values.get("index_options").map(_.asInstanceOf[Map[String, Any]]).map(getIndexOptions)
   )
 

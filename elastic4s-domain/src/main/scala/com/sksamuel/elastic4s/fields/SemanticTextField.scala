@@ -4,15 +4,21 @@ case class ChunkingSettings(
     strategy: String,
     maxChunkSize: Option[Int] = None,
     overlap: Option[Int] = None,
-    sentenceOverlap: Option[Int] = None
+    sentenceOverlap: Option[Int] = None,
+    separatorGroup: Option[String] = None,
+    separators: Option[List[String]] = None
 )
 
 object ChunkingSettings {
-  def none(): ChunkingSettings                                            = ChunkingSettings(strategy = "none")
-  def sentence(maxChunkSize: Int, sentenceOverlap: Int): ChunkingSettings =
+  def none(): ChunkingSettings                                                 = ChunkingSettings(strategy = "none")
+  def sentence(maxChunkSize: Int, sentenceOverlap: Int): ChunkingSettings      =
     ChunkingSettings(strategy = "sentence", maxChunkSize = Some(maxChunkSize), sentenceOverlap = Some(sentenceOverlap))
-  def word(maxChunkSize: Int, overlap: Int): ChunkingSettings             =
+  def word(maxChunkSize: Int, overlap: Int): ChunkingSettings                  =
     ChunkingSettings(strategy = "word", maxChunkSize = Some(maxChunkSize), overlap = Some(overlap))
+  def recursive(maxChunkSize: Int, separatorGroup: String): ChunkingSettings   =
+    ChunkingSettings(strategy = "recursive", maxChunkSize = Some(maxChunkSize), separatorGroup = Some(separatorGroup))
+  def recursive(maxChunkSize: Int, separators: List[String]): ChunkingSettings =
+    ChunkingSettings(strategy = "recursive", maxChunkSize = Some(maxChunkSize), separators = Some(separators))
 }
 
 object SemanticTextField {
