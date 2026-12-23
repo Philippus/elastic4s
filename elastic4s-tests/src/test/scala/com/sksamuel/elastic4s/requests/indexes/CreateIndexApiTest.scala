@@ -33,6 +33,7 @@ import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
 import scala.concurrent.duration.*
+import scala.annotation.nowarn
 import scala.io.Source
 import scala.util.Using
 import scala.annotation.nowarn

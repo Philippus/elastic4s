@@ -26,9 +26,7 @@
                 "type": "float"
             },
             "area": {
-                "type": "geo_shape",
-                "tree": "quadtree",
-                "precision": "1m"
+                "type": "geo_shape"
             }
         }
     }
