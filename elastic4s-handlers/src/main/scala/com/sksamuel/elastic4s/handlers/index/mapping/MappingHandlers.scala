@@ -90,10 +90,9 @@ trait MappingHandlers {
       val endpoint = s"/${request.indexes.values.mkString(",")}/_mapping"
 
       val params = scala.collection.mutable.Map.empty[String, Any]
-      request.updateAllTypes.foreach(params.put("update_all_types", _))
       request.ignoreUnavailable.foreach(params.put("ignore_unavailable", _))
       request.allowNoIndices.foreach(params.put("allow_no_indices", _))
-      request.expandWildcards.foreach(params.put("expand_wildcards", _))
+      request.expandWildcards.foreach(expand => params.put("expand_wildcards", if (expand) "open" else "none"))
       request.includeTypeName.foreach(params.put("include_type_name", _))
 
       val body   = PutMappingBuilderFn(request).string
