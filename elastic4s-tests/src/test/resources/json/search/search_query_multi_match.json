@@ -9,7 +9,6 @@
             ],
             "type": "cross_fields",
             "analyzer": "whitespace",
-            "cutoff_frequency": "1.7",
             "fuzziness": "something",
             "fuzzy_rewrite": "some-rewrite",
             "lenient": "true",
