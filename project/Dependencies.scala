@@ -17,7 +17,7 @@ object Dependencies {
   val MockitoVersion                 = "5.25.0"
   val MonixVersion                   = "3.5.2"
   val PekkoHttpVersion               = "2.0.1"
-  val PekkoVersion                   = "2.0.0"
+  val PekkoVersion                   = "2.1.0"
   val PlayJsonVersion                = "3.0.6"
   val ReactiveStreamsVersion         = "1.0.4"
   val ScalatestPlusMockitoArtifactId = "mockito-5-23"
