@@ -25,9 +25,11 @@ object ExtendedStatsAggregationBuilder {
     agg.sigma.foreach(builder.field("sigma", _))
     agg.missing.foreach(builder.autofield("missing", _))
 
+    builder.endObject()
+
     SubAggsBuilderFn(agg, builder, customAggregations)
     AggMetaDataFn(agg, builder)
 
-    builder
+    builder.endObject()
   }
 }
