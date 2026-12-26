@@ -2,6 +2,7 @@ package com.sksamuel.elastic4s.requests.searches.aggs.pipeline
 
 import com.sksamuel.elastic4s.handlers.script
 import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
+import com.sksamuel.elastic4s.requests.searches.aggs.AggMetaDataFn
 
 object BucketSelectorPipelineBuilder {
   def apply(agg: BucketSelectorPipelineAgg): XContentBuilder = {
@@ -11,6 +12,8 @@ object BucketSelectorPipelineBuilder {
     agg.bucketsPathMap.foreach(p => builder.field(p._1, p._2))
     builder.endObject()
     builder.rawField("script", script.ScriptBuilderFn(agg.script))
+    builder.endObject()
+    AggMetaDataFn(agg, builder)
     builder.endObject()
   }
 }

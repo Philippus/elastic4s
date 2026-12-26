@@ -158,7 +158,9 @@ object MaxBucketPipelineAggBuilder {
   def apply(agg: MaxBucket): XContentBuilder = {
     val builder = XContentFactory.jsonBuilder().startObject("max_bucket")
     builder.field("buckets_path", agg.bucketsPath)
-    builder.endObject().endObject()
+    builder.endObject()
+    AggMetaDataFn(agg, builder)
+    builder.endObject()
   }
 }
 
@@ -166,7 +168,9 @@ object SumBucketPipelineAggBuilder {
   def apply(agg: SumBucketPipelineAgg): XContentBuilder = {
     val builder = XContentFactory.jsonBuilder().startObject("sum_bucket")
     builder.field("buckets_path", agg.bucketsPath)
-    builder.endObject().endObject()
+    builder.endObject()
+    AggMetaDataFn(agg, builder)
+    builder.endObject()
   }
 }
 
@@ -202,6 +206,8 @@ object BucketScriptPipelineAggBuilder {
     builder.endObject()
     agg.format.foreach(builder.field("format", _))
     builder.field("script", agg.script.script)
-    builder.endObject().endObject()
+    builder.endObject()
+    AggMetaDataFn(agg, builder)
+    builder.endObject()
   }
 }
