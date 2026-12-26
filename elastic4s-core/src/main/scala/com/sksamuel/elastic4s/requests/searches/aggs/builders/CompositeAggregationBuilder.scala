@@ -4,6 +4,7 @@ import com.sksamuel.elastic4s.handlers.script
 import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
 import com.sksamuel.elastic4s.requests.searches.aggs.{
   AbstractAggregation,
+  AggMetaDataFn,
   CompositeAggregation,
   DateHistogramValueSource,
   GeoTileGridValueSource,
@@ -74,6 +75,7 @@ object CompositeAggregationBuilder {
     })
     builder.endObject()
     SubAggsBuilderFn(agg, builder, customAggregations)
+    AggMetaDataFn(agg, builder)
     builder
   }
 }

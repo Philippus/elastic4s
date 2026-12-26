@@ -2,7 +2,7 @@ package com.sksamuel.elastic4s.requests.searches.aggs.builders
 
 import com.sksamuel.elastic4s.handlers
 import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
-import com.sksamuel.elastic4s.requests.searches.aggs.CardinalityAggregation
+import com.sksamuel.elastic4s.requests.searches.aggs.{AggMetaDataFn, CardinalityAggregation}
 
 object CardinalityAggregationBuilder {
   def apply(agg: CardinalityAggregation): XContentBuilder = {
@@ -13,6 +13,8 @@ object CardinalityAggregationBuilder {
     agg.script.foreach { script =>
       builder.rawField("script", handlers.script.ScriptBuilderFn(script))
     }
-    builder.endObject().endObject()
+    builder.endObject()
+    AggMetaDataFn(agg, builder)
+    builder.endObject()
   }
 }

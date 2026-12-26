@@ -455,6 +455,30 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support AggregateMetricField with ignore_malformed, meta and time_series_metric" in {
+      val field      = AggregateMetricField("aggregate_metric_field", Seq("min", "max"), "max")
+        .ignoreMalformed(true)
+        .meta(Map("unit" -> "ms"))
+        .timeSeriesMetric("gauge")
+      val jsonString =
+        """{"type":"aggregate_metric_double","ignore_malformed":true,"metrics":["min","max"],"default_metric":"max","meta":{"unit":"ms"},"time_series_metric":"gauge"}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "default AggregateMetricField default_metric while preserving optional parameters" in {
+      val jsonString =
+        """{"type":"aggregate_metric_double","ignore_malformed":true,"metrics":["min","max"],"meta":{"unit":"ms"},"time_series_metric":"gauge"}"""
+      ElasticFieldBuilderFn.construct(
+        "aggregate_metric_field",
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe AggregateMetricField("aggregate_metric_field", Seq("min", "max"), "min")
+        .ignoreMalformed(true)
+        .meta(Map("unit" -> "ms"))
+        .timeSeriesMetric("gauge")
+    }
     "support MatchOnlyTextField with doc_values" in {
       val field      = MatchOnlyTextField("match_only_text_field", docValues = Some(true))
       val jsonString = """{"type":"match_only_text","doc_values":true}"""
@@ -473,12 +497,39 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
         JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
       ) shouldBe field
     }
+    "support SemanticTextField with dense_vector element_type only" in {
+      val field      = SemanticTextField("semantic_text_field", "my-embedding-endpoint").indexOptions(
+        SemanticTextIndexOptions(denseVectorElementType = Some("bfloat16"))
+      )
+      val jsonString =
+        """{"type":"semantic_text","inference_id":"my-embedding-endpoint","index_options":{"dense_vector":{"element_type":"bfloat16"}}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
     "support DenseVectorField with int8_hnsw on_disk_rescore" in {
       val field      = DenseVectorField("dense_vector_field", dims = Some(128)).indexOptions(
         DenseVectorIndexOptions(DenseVectorField.Int8Hnsw, m = Some(16), onDiskRescore = Some(true))
       )
       val jsonString =
         """{"type":"dense_vector","dims":128,"index_options":{"type":"int8_hnsw","m":16,"on_disk_rescore":true}}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support SemanticTextField with dense_vector type and element_type" in {
+      val field      = SemanticTextField("semantic_text_field", "my-embedding-endpoint").indexOptions(
+        SemanticTextIndexOptions(
+          denseVector = Some(DenseVectorIndexOptions(DenseVectorField.BbqHnsw, m = Some(16))),
+          denseVectorElementType = Some("float")
+        )
+      )
+      val jsonString =
+        """{"type":"semantic_text","inference_id":"my-embedding-endpoint","index_options":{"dense_vector":{"type":"bbq_hnsw","m":16,"element_type":"float"}}}"""
       ElasticFieldBuilderFn(field).string shouldBe jsonString
       ElasticFieldBuilderFn.construct(
         field.name,
@@ -582,6 +633,22 @@ class ElasticFieldBuilderFnTest extends AnyWordSpec with Matchers {
     "support SearchAsYouTypeField with doc_values" in {
       val field      = SearchAsYouTypeField("search_as_you_type_field", docValues = Some(false))
       val jsonString = """{"type":"search_as_you_type","doc_values":false}"""
+      ElasticFieldBuilderFn(field).string shouldBe jsonString
+      ElasticFieldBuilderFn.construct(
+        field.name,
+        JacksonSupport.mapper.readValue[Map[String, Any]](jsonString)
+      ) shouldBe field
+    }
+    "support FlattenedField with mapped sub-fields, passthrough, preserve_leaf_arrays and time_series_dimensions" in {
+      val field      = FlattenedField(
+        "flattened_field",
+        preserveLeafArrays = Some("exact"),
+        passthroughPriority = Some(10),
+        timeSeriesDimensions = Seq("host", "region"),
+        properties = Seq(KeywordField("host"), IpField("addr"))
+      )
+      val jsonString =
+        """{"type":"flattened","preserve_leaf_arrays":"exact","passthrough":{"priority":10},"time_series_dimensions":["host","region"],"properties":{"host":{"type":"keyword"},"addr":{"type":"ip"}}}"""
       ElasticFieldBuilderFn(field).string shouldBe jsonString
       ElasticFieldBuilderFn.construct(
         field.name,

@@ -25,10 +25,12 @@ object ScriptedMetricAggregationBuilder {
     if (agg.params.nonEmpty)
       builder.autofield("params", agg.params)
 
+    builder.endObject()
+
     SubAggsBuilderFn(agg, builder, customAggregations)
     AggMetaDataFn(agg, builder)
 
-    builder
+    builder.endObject()
   }
 
 }

@@ -855,7 +855,7 @@ class SearchDslTest extends AnyFlatSpec with JsonSugar with OneInstancePerTest {
     req.request.entity.get.get should matchJsonResource("/json/search/search_aggregations_percentiles.json")
   }
 
-  it should "generate correct json for percentileranks aggregation" ignore {
+  it should "generate correct json for percentileranks aggregation" in {
     val req = search("school") aggs {
       percentileRanksAggregation("grades_percentileranks").field("grade").values(95, 99, 99.9).compression(200)
     }

@@ -2,7 +2,7 @@ package com.sksamuel.elastic4s.requests.searches.aggs.builders
 
 import com.sksamuel.elastic4s.handlers
 import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
-import com.sksamuel.elastic4s.requests.searches.aggs.WeightedAvgAggregation
+import com.sksamuel.elastic4s.requests.searches.aggs.{AggMetaDataFn, WeightedAvgAggregation}
 
 object WeightedAvgAggregationBuilder {
   def apply(agg: WeightedAvgAggregation): XContentBuilder = {
@@ -21,6 +21,7 @@ object WeightedAvgAggregationBuilder {
       builder.endObject()
     }
     builder.endObject()
+    AggMetaDataFn(agg, builder)
     builder.endObject()
   }
 }

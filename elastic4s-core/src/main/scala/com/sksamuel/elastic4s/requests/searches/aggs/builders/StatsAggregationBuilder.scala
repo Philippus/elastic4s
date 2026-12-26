@@ -2,7 +2,7 @@ package com.sksamuel.elastic4s.requests.searches.aggs.builders
 
 import com.sksamuel.elastic4s.handlers
 import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
-import com.sksamuel.elastic4s.requests.searches.aggs.StatsAggregation
+import com.sksamuel.elastic4s.requests.searches.aggs.{AggMetaDataFn, StatsAggregation}
 
 object StatsAggregationBuilder {
   def apply(agg: StatsAggregation): XContentBuilder = {
@@ -13,6 +13,8 @@ object StatsAggregationBuilder {
     agg.script.foreach { script =>
       builder.rawField("script", handlers.script.ScriptBuilderFn(script))
     }
-    builder
+    builder.endObject()
+    AggMetaDataFn(agg, builder)
+    builder.endObject()
   }
 }

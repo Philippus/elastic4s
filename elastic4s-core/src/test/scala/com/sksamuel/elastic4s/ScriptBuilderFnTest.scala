@@ -66,4 +66,18 @@ class ScriptBuilderFnTest extends AnyFunSuite with Matchers {
     ).string shouldBe
       """{"source":"mix_script","params":{"testParam":100,"testRawParam":{"abc":"def"},"testObjectParam":{"x":4.5}}}"""
   }
+
+  test("should write the options of a script") {
+    ScriptBuilderFn(Script("myscript", options = Map("content_type" -> "application/json"))).string shouldBe
+      """{"source":"myscript","options":{"content_type":"application/json"}}"""
+  }
+
+  test("should not write params as options") {
+    ScriptBuilderFn(Script(
+      "myscript",
+      params = Map("a" -> 1),
+      options = Map("content_type" -> "text/plain")
+    )).string shouldBe
+      """{"source":"myscript","params":{"a":1},"options":{"content_type":"text/plain"}}"""
+  }
 }
