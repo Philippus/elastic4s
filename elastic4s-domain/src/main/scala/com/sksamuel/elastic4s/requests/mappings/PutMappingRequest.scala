@@ -6,9 +6,13 @@ import com.sksamuel.elastic4s.fields.ElasticField
 import com.sksamuel.elastic4s.requests.mappings.dynamictemplate.{DynamicMapping, DynamicTemplateRequest}
 import com.sksamuel.elastic4s.requests.searches.RuntimeMapping
 
+import scala.annotation.nowarn
+
+@nowarn("cat=deprecation")
 case class PutMappingRequest(
     indexes: Indexes,
     properties: Seq[ElasticField] = Nil,
+    @deprecated("Elasticsearch no longer accepts the update_all_types parameter (removed in 7.0); this value is ignored and not sent.", "9.5.3")
     updateAllTypes: Option[Boolean] = None,
     ignoreUnavailable: Option[Boolean] = None,
     allowNoIndices: Option[Boolean] = None,
