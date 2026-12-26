@@ -4,9 +4,13 @@ import com.sksamuel.elastic4s.requests.common.Operator
 import com.sksamuel.elastic4s.requests.searches.queries.Query
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 
+import scala.annotation.nowarn
+
+@nowarn("cat=deprecation")
 case class MultiMatchQuery(
     text: String,
     analyzer: Option[String] = None,
+    @deprecated("cutoff_frequency is no longer supported by Elasticsearch and is no longer sent", "9.5.3")
     cutoffFrequency: Option[Double] = None,
     fields: Seq[FieldWithOptionalBoost] = Nil,
     fuzziness: Option[String] = None,
@@ -27,6 +31,7 @@ case class MultiMatchQuery(
 
   def fuzzyRewrite(f: String): MultiMatchQuery       = copy(fuzzyRewrite = f.some)
   def fuzziness(f: Any): MultiMatchQuery             = copy(fuzziness = f.toString.some)
+  @deprecated("cutoff_frequency is no longer supported by Elasticsearch and is no longer sent", "9.5.3")
   def cutoffFrequency(freq: Double): MultiMatchQuery = copy(cutoffFrequency = freq.some)
   def prefixLength(len: Int): MultiMatchQuery        = copy(prefixLength = len.some)
 
