@@ -39,7 +39,6 @@ trait TaskHandlers {
       request.detailed.foreach(d => params.put("detailed", d.toString))
       request.waitForCompletion.foreach(w => params.put("wait_for_completion", w.toString))
       request.timeout.foreach(t => params.put("timeout", s"${t.toMillis}ms"))
-      request.masterTimeout.foreach(t => params.put("master_timeout", s"${t.toMillis}ms"))
       request.groupBy.foreach(params.put("group_by", _))
       request.parentTaskId.foreach(params.put("parent_task_id", _))
 
@@ -81,7 +80,6 @@ trait TaskHandlers {
         params.put("nodes", request.nodeIds.mkString(","))
       if (request.actions.nonEmpty)
         params.put("actions", request.actions.mkString(","))
-      request.timeout.foreach(t => params.put("timeout", s"${t.toMillis}ms"))
       request.parentTaskId.foreach(params.put("parent_task_id", _))
       request.waitForCompletion.foreach(w => params.put("wait_for_completion", w.toString))
 
