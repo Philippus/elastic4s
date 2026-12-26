@@ -12,7 +12,7 @@ _TokenFilters_ and _CharFilters_.
 Elasticsearch provides many built in tokenizer and normalizer combinations, which it calls _analyzers_. For example, the default
 analyzer (if none other is specified) is the _Standard Analzyer_. Here is a list of [built in analyzers](https://www.elastic.co/guide/en/elasticsearch/reference/current/analysis-analyzers.html).
 
-This standard analzyer tokenizes text based on the Unicode Text Segmentation algorithm.
+This standard analyzer tokenizes text based on the Unicode Text Segmentation algorithm.
 It then normalizes the text into lower case (using a _LowerCaseTokenFilter_).
 
 
@@ -69,7 +69,7 @@ Finally, this example uses separate analyzers for indexing and [searching](https
 Elasticsearch allows you to create a [custom analyzer](http://www.elasticsearch.org/guide/en/elasticsearch/reference/current/analysis-custom-analyzer.html) which gives you full control over how an analyzer is specified.
 
 Also, there are shortcuts that allow you to use one of the built-in analyzers but with your own options
-(for example, if you wanted to use the "stop analzyer" but with your own list of stop words).
+(for example, if you wanted to use the "stop analyzer" but with your own list of stop words).
 Not all built-in analyzers can be modified, eg the WhitespaceAnalyzer has no options.
 
 ### Shortcuts
@@ -153,7 +153,7 @@ This next example uses a custom tokenizer, which limits all tokens to a maximum 
   )
 ```
 
-Finally, this example uses the same custom analzyer for multiple fields as well as registering a custom token filter.
+Finally, this example uses the same custom analyzer for multiple fields as well as registering a custom token filter.
 
 ```scala
   createIndex("people").mapping(
@@ -166,7 +166,7 @@ Finally, this example uses the same custom analzyer for multiple fields as well 
     Analysis(
       analyzers = List(
         CustomAnalyzer(
-          "super_analyzer", // names the analzyer
+          "super_analyzer", // names the analyzer
           tokenizer = "my_whitespace", // uses the custom tokenizer
           tokenFilters = List("lowercase", "my_edge") // uses a built in token filter and a custom one
         )

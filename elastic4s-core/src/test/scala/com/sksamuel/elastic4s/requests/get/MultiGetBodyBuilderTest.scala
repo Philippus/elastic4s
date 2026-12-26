@@ -46,4 +46,11 @@ class MultiGetBodyBuilderTest extends AnyFunSuite with Matchers {
     ).string shouldBe
       """{"docs":[{"_index":"coldplay","_id":"3","_source":false}]}"""
   }
+
+  test("multiget body builder should not send exclude_vectors") {
+    MultiGetBodyBuilder(
+      multiget(get("coldplay", "3").fetchSourceContext(FetchSourceContext(true, Set("name")).excludeVectors(true)))
+    ).string shouldBe
+      """{"docs":[{"_index":"coldplay","_id":"3","_source":{"includes":["name"]}}]}"""
+  }
 }

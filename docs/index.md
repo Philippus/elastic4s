@@ -42,7 +42,7 @@ indexInto("family") fields (
 ) id 1234
 ```
 
-If we have a nested structure, we can specifiy nested fields using nested `Map`s:
+If we have a nested structure, we can specify nested fields using nested `Map`s:
 
 ```scala
 indexInto("family") fields (

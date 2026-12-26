@@ -35,8 +35,6 @@ object MappingBuilderFn {
     }
 
   def build(d: MappingDefinitionLike, builder: XContentBuilder): Unit = {
-
-    for (all <- d.all) builder.startObject("_all").field("enabled", all).endObject()
     (d.source, d.sourceExcludes) match {
       case (_, l) if l.nonEmpty => builder.startObject("_source").array("excludes", l.toArray).endObject()
       case (Some(source), _)    => builder.startObject("_source").field("enabled", source).endObject()
@@ -60,11 +58,6 @@ object MappingBuilderFn {
       )
     )
 
-    d.boostName.foreach(x =>
-      builder.startObject("_boost").field("name", x).field("null_value", d.boostNullValue.getOrElse(0D)).endObject()
-    )
-    d.analyzer.foreach(x => builder.startObject("_analyzer").field("path", x).endObject())
-    d.parent.foreach(x => builder.startObject("_parent").field("type", x).endObject())
     d.size.foreach(x => builder.startObject("_size").field("enabled", x).endObject())
 
     if (d.runtimes.nonEmpty) {
@@ -109,11 +102,7 @@ object MappingBuilderFn {
       builder.endObject()
     }
 
-    d.routing.foreach(routing => {
-      builder.startObject("_routing").field("required", routing.required)
-      routing.path.foreach(path => builder.field("path", path))
-      builder.endObject()
-    })
+    d.routing.foreach(routing => builder.startObject("_routing").field("required", routing.required).endObject())
 
     if (d.templates.nonEmpty) {
       builder.startArray("dynamic_templates")

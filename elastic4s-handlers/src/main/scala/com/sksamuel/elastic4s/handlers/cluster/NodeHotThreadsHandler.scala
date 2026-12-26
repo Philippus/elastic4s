@@ -4,6 +4,7 @@ import com.sksamuel.elastic4s.handlers.ElasticErrorParser
 import com.sksamuel.elastic4s.{ElasticRequest, Handler, HttpResponse, ResponseHandler}
 import com.sksamuel.elastic4s.ext.OptionImplicits.{RichOption, RichOptionImplicits}
 
+import scala.annotation.nowarn
 import scala.concurrent.duration.Duration
 
 object NodeHotThreadsHandler extends Handler[NodeHotThreadsRequest, String] {
@@ -19,7 +20,6 @@ object NodeHotThreadsHandler extends Handler[NodeHotThreadsRequest, String] {
     t.interval.foreach(params.put("interval", _))
     t.snapshots.map(_.toString).foreach(params.put("snapshots", _))
     t.threads.map(_.toString).foreach(params.put("threads", _))
-    t.masterTimeout.foreach(params.put("master_timeout", _))
     t.timeout.foreach(params.put("timeout", _))
     t.`type`.foreach(params.put("type", _))
 
@@ -36,6 +36,7 @@ object NodeHotThreadsHandler extends Handler[NodeHotThreadsRequest, String] {
     }
 }
 
+@nowarn("cat=deprecation")
 case class NodeHotThreadsRequest(
     nodeId: Option[String] = None,
     // If true, known idle threads (e.g. waiting in a socket select, or to get a task from an empty queue) are filtered out
@@ -49,6 +50,7 @@ case class NodeHotThreadsRequest(
     // The type to sample. Available options are block, cpu, and wait
     `type`: Option[String] = None,
     // Specifies the period of time to wait for a connection to the master node
+    @deprecated("master_timeout is not supported by the nodes hot threads API and is no longer sent", "9.5.3")
     masterTimeout: Option[String] = None,
     // Specifies the period of time to wait for a response
     timeout: Option[String] = None
@@ -59,7 +61,9 @@ case class NodeHotThreadsRequest(
   def ignoreIdleThreads(ignore: Boolean): NodeHotThreadsRequest = copy(ignoreIdleThreads = ignore.some)
   def `type`(t: String): NodeHotThreadsRequest                  = copy(`type` = t.some)
 
+  @deprecated("master_timeout is not supported by the nodes hot threads API and is no longer sent", "9.5.3")
   def masterTimeout(timeout: Duration): NodeHotThreadsRequest = copy(masterTimeout = s"${timeout.toNanos}nanos".some)
+  @deprecated("master_timeout is not supported by the nodes hot threads API and is no longer sent", "9.5.3")
   def masterTimeout(timeout: String): NodeHotThreadsRequest   = copy(masterTimeout = timeout.some)
 
   def timeout(timeout: Duration): NodeHotThreadsRequest = copy(timeout = s"${timeout.toNanos}nanos".some)

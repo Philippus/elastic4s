@@ -64,6 +64,7 @@ trait ClusterHandlers {
       val params = scala.collection.mutable.Map.empty[String, String]
       request.waitForStatus.map(_.toString).foreach(params.put("wait_for_status", _))
       request.waitForActiveShards.map(_.toString).foreach(params.put("wait_for_active_shards", _))
+      request.waitForEvents.map(_.toString.toLowerCase).foreach(params.put("wait_for_events", _))
       request.waitForNodes.map(_.toString).foreach(params.put("wait_for_nodes", _))
       request.waitForNoRelocatingShards.map(_.toString).foreach(params.put("wait_for_no_relocating_shards", _))
       request.timeout.map(_.toString).foreach(params.put("timeout", _))

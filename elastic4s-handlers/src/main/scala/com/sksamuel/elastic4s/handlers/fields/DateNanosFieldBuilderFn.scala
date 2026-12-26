@@ -22,7 +22,6 @@ object DateNanosFieldBuilderFn {
     val builder = XContentFactory.jsonBuilder()
     builder.field("type", field.`type`)
 
-    field.boost.foreach(builder.field("boost", _))
     if (field.copyTo.nonEmpty) builder.array("copy_to", field.copyTo.toArray)
     field.docValues.foreach(builder.field("doc_values", _))
     field.format.foreach(builder.field("format", _))

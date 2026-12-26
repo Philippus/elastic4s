@@ -1,11 +1,17 @@
 package com.sksamuel.elastic4s.fields
 
+import scala.annotation.nowarn
+
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 
+@nowarn("cat=deprecation")
 case class DynamicField(
     override val name: String,
     analyzer: Option[String] = None,
-    boost: Option[Double] = None,
+    @deprecated(
+      "Elasticsearch no longer accepts boost on field mappings; use the query-level boost instead",
+      "9.5.3"
+    ) boost: Option[Double] = None,
     coerce: Option[Boolean] = None,
     copyTo: Seq[String] = Nil,
     docValues: Option[Boolean] = None,
@@ -28,7 +34,10 @@ case class DynamicField(
 ) extends ElasticField {
   override def `type`: String                              = "{dynamic_type}"
   def analyzer(name: String): DynamicField                 = copy(analyzer = Option(name))
-  def boost(boost: Double): DynamicField                   = copy(boost = boost.some)
+  @deprecated(
+    "Elasticsearch no longer accepts boost on field mappings; use the query-level boost instead",
+    "9.5.3"
+  ) def boost(boost: Double): DynamicField                 = copy(boost = boost.some)
   def copyTo(copyTo: String*): DynamicField                = copy(copyTo = copyTo.toList)
   def copyTo(copyTo: Iterable[String]): DynamicField       = copy(copyTo = copyTo.toList)
   def fielddata(fielddata: Boolean): DynamicField          = copy(fielddata = fielddata.some)

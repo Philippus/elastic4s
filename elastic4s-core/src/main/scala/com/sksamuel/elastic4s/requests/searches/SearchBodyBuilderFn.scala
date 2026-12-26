@@ -62,6 +62,8 @@ object SearchBodyBuilderFn {
     request.minScore.foreach(builder.field("min_score", _))
     if (request.searchAfter.nonEmpty)
       builder.autoarray("search_after", request.searchAfter)
+    if (request.stats.nonEmpty)
+      builder.array("stats", request.stats.toList)
 
     request.pit.foreach { pit =>
       builder.startObject("pit")

@@ -1,14 +1,20 @@
 package com.sksamuel.elastic4s.fields
 
+import scala.annotation.nowarn
+
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 
 object DateField {
   val `type`: String = "date"
 }
 // https://www.elastic.co/guide/en/elasticsearch/reference/current/date.html
+@nowarn("cat=deprecation")
 case class DateField(
     name: String,
-    boost: Option[Double] = None,
+    @deprecated(
+      "Elasticsearch no longer accepts boost on field mappings; use the query-level boost instead",
+      "9.5.3"
+    ) boost: Option[Double] = None,
     copyTo: Seq[String] = Nil,
     docValues: Option[Boolean] = None,
     format: Option[String] = None,
@@ -23,7 +29,10 @@ case class DateField(
 
   def format(format: String): DateField = copy(format = format.some)
 
-  def boost(boost: Double): DateField = copy(boost = boost.some)
+  @deprecated(
+    "Elasticsearch no longer accepts boost on field mappings; use the query-level boost instead",
+    "9.5.3"
+  ) def boost(boost: Double): DateField = copy(boost = boost.some)
 
   def docValues(docValues: Boolean): DateField = copy(docValues = docValues.some)
 

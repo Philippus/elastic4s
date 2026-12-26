@@ -8,12 +8,14 @@ object MatchOnlyTextFieldBuilderFn {
     name,
     values.get("fields").map(_.asInstanceOf[Map[String, Map[String, Any]]].map { case (key, value) =>
       ElasticFieldBuilderFn.construct(key, value)
-    }.toList).getOrElse(List.empty)
+    }.toList).getOrElse(List.empty),
+    values.get("doc_values").map(_.asInstanceOf[Boolean])
   )
 
   def build(field: MatchOnlyTextField): XContentBuilder = {
     val builder = XContentFactory.jsonBuilder()
     builder.field("type", field.`type`)
+    field.docValues.foreach(builder.field("doc_values", _))
 
     if (field.fields.nonEmpty) {
       builder.startObject("fields")

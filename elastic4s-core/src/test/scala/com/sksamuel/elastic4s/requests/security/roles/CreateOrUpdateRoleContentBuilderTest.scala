@@ -49,4 +49,21 @@ class CreateOrUpdateRoleContentBuilderTest extends AnyFunSuite with Matchers {
     val result = CreateOrUpdateRoleContentBuilder(create).string
     result shouldBe expected
   }
+
+  test("CreateOrUpdateRoleContentBuilder should include allow_restricted_indices when set") {
+    val create = CreateOrUpdateRoleRequest(
+      "my_role",
+      CreateRole,
+      indices = Seq(
+        IndexPrivileges(Seq("index1"), Seq("read"), allow_restricted_indices = Some(true)),
+        IndexPrivileges(Seq("index2"), Seq("read"), allow_restricted_indices = Some(false)),
+        IndexPrivileges(Seq("index3"), Seq("read"))
+      )
+    )
+
+    CreateOrUpdateRoleContentBuilder(create).string shouldBe
+      """{"indices":[{"names":["index1"],"privileges":["read"],"allow_restricted_indices":true},""" +
+      """{"names":["index2"],"privileges":["read"],"allow_restricted_indices":false},""" +
+      """{"names":["index3"],"privileges":["read"]}]}"""
+  }
 }

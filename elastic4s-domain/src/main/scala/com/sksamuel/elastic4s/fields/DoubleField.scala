@@ -1,13 +1,19 @@
 package com.sksamuel.elastic4s.fields
 
+import scala.annotation.nowarn
+
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 
 object DoubleField {
   val `type`: String = "double"
 }
+@nowarn("cat=deprecation")
 case class DoubleField(
     name: String,
-    boost: Option[Double] = None,
+    @deprecated(
+      "Elasticsearch no longer accepts boost on field mappings; use the query-level boost instead",
+      "9.5.3"
+    ) boost: Option[Double] = None,
     coerce: Option[Boolean] = None,
     copyTo: Seq[String] = Nil,
     docValues: Option[Boolean] = None,
@@ -27,5 +33,8 @@ case class DoubleField(
 
   def ignoreMalformed(ignoreMalformed: Boolean): DoubleField = copy(ignoreMalformed = ignoreMalformed.some)
 
-  def boost(boost: Double): DoubleField = copy(boost = boost.some)
+  @deprecated(
+    "Elasticsearch no longer accepts boost on field mappings; use the query-level boost instead",
+    "9.5.3"
+  ) def boost(boost: Double): DoubleField = copy(boost = boost.some)
 }

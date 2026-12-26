@@ -178,7 +178,6 @@ object NumberFieldBuilderFn {
     if (field.copyTo.nonEmpty)
       builder.array("copy_to", field.copyTo.toArray)
 
-    field.boost.foreach(builder.field("boost", _))
     field.docValues.foreach(builder.field("doc_values", _))
     field.index.foreach(builder.field("index", _))
     field.nullValue.foreach {

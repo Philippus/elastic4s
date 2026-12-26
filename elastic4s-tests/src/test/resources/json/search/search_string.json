@@ -11,7 +11,6 @@
             "quote_analyzer": "whitespace",
             "fuzzy_prefix_length": "3",
             "phrase_slop": "10",
-            "auto_generate_phrase_queries": "true",
             "allow_leading_wildcard": "true",
             "enable_position_increments": "true",
             "boost": 6.5,
