@@ -135,14 +135,14 @@ case class UpdateRequest(
     "Elasticsearch rejects version and version_type on the update API; this value is ignored and not sent. Use ifSeqNo and ifPrimaryTerm instead.",
     "9.5.3"
   )
-  def versionType(versionType: String): UpdateRequest              = copy(versionType = versionType.some)
+  def versionType(versionType: String): UpdateRequest                    = copy(versionType = versionType.some)
   @deprecated(
     "Elasticsearch rejects version and version_type on the update API; this value is ignored and not sent. Use ifSeqNo and ifPrimaryTerm instead.",
     "9.5.3"
   )
-  def version(version: Long): UpdateRequest                        = copy(version = version.some)
-  def ifSeqNo(ifSeqNo: Long): UpdateRequest                        = copy(ifSeqNo = ifSeqNo.some)
-  def ifPrimaryTerm(ifPrimaryTerm: Long): UpdateRequest            =
+  def version(version: Long): UpdateRequest                              = copy(version = version.some)
+  def ifSeqNo(ifSeqNo: Long): UpdateRequest                              = copy(ifSeqNo = ifSeqNo.some)
+  def ifPrimaryTerm(ifPrimaryTerm: Long): UpdateRequest                  =
     copy(ifPrimaryTerm = ifPrimaryTerm.some)
   def waitForActiveShards(waitForActiveShards: Int): UpdateRequest       =
     copy(waitForActiveShards = waitForActiveShards.some)
