@@ -6,6 +6,9 @@ import com.sksamuel.elastic4s.handlers.index.mapping.MappingHandlers
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 
+import scala.annotation.nowarn
+
+@nowarn("cat=deprecation")
 class IncludeTypeNameParamTest extends AnyFunSuite with Matchers with IndexAdminHandlers with MappingHandlers {
 
   test("create index request should not send the include_type_name parameter") {

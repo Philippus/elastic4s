@@ -6,6 +6,9 @@ import com.sksamuel.elastic4s.fields.ElasticField
 import com.sksamuel.elastic4s.requests.mappings.dynamictemplate.{DynamicMapping, DynamicTemplateRequest}
 import com.sksamuel.elastic4s.requests.searches.RuntimeMapping
 
+import scala.annotation.nowarn
+
+@nowarn("cat=deprecation")
 case class PutMappingRequest(
     indexes: Indexes,
     properties: Seq[ElasticField] = Nil,
@@ -29,6 +32,7 @@ case class PutMappingRequest(
     routing: Option[Routing] = None,
     templates: Seq[DynamicTemplateRequest] = Nil,
     rawSource: Option[String] = None,
+    @deprecated("Elasticsearch no longer accepts the include_type_name parameter (removed in 8.0); this value is ignored and not sent.", "9.5.3")
     includeTypeName: Option[Boolean] = None,
     runtimes: Seq[RuntimeMapping] = Nil
 ) extends MappingDefinitionLike {
@@ -76,7 +80,9 @@ case class PutMappingRequest(
   def templates(temps: Iterable[DynamicTemplateRequest]): PutMappingRequest        = copy(templates = temps.toSeq)
   def templates(temps: DynamicTemplateRequest*): PutMappingRequest                 = copy(templates = temps.toSeq)
 
+  @deprecated("Elasticsearch no longer accepts the include_type_name parameter (removed in 8.0); this value is ignored and not sent.", "9.5.3")
   def includeTypeName(includeTypeName: Boolean): PutMappingRequest         = copy(includeTypeName = includeTypeName.some)
+  @deprecated("Elasticsearch no longer accepts the include_type_name parameter (removed in 8.0); this value is ignored and not sent.", "9.5.3")
   def includeTypeName(includeTypeName: Option[Boolean]): PutMappingRequest = copy(includeTypeName = includeTypeName)
 
   def runtimes(runtimes: Iterable[RuntimeMapping]): PutMappingRequest = copy(runtimes = runtimes.toSeq)
