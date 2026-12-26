@@ -34,7 +34,10 @@ case class DateHistogramValueSource(
     override val name: String,
     calendarInterval: Option[String] = None,
     fixedInterval: Option[String] = None,
-    @deprecated("interval is not supported by composite date_histogram sources and is no longer sent; use calendarInterval or fixedInterval", "9.5.3")
+    @deprecated(
+      "interval is not supported by composite date_histogram sources and is no longer sent; use calendarInterval or fixedInterval",
+      "9.5.3"
+    )
     interval: Option[String] = None,
     override val field: Option[String] = None,
     override val script: Option[Script] = None,
