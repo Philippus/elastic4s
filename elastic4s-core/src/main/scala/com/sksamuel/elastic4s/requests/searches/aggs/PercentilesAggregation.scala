@@ -35,6 +35,6 @@ case class PercentilesAggregation(
     copy(numberOfSignificantValueDigits = numberOfSignificantValueDigits.some)
 
   override def subAggregations(aggs: Iterable[AbstractAggregation]): T    = copy(subaggs = aggs.toSeq)
-  override def metadata(map: Map[String, AnyRef]): PercentilesAggregation = copy(metadata = metadata)
+  override def metadata(map: Map[String, AnyRef]): PercentilesAggregation = copy(metadata = map)
 
 }
