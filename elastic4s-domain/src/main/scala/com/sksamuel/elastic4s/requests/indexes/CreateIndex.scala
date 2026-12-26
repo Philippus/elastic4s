@@ -21,7 +21,10 @@ case class CreateIndexRequest(
     waitForActiveShards: Option[Int] = None,
     aliases: Set[IndexAliasRequest] = Set.empty,
     settings: IndexSettings = new IndexSettings,
-    @deprecated("Elasticsearch no longer accepts the include_type_name parameter (removed in 8.0); this value is ignored and not sent.", "9.5.3")
+    @deprecated(
+      "Elasticsearch no longer accepts the include_type_name parameter (removed in 8.0); this value is ignored and not sent.",
+      "9.5.3"
+    )
     includeTypeName: Option[Boolean] = None
 ) {
 
