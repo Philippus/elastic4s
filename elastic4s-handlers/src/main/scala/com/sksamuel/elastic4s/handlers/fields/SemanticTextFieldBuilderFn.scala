@@ -4,18 +4,24 @@ import com.sksamuel.elastic4s.fields.{ChunkingSettings, SemanticTextField, Seman
 import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
 
 object SemanticTextFieldBuilderFn {
-  private def getChunkingSettings(values: Map[String, Any]): ChunkingSettings =
-    values("strategy").asInstanceOf[String] match {
-      case "none"     => ChunkingSettings.none()
-      case "word"     => ChunkingSettings.word(
-          values.get("max_chunk_size").map(_.asInstanceOf[Int]).get,
-          values.get("overlap").map(_.asInstanceOf[Int]).get
-        )
-      case "sentence" => ChunkingSettings.sentence(
-          values.get("max_chunk_size").map(_.asInstanceOf[Int]).get,
-          values.get("sentence_overlap").map(_.asInstanceOf[Int]).get
+  private def getInt(values: Map[String, Any], key: String): Option[Int] =
+    values.get(key).map(_.asInstanceOf[Number].intValue)
+
+  private def getChunkingSettings(values: Map[String, Any]): ChunkingSettings = {
+    val strategy = values("strategy").asInstanceOf[String]
+    strategy match {
+      case "none" => ChunkingSettings.none()
+      case _      =>
+        ChunkingSettings(
+          strategy,
+          getInt(values, "max_chunk_size"),
+          getInt(values, "overlap"),
+          getInt(values, "sentence_overlap"),
+          values.get("separator_group").map(_.asInstanceOf[String]),
+          values.get("separators").map(_.asInstanceOf[Iterable[Any]].map(_.toString).toList)
         )
     }
+  }
 
   private def getIndexOptions(values: Map[String, Any]): SemanticTextIndexOptions = SemanticTextIndexOptions(
     values.get("dense_vector").map(_.asInstanceOf[Map[String, Any]]).map(DenseVectorFieldBuilderFn.getIndexOptions),
@@ -39,14 +45,14 @@ object SemanticTextFieldBuilderFn {
       builder.startObject("chunking_settings")
       builder.field("strategy", chunkingSettings.strategy)
       chunkingSettings.strategy match {
-        case "none"     =>
+        case "none" =>
           ()
-        case "word"     =>
+        case _      =>
           chunkingSettings.maxChunkSize.foreach(builder.field("max_chunk_size", _))
           chunkingSettings.overlap.foreach(builder.field("overlap", _))
-        case "sentence" =>
-          chunkingSettings.maxChunkSize.foreach(builder.field("max_chunk_size", _))
           chunkingSettings.sentenceOverlap.foreach(builder.field("sentence_overlap", _))
+          chunkingSettings.separatorGroup.foreach(builder.field("separator_group", _))
+          chunkingSettings.separators.foreach(builder.array("separators", _))
       }
       builder.endObject()
     }

@@ -1,11 +1,17 @@
 package com.sksamuel.elastic4s.fields
 
+import scala.annotation.nowarn
+
 object HalfFloatField {
   val `type`: String = "half_float"
 }
+@nowarn("cat=deprecation")
 case class HalfFloatField(
     name: String,
-    boost: Option[Double] = None,
+    @deprecated(
+      "Elasticsearch no longer accepts boost on field mappings; use the query-level boost instead",
+      "9.5.3"
+    ) boost: Option[Double] = None,
     coerce: Option[Boolean] = None,
     copyTo: Seq[String] = Nil,
     docValues: Option[Boolean] = None,

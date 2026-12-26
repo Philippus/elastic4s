@@ -27,6 +27,7 @@ object Similarity {
   val BM25    = "BM25"
 }
 
+@deprecated("Elasticsearch no longer accepts legacy geo_shape prefix tree parameters", "9.5.3")
 object PrefixTree {
   val Geohash  = "geohash"
   val Quadtree = "quadtree"

@@ -21,6 +21,13 @@ class SearchBodyBuilderFnTest extends AnyFunSuite with Matchers {
     SearchBodyBuilderFn(request).string shouldBe
       """{"highlight":{"fields":{"text":{"matched_fields":["text","text.ngram","text.japanese"]}}}}"""
   }
+  test("stats are serialized as the stats array") {
+    SearchBodyBuilderFn(search("example").stats("group1", "group2")).string shouldBe
+      """{"stats":["group1","group2"]}"""
+  }
+  test("empty stats are not serialized") {
+    SearchBodyBuilderFn(search("example")).string shouldBe "{}"
+  }
   test("highlight with 'highlighterType' generates 'type' field.") {
     val request = search("example") highlighting {
       highlight("text")

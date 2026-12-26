@@ -5,13 +5,19 @@ import com.sksamuel.elastic4s.requests.bulk.BulkCompatibleRequest
 import com.sksamuel.elastic4s.requests.common.{RefreshPolicy, VersionType}
 import com.sksamuel.elastic4s.{FieldValue, FieldsMapper, Index, Indexable}
 
+import scala.annotation.nowarn
 import scala.concurrent.duration.FiniteDuration
 
+@nowarn("cat=deprecation")
 case class IndexRequest(
     index: Index,
     id: Option[String] = None,
     createOnly: Option[Boolean] = None,
     refresh: Option[RefreshPolicy] = None,
+    @deprecated(
+      "Elasticsearch removed _parent in 7.0 and bulk action lines no longer write it. Use routing instead.",
+      "9.5.3"
+    )
     parent: Option[String] = None,
     pipeline: Option[String] = None,
     routing: Option[String] = None,
@@ -21,7 +27,8 @@ case class IndexRequest(
     ifPrimaryTerm: Option[Long] = None,
     versionType: Option[VersionType] = None,
     fields: Seq[FieldValue] = Nil,
-    source: Option[String] = None
+    source: Option[String] = None,
+    includeSourceOnError: Option[Boolean] = None
 ) extends BulkCompatibleRequest {
   require(index != null, "index must not be null or empty")
 
@@ -35,6 +42,10 @@ case class IndexRequest(
   def withId(id: String): IndexRequest = copy(id = id.some)
 
   def pipeline(pipeline: String): IndexRequest = copy(pipeline = pipeline.some)
+  @deprecated(
+    "Elasticsearch removed _parent in 7.0 and bulk action lines no longer write it. Use routing instead.",
+    "9.5.3"
+  )
   def parent(parent: String): IndexRequest     = copy(parent = parent.some)
 
   def refresh(refresh: RefreshPolicy): IndexRequest = copy(refresh = refresh.some)
@@ -53,6 +64,9 @@ case class IndexRequest(
 
   // if set to true then trying to update a document will fail
   def createOnly(createOnly: Boolean): IndexRequest = copy(createOnly = createOnly.some)
+
+  def includeSourceOnError(includeSourceOnError: Boolean): IndexRequest =
+    copy(includeSourceOnError = includeSourceOnError.some)
 
   def fields(_fields: (String, Any)*): IndexRequest          = fields(_fields.toMap)
   def fields(_fields: Iterable[(String, Any)]): IndexRequest = fields(_fields.toMap)

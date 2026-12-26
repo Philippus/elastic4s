@@ -63,6 +63,7 @@ trait ReindexHandlers {
         params.put("wait_for_active_shards", request.waitForActiveShards.getOrElse(0).toString)
       if (request.requestsPerSecond.getOrElse(-1F) > 0)
         params.put("requests_per_second", request.requestsPerSecond.getOrElse(0).toString)
+      request.timeout.foreach(t => params.put("timeout", s"${t.toMillis}ms"))
       request.scroll.foreach(params.put("scroll", _))
       request.slices.foreach(s =>
         if (s == Slicing.AutoSlices) params.put("slices", Slicing.AutoSlicesValue) else params.put("slices", s.toString)

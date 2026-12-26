@@ -58,6 +58,8 @@ object IndexPrivilegesContentBuilder {
       builder.field("query", i.query.get)
     }
 
+    i.allow_restricted_indices.foreach(builder.field("allow_restricted_indices", _))
+
     builder.endObject()
     builder
   }

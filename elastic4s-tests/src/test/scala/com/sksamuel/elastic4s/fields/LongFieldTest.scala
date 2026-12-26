@@ -12,7 +12,6 @@ class LongFieldTest extends AnyFunSuite with Matchers {
       name = "myfield",
       store = Some(true),
       coerce = Some(true),
-      boost = Some(1.2),
       nullValue = Some(142),
       ignoreMalformed = Some(true),
       index = Some(true),
@@ -27,7 +26,7 @@ class LongFieldTest extends AnyFunSuite with Matchers {
     )
 
     val jsonStringValue =
-      """{"type":"long","copy_to":["q","er"],"boost":1.2,"index":true,"null_value":142,"store":true,"coerce":true,"ignore_malformed":true,"meta":{"banana":"yellow","strawberry":"red"},"time_series_dimension":true,"time_series_metric":"gauge","fields":{"raw":{"type":"keyword"},"english":{"type":"text","analyzer":"english"}}}"""
+      """{"type":"long","copy_to":["q","er"],"index":true,"null_value":142,"store":true,"coerce":true,"ignore_malformed":true,"meta":{"banana":"yellow","strawberry":"red"},"time_series_dimension":true,"time_series_metric":"gauge","fields":{"raw":{"type":"keyword"},"english":{"type":"text","analyzer":"english"}}}"""
     ElasticFieldBuilderFn(field).string shouldBe jsonStringValue
     ElasticFieldBuilderFn.construct(
       field.name,

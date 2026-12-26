@@ -1,10 +1,6 @@
 {
     "mappings": {
         "numeric_detection": true,
-        "_boost": {
-            "name": "myboost",
-            "null_value": 1.2
-        },
         "_size": {
             "enabled": true
         },

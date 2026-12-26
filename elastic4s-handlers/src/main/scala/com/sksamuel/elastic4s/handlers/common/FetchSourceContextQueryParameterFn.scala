@@ -11,6 +11,7 @@ object FetchSourceContextQueryParameterFn {
         map.put("_source_includes", context.includes.mkString(","))
       if (context.excludes.nonEmpty)
         map.put("_source_excludes", context.excludes.mkString(","))
+      context.excludeVectors.foreach(v => map.put("_source_exclude_vectors", v.toString))
     } else
       map.put("_source", "false")
     map.toMap

@@ -27,6 +27,6 @@ class MatchQueryBuilderFnTest extends AnyFunSuite with Matchers {
       zeroTermsQuery = Some(ZeroTermsQuery.All)
     )
     MatchQueryBuilderFn(q).string shouldBe
-      """{"match":{"test":{"query":"abc","_name":"testqueryname","analyzer":"testanalyzer","auto_generate_synonyms_phrase_query":true,"boost":2.0,"cutoff_frequency":"0.2","fuzziness":"all","fuzzy_transpositions":true,"fuzzy_rewrite":"abc","lenient":"false","max_expansions":3,"minimum_should_match":"1","operator":"AND","prefix_length":"2","zero_terms_query":"all"}}}""".stripMargin
+      """{"match":{"test":{"query":"abc","_name":"testqueryname","analyzer":"testanalyzer","auto_generate_synonyms_phrase_query":true,"boost":2.0,"fuzziness":"all","fuzzy_transpositions":true,"fuzzy_rewrite":"abc","lenient":"false","max_expansions":3,"minimum_should_match":"1","operator":"AND","prefix_length":"2","zero_terms_query":"all"}}}""".stripMargin
   }
 }
