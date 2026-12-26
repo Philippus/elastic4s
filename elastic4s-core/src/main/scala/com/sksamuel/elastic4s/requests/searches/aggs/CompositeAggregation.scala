@@ -3,6 +3,8 @@ import com.sksamuel.elastic4s.requests.script.Script
 import com.sksamuel.elastic4s.requests.searches.aggs.responses.{AggBucket, BucketAggregation, HasAggregations}
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 
+import scala.annotation.nowarn
+
 sealed abstract class ValueSource(
     val valueSourceType: String,
     val name: String,
@@ -27,10 +29,12 @@ case class HistogramValueSource(
     override val missingBucket: Boolean = false
 ) extends ValueSource("histogram", name, field, script, order, missingBucket)
 
+@nowarn("cat=deprecation")
 case class DateHistogramValueSource(
     override val name: String,
     calendarInterval: Option[String] = None,
     fixedInterval: Option[String] = None,
+    @deprecated("interval is not supported by composite date_histogram sources and is no longer sent; use calendarInterval or fixedInterval", "9.5.3")
     interval: Option[String] = None,
     override val field: Option[String] = None,
     override val script: Option[Script] = None,
