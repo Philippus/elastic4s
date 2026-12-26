@@ -20,12 +20,25 @@ case class MemoryStats(
     @JsonProperty("used_percent") usedPercent: Int
 )
 
+case class LoadAverage(
+    @JsonProperty("1m") oneMinute: Option[Double],
+    @JsonProperty("5m") fiveMinutes: Option[Double],
+    @JsonProperty("15m") fifteenMinutes: Option[Double]
+)
+
+case class CpuStats(
+    percent: Int,
+    @JsonProperty("load_average") loadAverage: Option[LoadAverage]
+)
+
 case class OsStats(
-    @JsonProperty("cpu_percent") cpuPercent: Int,
-    @JsonProperty("load_average") loadAverage: Double,
+    cpu: CpuStats,
     mem: MemoryStats,
     swap: SwapStats
-)
+) {
+  def cpuPercent: Int             = cpu.percent
+  def loadAverage: Option[Double] = cpu.loadAverage.flatMap(_.oneMinute)
+}
 
 case class Docs(count: Long)
 

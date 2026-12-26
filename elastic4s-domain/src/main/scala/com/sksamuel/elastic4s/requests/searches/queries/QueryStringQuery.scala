@@ -5,11 +5,15 @@ import com.sksamuel.elastic4s.requests.searches.queries.matches.MultiMatchQueryB
 
 import java.util.TimeZone
 
+import scala.annotation.nowarn
+
+@nowarn("cat=deprecation")
 case class QueryStringQuery(
     query: String,
     allowLeadingWildcard: Option[Boolean] = None,
     analyzeWildcard: Option[Boolean] = None,
     analyzer: Option[String] = None,
+    @deprecated("auto_generate_phrase_queries is no longer supported by Elasticsearch and is no longer sent", "9.5.3")
     autoGeneratePhraseQueries: Option[Boolean] = None,
     autoGenerateSynonymsPhraseQuery: Option[Boolean] = None,
     boost: Option[Double] = None,
@@ -99,6 +103,7 @@ case class QueryStringQuery(
   def analyzeWildcard(analyzeWildcard: Boolean): QueryStringQuery =
     copy(analyzeWildcard = analyzeWildcard.some)
 
+  @deprecated("auto_generate_phrase_queries is no longer supported by Elasticsearch and is no longer sent", "9.5.3")
   def autoGeneratePhraseQueries(autoGeneratePhraseQueries: Boolean): QueryStringQuery =
     copy(autoGeneratePhraseQueries = autoGeneratePhraseQueries.some)
 

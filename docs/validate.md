@@ -12,7 +12,7 @@ client.execute {
 
 Replace the termQuery above with whatever query you wish to validate.
 
-You can also get an explaination of errors by using the `explain` param.
+You can also get an explanation of errors by using the `explain` param.
 
 ```scala
 client.execute {

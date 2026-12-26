@@ -12,7 +12,6 @@ object NodeUsageHandler extends Handler[NodeUsageRequest, NodeUsageResponse] {
     }
 
     val params = scala.collection.mutable.Map.empty[String, String]
-    t.masterTimeout.foreach(params.put("master_timeout", _))
     t.timeout.foreach(params.put("timeout", _))
 
     ElasticRequest("GET", endpoint, params.toMap)

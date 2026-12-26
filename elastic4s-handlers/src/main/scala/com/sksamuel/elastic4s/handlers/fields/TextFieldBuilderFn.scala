@@ -47,7 +47,6 @@ object TextFieldBuilderFn {
     builder.field("type", field.`type`)
 
     field.analyzer.foreach(builder.field("analyzer", _))
-    field.boost.foreach(builder.field("boost", _))
 
     if (field.copyTo.nonEmpty)
       builder.array("copy_to", field.copyTo.toArray)

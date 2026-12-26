@@ -1,11 +1,6 @@
 {
     "post_filter": {
         "ids": {
-            "type": [
-                "x",
-                "y",
-                "z"
-            ],
             "values": [
                 "a",
                 "b",

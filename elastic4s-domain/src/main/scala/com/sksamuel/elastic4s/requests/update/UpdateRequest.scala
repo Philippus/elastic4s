@@ -6,14 +6,20 @@ import com.sksamuel.elastic4s.requests.script.Script
 import com.sksamuel.elastic4s.{Index, Indexable}
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 
+import scala.annotation.nowarn
 import scala.concurrent.duration.{Duration, FiniteDuration}
 
+@nowarn("cat=deprecation")
 case class UpdateRequest(
     index: Index,
     id: String,
     detectNoop: Option[Boolean] = None,
     docAsUpsert: Option[Boolean] = None,
     fetchSource: Option[FetchSourceContext] = None,
+    @deprecated(
+      "Elasticsearch removed _parent in 7.0 and bulk action lines no longer write it. Use routing instead.",
+      "9.5.3"
+    )
     parent: Option[String] = None,
     retryOnConflict: Option[Int] = None,
     refresh: Option[RefreshPolicy] = None,
@@ -21,15 +27,24 @@ case class UpdateRequest(
     script: Option[Script] = None,
     scriptedUpsert: Option[Boolean] = None,
     timeout: Option[Duration] = None,
+    @deprecated(
+      "Elasticsearch rejects version and version_type on the update API; this value is ignored and not sent. Use ifSeqNo and ifPrimaryTerm instead.",
+      "9.5.3"
+    )
     version: Option[Long] = None,
     ifSeqNo: Option[Long] = None,
     ifPrimaryTerm: Option[Long] = None,
+    @deprecated(
+      "Elasticsearch rejects version and version_type on the update API; this value is ignored and not sent. Use ifSeqNo and ifPrimaryTerm instead.",
+      "9.5.3"
+    )
     versionType: Option[String] = None,
     waitForActiveShards: Option[Int] = None,
     upsertSource: Option[String] = None,
     upsertFields: Map[String, Any] = Map.empty,
     documentFields: Map[String, Any] = Map.empty,
-    documentSource: Option[String] = None
+    documentSource: Option[String] = None,
+    includeSourceOnError: Option[Boolean] = None
 ) extends BulkCompatibleRequest {
   require(index != null, "index must not be null or empty")
   require(id.nonEmpty, "id must not be null or empty")
@@ -77,6 +92,10 @@ case class UpdateRequest(
   def fetchSource(includes: Iterable[String], excludes: Iterable[String]): UpdateRequest =
     copy(fetchSource = FetchSourceContext(fetchSource = true, includes.toArray, excludes.toArray).some)
 
+  @deprecated(
+    "Elasticsearch removed _parent in 7.0 and bulk action lines no longer write it. Use routing instead.",
+    "9.5.3"
+  )
   def parent(parent: String): UpdateRequest = copy(parent = parent.some)
 
   def routing(routing: String): UpdateRequest = copy(routing = routing.some)
@@ -112,11 +131,21 @@ case class UpdateRequest(
   def upsert[T](t: T)(implicit indexable: Indexable[T]): UpdateRequest = upsert(indexable.json(t))
   def upsert(doc: String): UpdateRequest                               = copy(upsertSource = doc.some)
 
-  def versionType(versionType: String): UpdateRequest              = copy(versionType = versionType.some)
-  def version(version: Long): UpdateRequest                        = copy(version = version.some)
-  def ifSeqNo(ifSeqNo: Long): UpdateRequest                        = copy(ifSeqNo = ifSeqNo.some)
-  def ifPrimaryTerm(ifPrimaryTerm: Long): UpdateRequest            =
+  @deprecated(
+    "Elasticsearch rejects version and version_type on the update API; this value is ignored and not sent. Use ifSeqNo and ifPrimaryTerm instead.",
+    "9.5.3"
+  )
+  def versionType(versionType: String): UpdateRequest                    = copy(versionType = versionType.some)
+  @deprecated(
+    "Elasticsearch rejects version and version_type on the update API; this value is ignored and not sent. Use ifSeqNo and ifPrimaryTerm instead.",
+    "9.5.3"
+  )
+  def version(version: Long): UpdateRequest                              = copy(version = version.some)
+  def ifSeqNo(ifSeqNo: Long): UpdateRequest                              = copy(ifSeqNo = ifSeqNo.some)
+  def ifPrimaryTerm(ifPrimaryTerm: Long): UpdateRequest                  =
     copy(ifPrimaryTerm = ifPrimaryTerm.some)
-  def waitForActiveShards(waitForActiveShards: Int): UpdateRequest =
+  def waitForActiveShards(waitForActiveShards: Int): UpdateRequest       =
     copy(waitForActiveShards = waitForActiveShards.some)
+  def includeSourceOnError(includeSourceOnError: Boolean): UpdateRequest =
+    copy(includeSourceOnError = includeSourceOnError.some)
 }

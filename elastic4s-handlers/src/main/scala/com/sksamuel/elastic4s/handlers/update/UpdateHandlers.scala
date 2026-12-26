@@ -29,6 +29,8 @@ import com.sksamuel.elastic4s.{
 }
 import tools.jackson.module.scala.JavaTypeable
 
+import scala.annotation.nowarn
+
 object UpdateByQueryBodyFn {
   def apply(request: BaseUpdateByQueryRequest): XContentBuilder = {
     val builder = XContentFactory.jsonBuilder()
@@ -60,6 +62,7 @@ trait UpdateHandlers {
         case _         => Left(ElasticErrorParser.parse(response))
       }
 
+    @nowarn("cat=deprecation")
     override def build(request: UpdateRequest): ElasticRequest = {
 
       val endpoint =
@@ -70,14 +73,12 @@ trait UpdateHandlers {
         FetchSourceContextQueryParameterFn(context).foreach { case (key, value) => params.put(key, value) }
       }
       request.retryOnConflict.foreach(params.put("retry_on_conflict", _))
-      request.parent.foreach(params.put("parent", _))
       request.routing.foreach(params.put("routing", _))
       request.refresh.map(RefreshPolicyHttpValue.apply).foreach(params.put("refresh", _))
-      request.version.map(_.toString).foreach(params.put("version", _))
       request.ifPrimaryTerm.map(_.toString).foreach(params.put("if_primary_term", _))
       request.ifSeqNo.map(_.toString).foreach(params.put("if_seq_no", _))
-      request.versionType.foreach(params.put("version_type", _))
       request.waitForActiveShards.foreach(params.put("wait_for_active_shards", _))
+      request.includeSourceOnError.foreach(v => params.put("include_source_on_error", v.toString))
 
       val body   = UpdateBuilderFn(request)
       val entity = HttpEntity(body.string, "application/json")
