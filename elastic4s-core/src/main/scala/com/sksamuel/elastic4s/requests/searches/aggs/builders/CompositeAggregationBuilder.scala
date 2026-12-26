@@ -39,8 +39,7 @@ object CompositeAggregationBuilder {
           timeZone.foreach(builder.field("time_zone", _))
           format.foreach(builder.field("format", _))
           offset.foreach(builder.field("offset", _))
-        case DateHistogramValueSource(_, None, None, interval, _, _, _, timeZone, format, _, offset)         =>
-          builder.field("interval", interval.get)
+        case DateHistogramValueSource(_, None, None, _, _, _, _, timeZone, format, _, offset)                =>
           timeZone.foreach(builder.field("time_zone", _))
           format.foreach(builder.field("format", _))
           offset.foreach(builder.field("offset", _))
