@@ -26,6 +26,9 @@ import com.sksamuel.elastic4s.requests.searches.suggestion.{Fuzziness, SuggestMo
 import org.scalatest.OneInstancePerTest
 import org.scalatest.flatspec.AnyFlatSpec
 
+import scala.annotation.nowarn
+
+@nowarn("cat=deprecation")
 class SearchDslTest extends AnyFlatSpec with JsonSugar with OneInstancePerTest {
 
   import ElasticDsl.*

@@ -5,8 +5,10 @@ import com.sksamuel.elastic4s.testkit.DockerTests
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
+import scala.annotation.nowarn
 import scala.util.Try
 
+@nowarn("cat=deprecation")
 class PutMappingApiTest extends AnyFlatSpec with Matchers with DockerTests {
 
   Try {

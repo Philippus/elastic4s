@@ -25,8 +25,10 @@ object MultiSearchBuilderFn {
 
       search.indicesOptions.foreach {
         IndicesOptionsParams(_).map {
-          case (n @ "ignore_unavailable", v @ "true") => header.field(n, v)
-          case _                                      => ()
+          case (n @ "ignore_unavailable", v @ "true")     => header.field(n, v)
+          case (n @ "allow_no_indices", v @ "true")       => header.field(n, v)
+          case (n @ "expand_wildcards", v) if v != "open" => header.field(n, v)
+          case _                                          => ()
         }
       }
       header.endObject()

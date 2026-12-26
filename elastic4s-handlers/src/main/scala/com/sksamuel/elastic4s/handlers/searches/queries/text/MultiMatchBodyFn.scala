@@ -18,7 +18,6 @@ object MultiMatchBodyFn {
     )
     q.`type`.map(EnumConversions.multiMatchQueryBuilderType).foreach(builder.field("type", _))
     q.analyzer.foreach(builder.field("analyzer", _))
-    q.cutoffFrequency.map(_.toString).foreach(builder.field("cutoff_frequency", _))
     q.fuzziness.foreach(builder.field("fuzziness", _))
     q.fuzzyRewrite.foreach(builder.field("fuzzy_rewrite", _))
     q.lenient.map(_.toString).foreach(builder.field("lenient", _))

@@ -5,10 +5,12 @@ import com.sksamuel.elastic4s.requests.mappings.MappingDefinition
 import com.sksamuel.elastic4s.requests.searches.queries.Query
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 
+import scala.annotation.nowarn
 import scala.concurrent.duration.*
 
 case class IndexAliasRequest(name: String, filter: Option[Query] = None, routing: Option[String] = None)
 
+@nowarn("cat=deprecation&msg=includeTypeName")
 case class CreateIndexRequest(
     name: String,
     @deprecated("use the new analysis package", "7.0.1")
@@ -19,6 +21,10 @@ case class CreateIndexRequest(
     waitForActiveShards: Option[Int] = None,
     aliases: Set[IndexAliasRequest] = Set.empty,
     settings: IndexSettings = new IndexSettings,
+    @deprecated(
+      "Elasticsearch no longer accepts the include_type_name parameter (removed in 8.0); this value is ignored and not sent.",
+      "9.5.3"
+    )
     includeTypeName: Option[Boolean] = None
 ) {
 

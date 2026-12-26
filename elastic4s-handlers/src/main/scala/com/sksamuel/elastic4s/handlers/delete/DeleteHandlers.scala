@@ -21,6 +21,8 @@ import com.sksamuel.elastic4s.{
   ResponseHandler
 }
 
+import scala.annotation.nowarn
+
 object DeleteByQueryBodyFn {
   def apply(request: DeleteByQueryRequest): XContentBuilder = {
     val builder = XContentFactory.jsonBuilder()
@@ -105,13 +107,13 @@ trait DeleteHandlers {
       }
     }
 
+    @nowarn("cat=deprecation")
     override def build(request: DeleteByIdRequest): ElasticRequest = {
 
       val endpoint =
         s"/${ElasticUrlEncoder.encodeUrlFragment(request.index.index)}/_doc/${ElasticUrlEncoder.encodeUrlFragment(request.id.toString)}"
 
       val params = scala.collection.mutable.Map.empty[String, String]
-      request.parent.foreach(params.put("parent", _))
       request.routing.foreach(params.put("routing", _))
       request.refresh.map(RefreshPolicyHttpValue.apply).foreach(params.put("refresh", _))
       request.version.map(_.toString).foreach(params.put("version", _))
