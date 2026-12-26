@@ -4,11 +4,15 @@ import com.sksamuel.elastic4s.requests.common.Operator
 import com.sksamuel.elastic4s.requests.searches.queries.Query
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 
+import scala.annotation.nowarn
+
+@nowarn("cat=deprecation")
 case class MatchQuery(
     field: String,
     value: Any,
     analyzer: Option[String] = None,
     boost: Option[Double] = None,
+    @deprecated("cutoff_frequency is no longer supported by Elasticsearch and is no longer sent", "9.5.3")
     cutoffFrequency: Option[Double] = None,
     fuzziness: Option[String] = None,
     fuzzyRewrite: Option[String] = None,
@@ -28,6 +32,7 @@ case class MatchQuery(
     copy(autoGenerateSynonymsPhraseQuery = autoGenerate.some)
 
   def boost(boost: Double): MatchQuery               = copy(boost = boost.some)
+  @deprecated("cutoff_frequency is no longer supported by Elasticsearch and is no longer sent", "9.5.3")
   def cutoffFrequency(f: Double): MatchQuery         = copy(cutoffFrequency = f.some)
   def lenient(lenient: Boolean): MatchQuery          = copy(lenient = lenient.some)
   def fuzziness(fuzziness: String): MatchQuery       = copy(fuzziness = fuzziness.some)
