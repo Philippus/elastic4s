@@ -27,9 +27,17 @@ case class UpdateRequest(
     script: Option[Script] = None,
     scriptedUpsert: Option[Boolean] = None,
     timeout: Option[Duration] = None,
+    @deprecated(
+      "Elasticsearch rejects version and version_type on the update API; this value is ignored and not sent. Use ifSeqNo and ifPrimaryTerm instead.",
+      "9.5.3"
+    )
     version: Option[Long] = None,
     ifSeqNo: Option[Long] = None,
     ifPrimaryTerm: Option[Long] = None,
+    @deprecated(
+      "Elasticsearch rejects version and version_type on the update API; this value is ignored and not sent. Use ifSeqNo and ifPrimaryTerm instead.",
+      "9.5.3"
+    )
     versionType: Option[String] = None,
     waitForActiveShards: Option[Int] = None,
     upsertSource: Option[String] = None,
@@ -123,7 +131,15 @@ case class UpdateRequest(
   def upsert[T](t: T)(implicit indexable: Indexable[T]): UpdateRequest = upsert(indexable.json(t))
   def upsert(doc: String): UpdateRequest                               = copy(upsertSource = doc.some)
 
+  @deprecated(
+    "Elasticsearch rejects version and version_type on the update API; this value is ignored and not sent. Use ifSeqNo and ifPrimaryTerm instead.",
+    "9.5.3"
+  )
   def versionType(versionType: String): UpdateRequest                    = copy(versionType = versionType.some)
+  @deprecated(
+    "Elasticsearch rejects version and version_type on the update API; this value is ignored and not sent. Use ifSeqNo and ifPrimaryTerm instead.",
+    "9.5.3"
+  )
   def version(version: Long): UpdateRequest                              = copy(version = version.some)
   def ifSeqNo(ifSeqNo: Long): UpdateRequest                              = copy(ifSeqNo = ifSeqNo.some)
   def ifPrimaryTerm(ifPrimaryTerm: Long): UpdateRequest                  =
