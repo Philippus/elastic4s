@@ -12,7 +12,10 @@ import scala.annotation.nowarn
 case class PutMappingRequest(
     indexes: Indexes,
     properties: Seq[ElasticField] = Nil,
-    @deprecated("Elasticsearch no longer accepts the update_all_types parameter (removed in 7.0); this value is ignored and not sent.", "9.5.3")
+    @deprecated(
+      "Elasticsearch no longer accepts the update_all_types parameter (removed in 7.0); this value is ignored and not sent.",
+      "9.5.3"
+    )
     updateAllTypes: Option[Boolean] = None,
     ignoreUnavailable: Option[Boolean] = None,
     allowNoIndices: Option[Boolean] = None,
