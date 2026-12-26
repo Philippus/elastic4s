@@ -5,13 +5,19 @@ import com.sksamuel.elastic4s.requests.bulk.BulkCompatibleRequest
 import com.sksamuel.elastic4s.requests.common.{RefreshPolicy, VersionType}
 import com.sksamuel.elastic4s.{FieldValue, FieldsMapper, Index, Indexable}
 
+import scala.annotation.nowarn
 import scala.concurrent.duration.FiniteDuration
 
+@nowarn("cat=deprecation")
 case class IndexRequest(
     index: Index,
     id: Option[String] = None,
     createOnly: Option[Boolean] = None,
     refresh: Option[RefreshPolicy] = None,
+    @deprecated(
+      "Elasticsearch removed _parent in 7.0 and bulk action lines no longer write it. Use routing instead.",
+      "9.5.3"
+    )
     parent: Option[String] = None,
     pipeline: Option[String] = None,
     routing: Option[String] = None,
@@ -36,6 +42,10 @@ case class IndexRequest(
   def withId(id: String): IndexRequest = copy(id = id.some)
 
   def pipeline(pipeline: String): IndexRequest = copy(pipeline = pipeline.some)
+  @deprecated(
+    "Elasticsearch removed _parent in 7.0 and bulk action lines no longer write it. Use routing instead.",
+    "9.5.3"
+  )
   def parent(parent: String): IndexRequest     = copy(parent = parent.some)
 
   def refresh(refresh: RefreshPolicy): IndexRequest = copy(refresh = refresh.some)
