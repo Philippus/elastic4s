@@ -28,6 +28,7 @@ import com.sksamuel.elastic4s.requests.searches.aggs.builders.{
   MissingAggregationBuilder,
   MultiTermsAggregationBuilder,
   NestedAggregationBuilder,
+  PercentileRanksAggregationBuilder,
   PercentilesAggregationBuilder,
   RangeAggregationBuilder,
   ReverseNestedAggregationBuilder,
@@ -78,6 +79,7 @@ object AggregationBuilderFn {
       case agg: MultiTermsAggregation        => MultiTermsAggregationBuilder(agg, customAggregationHandler)
       case agg: NestedAggregation            => NestedAggregationBuilder(agg, customAggregationHandler)
       case agg: PercentilesAggregation       => PercentilesAggregationBuilder(agg, customAggregationHandler)
+      case agg: PercentileRanksAggregation   => PercentileRanksAggregationBuilder(agg, customAggregationHandler)
       case agg: ReverseNestedAggregation     => ReverseNestedAggregationBuilder(agg, customAggregationHandler)
       case agg: SamplerAggregation           => SamplerAggregationBuilder(agg, customAggregationHandler)
       case agg: ScriptedMetricAggregation    => ScriptedMetricAggregationBuilder(agg, customAggregationHandler)
