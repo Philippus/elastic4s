@@ -11,6 +11,7 @@ object BucketSelectorPipelineBuilder {
     builder.startObject("buckets_path")
     agg.bucketsPathMap.foreach(p => builder.field(p._1, p._2))
     builder.endObject()
+    agg.gapPolicy.foreach(policy => builder.field("gap_policy", policy.toString.toLowerCase))
     builder.rawField("script", script.ScriptBuilderFn(agg.script))
     builder.endObject()
     AggMetaDataFn(agg, builder)
