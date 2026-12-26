@@ -4,14 +4,7 @@
     ],
     "mappings": {
         "tweets": {
-            "_all": {
-                "enabled": false
-            },
             "numeric_detection": true,
-            "_boost": {
-                "name": "myboost",
-                "null_value": 1.2
-            },
             "_size": {
                 "enabled": true
             },
@@ -29,17 +22,11 @@
             }
         },
         "users": {
-            "_all": {
-                "enabled": true
-            },
             "dynamic_date_formats": [
                 "mm/yyyy",
                 "dd-MM-yyyy"
             ],
             "date_detection": true,
-            "_analyzer": {
-                "path": "somefield"
-            },
             "properties": {
                 "name": {
                     "type": "ip",
