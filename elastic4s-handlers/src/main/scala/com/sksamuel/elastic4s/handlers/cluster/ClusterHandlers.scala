@@ -82,10 +82,13 @@ trait ClusterHandlers {
   implicit object ClusterStatsHandler extends Handler[ClusterStatsRequest, ClusterStatsResponse] {
 
     private val Method   = "GET"
-    private val Endpoint = "/_cluster/stats?human&pretty"
+    private val Endpoint = "/_cluster/stats"
 
     override def build(t: ClusterStatsRequest): ElasticRequest = {
-      ElasticRequest(Method, Endpoint)
+      val params = scala.collection.mutable.Map("human" -> "true", "pretty" -> "true")
+      t.includeRemotes.foreach(v => params.put("include_remotes", v.toString))
+      t.timeout.foreach(params.put("timeout", _))
+      ElasticRequest(Method, Endpoint, params.toMap)
     }
   }
 

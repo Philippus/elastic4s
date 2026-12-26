@@ -40,6 +40,8 @@ object PercentilesAggregationBuilder {
 
     agg.missing.map(_.toString).foreach(builder.field("missing", _))
 
+    builder.endObject()
+
     SubAggsBuilderFn(agg, builder, customAggregations)
     AggMetaDataFn(agg, builder)
     builder.endObject()

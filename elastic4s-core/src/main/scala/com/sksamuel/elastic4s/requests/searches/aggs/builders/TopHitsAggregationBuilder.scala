@@ -5,7 +5,7 @@ import com.sksamuel.elastic4s.handlers.script.ScriptBuilderFn
 import com.sksamuel.elastic4s.handlers.searches.HighlightBuilderFn
 import com.sksamuel.elastic4s.handlers.searches.queries.sort.SortBuilderFn
 import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
-import com.sksamuel.elastic4s.requests.searches.aggs.TopHitsAggregation
+import com.sksamuel.elastic4s.requests.searches.aggs.{AggMetaDataFn, TopHitsAggregation}
 
 object TopHitsAggregationBuilder {
 
@@ -50,6 +50,8 @@ object TopHitsAggregationBuilder {
       builder.endObject()
     }
 
-    builder.endObject().endObject()
+    builder.endObject()
+    AggMetaDataFn(agg, builder)
+    builder.endObject()
   }
 }

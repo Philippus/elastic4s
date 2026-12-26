@@ -2,7 +2,7 @@ package com.sksamuel.elastic4s.requests.searches.aggs.builders
 
 import com.sksamuel.elastic4s.handlers
 import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
-import com.sksamuel.elastic4s.requests.searches.aggs.MaxAggregation
+import com.sksamuel.elastic4s.requests.searches.aggs.{AggMetaDataFn, MaxAggregation}
 
 object MaxAggregationBuilder {
   def apply(agg: MaxAggregation): XContentBuilder = {
@@ -14,6 +14,7 @@ object MaxAggregationBuilder {
       builder.rawField("script", handlers.script.ScriptBuilderFn(script))
     }
     builder.endObject()
+    AggMetaDataFn(agg, builder)
     builder.endObject()
   }
 }

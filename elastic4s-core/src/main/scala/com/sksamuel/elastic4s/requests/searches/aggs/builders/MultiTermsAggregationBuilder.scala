@@ -2,7 +2,9 @@ package com.sksamuel.elastic4s.requests.searches.aggs.builders
 
 import com.sksamuel.elastic4s.{EnumConversions, handlers}
 import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
-import com.sksamuel.elastic4s.requests.searches.aggs.{AbstractAggregation, SubAggsBuilderFn, MultiTermsAggregation}
+import com.sksamuel.elastic4s.requests.searches.aggs.{
+  AbstractAggregation, AggMetaDataFn, SubAggsBuilderFn, MultiTermsAggregation
+}
 
 object MultiTermsAggregationBuilder {
   def apply(
@@ -45,6 +47,7 @@ object MultiTermsAggregationBuilder {
     builder.endObject()
 
     SubAggsBuilderFn(agg, builder, customAggregations)
+    AggMetaDataFn(agg, builder)
     builder.endObject()
   }
 }

@@ -2,7 +2,7 @@ package com.sksamuel.elastic4s.requests.searches.aggs.builders
 
 import com.sksamuel.elastic4s.handlers.searches.queries.sort.SortBuilderFn
 import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
-import com.sksamuel.elastic4s.requests.searches.aggs.TopMetricsAggregation
+import com.sksamuel.elastic4s.requests.searches.aggs.{AggMetaDataFn, TopMetricsAggregation}
 
 object TopMetricsAggregationBuilder {
 
@@ -30,6 +30,8 @@ object TopMetricsAggregationBuilder {
       builder.rawField("sort", SortBuilderFn(sort))
     }
 
-    builder.endObject().endObject()
+    builder.endObject()
+    AggMetaDataFn(agg, builder)
+    builder.endObject()
   }
 }
