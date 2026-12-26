@@ -21,6 +21,8 @@ import com.sksamuel.elastic4s.{
   ResponseHandler
 }
 
+import scala.annotation.nowarn
+
 object DeleteByQueryBodyFn {
   def apply(request: DeleteByQueryRequest): XContentBuilder = {
     val builder = XContentFactory.jsonBuilder()
@@ -105,6 +107,7 @@ trait DeleteHandlers {
       }
     }
 
+    @nowarn("cat=deprecation")
     override def build(request: DeleteByIdRequest): ElasticRequest = {
 
       val endpoint =

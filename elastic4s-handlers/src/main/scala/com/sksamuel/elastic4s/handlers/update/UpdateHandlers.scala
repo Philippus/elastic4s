@@ -29,6 +29,8 @@ import com.sksamuel.elastic4s.{
 }
 import tools.jackson.module.scala.JavaTypeable
 
+import scala.annotation.nowarn
+
 object UpdateByQueryBodyFn {
   def apply(request: BaseUpdateByQueryRequest): XContentBuilder = {
     val builder = XContentFactory.jsonBuilder()
@@ -60,6 +62,7 @@ trait UpdateHandlers {
         case _         => Left(ElasticErrorParser.parse(response))
       }
 
+    @nowarn("cat=deprecation")
     override def build(request: UpdateRequest): ElasticRequest = {
 
       val endpoint =

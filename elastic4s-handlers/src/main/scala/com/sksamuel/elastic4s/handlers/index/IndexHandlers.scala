@@ -10,6 +10,7 @@ import com.sksamuel.elastic4s.requests.indexes.analyze.{AnalyzeRequest, AnalyzeR
 import com.sksamuel.elastic4s.requests.indexes.{GetIndexRequest, IndexRequest, IndexResponse}
 
 import java.nio.charset.StandardCharsets
+import scala.annotation.nowarn
 
 trait IndexHandlers {
 
@@ -22,6 +23,7 @@ trait IndexHandlers {
         case _                           => sys.error(response.toString)
       }
 
+    @nowarn("cat=deprecation")
     override def build(request: IndexRequest): ElasticRequest = {
 
       val (method, endpoint) = request.id match {
