@@ -4,6 +4,9 @@ import com.sksamuel.elastic4s.handlers.cluster.{NodeHotThreadsHandler, NodeHotTh
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers.*
 
+import scala.annotation.nowarn
+
+@nowarn("cat=deprecation")
 class NodeHandlersTest extends AnyFlatSpec {
 
   "NodeUsageHandler" should "not send master_timeout" in {
