@@ -4,8 +4,10 @@ import com.sksamuel.elastic4s.handlers.task.TaskHandlers
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers.*
 
+import scala.annotation.nowarn
 import scala.concurrent.duration.*
 
+@nowarn("cat=deprecation")
 class TaskHandlersTest extends AnyFlatSpec with TaskHandlers {
 
   "GetTaskHandler" should "build a request with node and task id" in {
