@@ -6,6 +6,9 @@ import com.sksamuel.elastic4s.handlers.update.UpdateHandlers
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 
+import scala.annotation.nowarn
+
+@nowarn("cat=deprecation")
 class UpdateVersionParamTest extends AnyFunSuite with Matchers with UpdateHandlers {
 
   test("update request should not send the version and version_type parameters") {
