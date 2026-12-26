@@ -30,7 +30,8 @@ object SemanticTextField {
   */
 case class SemanticTextIndexOptions(
     denseVector: Option[DenseVectorIndexOptions] = None,
-    sparseVector: Option[SparseVectorIndexOptions] = None
+    sparseVector: Option[SparseVectorIndexOptions] = None,
+    denseVectorElementType: Option[String] = None
 )
 
 case class SemanticTextField(
