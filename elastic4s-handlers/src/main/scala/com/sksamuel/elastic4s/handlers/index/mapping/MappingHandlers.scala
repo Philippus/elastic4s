@@ -93,7 +93,6 @@ trait MappingHandlers {
       request.ignoreUnavailable.foreach(params.put("ignore_unavailable", _))
       request.allowNoIndices.foreach(params.put("allow_no_indices", _))
       request.expandWildcards.foreach(expand => params.put("expand_wildcards", if (expand) "open" else "none"))
-      request.includeTypeName.foreach(params.put("include_type_name", _))
 
       val body   = PutMappingBuilderFn(request).string
       val entity = HttpEntity(body, "application/json")
