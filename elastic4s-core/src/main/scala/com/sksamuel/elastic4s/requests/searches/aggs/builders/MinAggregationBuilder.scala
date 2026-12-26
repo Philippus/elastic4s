@@ -2,7 +2,7 @@ package com.sksamuel.elastic4s.requests.searches.aggs.builders
 
 import com.sksamuel.elastic4s.handlers
 import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
-import com.sksamuel.elastic4s.requests.searches.aggs.MinAggregation
+import com.sksamuel.elastic4s.requests.searches.aggs.{AggMetaDataFn, MinAggregation}
 
 object MinAggregationBuilder {
   def apply(agg: MinAggregation): XContentBuilder = {
@@ -14,6 +14,7 @@ object MinAggregationBuilder {
       builder.rawField("script", handlers.script.ScriptBuilderFn(script))
     }
     builder.endObject()
+    AggMetaDataFn(agg, builder)
     builder.endObject()
   }
 }
