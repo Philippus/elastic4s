@@ -3,11 +3,14 @@ package com.sksamuel.elastic4s.requests.get
 import com.sksamuel.elastic4s.IndexLike
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 import com.sksamuel.elastic4s.requests.common.{FetchSourceContext, Preference, VersionType}
+import scala.annotation.nowarn
 
+@nowarn("cat=deprecation")
 case class GetRequest(
     index: IndexLike,
     id: String,
     storedFields: Seq[String] = Nil,
+    @deprecated("Elasticsearch no longer accepts the parent parameter for get requests and it is not sent", "9.5.3")
     parent: Option[String] = None,
     preference: Option[String] = None,
     realtime: Option[Boolean] = None,
@@ -56,6 +59,7 @@ case class GetRequest(
   def storedFields(first: String, rest: String*): GetRequest = storedFields(first +: rest)
   def storedFields(fs: Iterable[String]): GetRequest         = copy(storedFields = fs.toSeq)
 
+  @deprecated("Elasticsearch no longer accepts the parent parameter for get requests and it is not sent", "9.5.3")
   def parent(p: String): GetRequest = copy(parent = p.some)
 
   def preference(pref: Preference): GetRequest = preference(pref.value)
