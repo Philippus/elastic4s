@@ -1,7 +1,9 @@
 package com.sksamuel.elastic4s.requests.searches.aggs.builders
 
 import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
-import com.sksamuel.elastic4s.requests.searches.aggs.{AbstractAggregation, ChildrenAggregation, SubAggsBuilderFn}
+import com.sksamuel.elastic4s.requests.searches.aggs.{
+  AbstractAggregation, AggMetaDataFn, ChildrenAggregation, SubAggsBuilderFn
+}
 
 object ChildrenAggregationBuilder {
   def apply(
@@ -15,6 +17,7 @@ object ChildrenAggregationBuilder {
     builder.endObject()
 
     SubAggsBuilderFn(agg, builder, customAggregations)
+    AggMetaDataFn(agg, builder)
 
     builder
   }
