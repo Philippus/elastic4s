@@ -49,6 +49,7 @@ object GeoShapeQueryBodyFn {
         builder.endObject()
     }
 
+    q.strategy.map(_.getClass.getSimpleName.toLowerCase.stripSuffix("$")).foreach(builder.field("strategy", _))
     q.relation.map(_.getClass.getSimpleName.toLowerCase.stripSuffix("$")).foreach(builder.field("relation", _))
     q.ignoreUnmapped.foreach(builder.field("ignore_unmapped", _))
     q.boost.foreach(builder.field("boost", _))
