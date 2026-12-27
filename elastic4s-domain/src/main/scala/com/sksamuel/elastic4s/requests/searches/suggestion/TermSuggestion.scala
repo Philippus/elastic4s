@@ -2,6 +2,8 @@ package com.sksamuel.elastic4s.requests.searches.suggestion
 
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 
+import scala.annotation.nowarn
+
 sealed trait SortBy
 object SortBy {
   case object Score     extends SortBy
@@ -46,11 +48,16 @@ object StringDistance {
   case object NGRAM               extends StringDistance
 }
 
+@nowarn("cat=deprecation")
 case class TermSuggestion(
     name: String,
     fieldname: String,
     text: Option[String] = None,
     accuracy: Option[Double] = None,
+    @deprecated(
+      "Elasticsearch no longer accepts lowercase_terms in the term suggester and it is no longer sent",
+      "9.5.3"
+    )
     lowercaseTerms: Option[Boolean] = None,
     maxEdits: Option[Int] = None,
     maxInspections: Option[Int] = None,
@@ -71,6 +78,7 @@ case class TermSuggestion(
   def maxInspections(maxInspections: Int): TermSuggestion     = copy(maxInspections = maxInspections.some)
   def maxTermFreq(maxTermFreq: Double): TermSuggestion        = copy(maxTermFreq = maxTermFreq.some)
   def minDocFreq(minDocFreq: Double): TermSuggestion          = copy(minDocFreq = minDocFreq.some)
+  @deprecated("Elasticsearch no longer accepts lowercase_terms in the term suggester and it is no longer sent", "9.5.3")
   def lowercaseTerms(lowercaseTerms: Boolean): TermSuggestion = copy(lowercaseTerms = lowercaseTerms.some)
   def minWordLength(minWordLength: Int): TermSuggestion       = copy(minWordLength = minWordLength.some)
   def prefixLength(prefixLength: Int): TermSuggestion         = copy(prefixLength = prefixLength.some)
