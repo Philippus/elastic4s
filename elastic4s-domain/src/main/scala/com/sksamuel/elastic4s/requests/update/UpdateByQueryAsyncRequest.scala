@@ -7,8 +7,10 @@ import com.sksamuel.elastic4s.requests.common.{Preference, RefreshPolicy, Slice,
 import com.sksamuel.elastic4s.requests.script.Script
 import com.sksamuel.elastic4s.requests.searches.queries.Query
 
+import scala.annotation.nowarn
 import scala.concurrent.duration.FiniteDuration
 
+@nowarn("cat=deprecation&msg=value size")
 case class UpdateByQueryAsyncRequest(
     indexes: Indexes,
     query: Query,
@@ -26,10 +28,12 @@ case class UpdateByQueryAsyncRequest(
     slice: Option[Slice] = None,
     timeout: Option[FiniteDuration] = None,
     shouldStoreResult: Option[Boolean] = None,
+    @deprecated("Elasticsearch rejects size for update by query and it is not sent, use maxDocs instead", "9.5.3")
     size: Option[Int] = None,
     indicesOptions: Option[IndicesOptionsRequest] = None,
     routing: Option[String] = None,
-    preference: Option[String] = None
+    preference: Option[String] = None,
+    maxDocs: Option[Int] = None
 ) extends BaseUpdateByQueryRequest {
 
   def proceedOnConflicts(proceedOnConflicts: Boolean): UpdateByQueryAsyncRequest =
@@ -65,7 +69,10 @@ case class UpdateByQueryAsyncRequest(
 
   def timeout(timeout: FiniteDuration): UpdateByQueryAsyncRequest = copy(timeout = timeout.some)
 
+  @deprecated("Elasticsearch rejects size for update by query and it is not sent, use maxDocs instead", "9.5.3")
   def size(size: Int): UpdateByQueryAsyncRequest = copy(size = size.some)
+
+  def maxDocs(maxDocs: Int): UpdateByQueryAsyncRequest = copy(maxDocs = maxDocs.some)
 
   def script(script: Script): UpdateByQueryAsyncRequest = copy(script = script.some)
   def script(source: String): UpdateByQueryAsyncRequest = script(Script(source))

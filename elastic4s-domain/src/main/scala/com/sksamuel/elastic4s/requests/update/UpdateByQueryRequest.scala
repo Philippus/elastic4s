@@ -7,6 +7,7 @@ import com.sksamuel.elastic4s.requests.searches.queries.Query
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 import com.sksamuel.elastic4s.requests.admin.IndicesOptionsRequest
 
+import scala.annotation.nowarn
 import scala.concurrent.duration.FiniteDuration
 
 trait BaseUpdateByQueryRequest {
@@ -44,6 +45,8 @@ trait BaseUpdateByQueryRequest {
 
   val size: Option[Int]
 
+  val maxDocs: Option[Int]
+
   val waitForCompletion: Option[Boolean]
 
   val indicesOptions: Option[IndicesOptionsRequest]
@@ -52,6 +55,7 @@ trait BaseUpdateByQueryRequest {
 
   val preference: Option[String]
 }
+@nowarn("cat=deprecation&msg=value size")
 case class UpdateByQueryRequest(
     indexes: Indexes,
     query: Query,
@@ -71,10 +75,12 @@ case class UpdateByQueryRequest(
     slice: Option[Slice] = None,
     timeout: Option[FiniteDuration] = None,
     shouldStoreResult: Option[Boolean] = None,
+    @deprecated("Elasticsearch rejects size for update by query and it is not sent, use maxDocs instead", "9.5.3")
     size: Option[Int] = None,
     indicesOptions: Option[IndicesOptionsRequest] = None,
     routing: Option[String] = None,
-    preference: Option[String] = None
+    preference: Option[String] = None,
+    maxDocs: Option[Int] = None
 ) extends BaseUpdateByQueryRequest {
 
   def proceedOnConflicts(proceedOnConflicts: Boolean): UpdateByQueryRequest =
@@ -113,7 +119,10 @@ case class UpdateByQueryRequest(
 
   def timeout(timeout: FiniteDuration): UpdateByQueryRequest = copy(timeout = timeout.some)
 
+  @deprecated("Elasticsearch rejects size for update by query and it is not sent, use maxDocs instead", "9.5.3")
   def size(size: Int): UpdateByQueryRequest = copy(size = size.some)
+
+  def maxDocs(maxDocs: Int): UpdateByQueryRequest = copy(maxDocs = maxDocs.some)
 
   def script(script: Script): UpdateByQueryRequest = copy(script = script.some)
   def script(source: String): UpdateByQueryRequest = script(Script(source))
