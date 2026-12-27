@@ -21,7 +21,7 @@ trait ExplainHandlers {
       request.routing.map(_.toString).foreach(params.put("routing", _))
       request.parent.map(_.toString).foreach(params.put("parent", _))
       request.preference.map(_.toString).foreach(params.put("preference", _))
-      request.lenient.map(_.toString).foreach(params.put("lenient", _))
+      request.fetchSource.map(_.toString).foreach(params.put("_source", _))
 
       val body   = ExplainBodyFn(request).string
       val entity = HttpEntity(body, "application/json")

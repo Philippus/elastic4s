@@ -78,6 +78,7 @@ trait UpdateHandlers {
       request.ifPrimaryTerm.map(_.toString).foreach(params.put("if_primary_term", _))
       request.ifSeqNo.map(_.toString).foreach(params.put("if_seq_no", _))
       request.waitForActiveShards.foreach(params.put("wait_for_active_shards", _))
+      request.timeout.filter(_.isFinite).map(_.toMillis.toString + "ms").foreach(params.put("timeout", _))
       request.includeSourceOnError.foreach(v => params.put("include_source_on_error", v.toString))
 
       val body   = UpdateBuilderFn(request)
@@ -110,6 +111,8 @@ trait UpdateHandlers {
         if (s == Slicing.AutoSlices) params.put("slices", Slicing.AutoSlicesValue) else params.put("slices", s)
       )
       request.preference.foreach(params.put("preference", _))
+      request.pipeline.foreach(params.put("pipeline", _))
+      request.size.foreach(params.put("max_docs", _))
 
       request.indicesOptions.foreach { opts =>
         IndicesOptionsParams(opts).foreach { case (key, value) => params.put(key, value) }
