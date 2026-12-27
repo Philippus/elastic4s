@@ -50,7 +50,7 @@ case class PatternTokenizer(override val name: String, pattern: String = "\\W+",
     if (flags.nonEmpty)
       b.field("flags", flags)
     b.field("pattern", pattern)
-    if (group > 0)
+    if (group != -1)
       b.field("group", group)
     b.endObject()
   }
@@ -65,7 +65,7 @@ case class KeywordTokenizer(override val name: String, bufferSize: Int = 256) ex
   override def build: XContentBuilder = {
     val b = XContentFactory.jsonBuilder()
     b.field("type", "keyword")
-    b.field("bufferSize", bufferSize)
+    b.field("buffer_size", bufferSize)
   }
 
   def bufferSize(bufferSize: Int): KeywordTokenizer = copy(bufferSize = bufferSize)
@@ -129,7 +129,7 @@ case class PathHierarchyTokenizer(
     b.field("type", "path_hierarchy")
     b.field("delimiter", delimiter.toString)
     b.field("replacement", replacement.toString)
-    if (bufferSize > 1024) b.field("buffer_size", bufferSize)
+    if (bufferSize != 1024) b.field("buffer_size", bufferSize)
     if (reverse) b.field("reverse", reverse)
     if (skip > 0) b.field("skip", skip)
     b.endObject()

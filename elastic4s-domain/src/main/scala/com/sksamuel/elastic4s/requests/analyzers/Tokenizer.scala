@@ -80,7 +80,7 @@ case class PatternTokenizer(override val name: String, pattern: String = "\\W+",
     if (flags.nonEmpty)
       source.field("flags", flags)
     source.field("pattern", pattern)
-    if (group > 0)
+    if (group != -1)
       source.field("group", group)
   }
 
@@ -98,7 +98,7 @@ case class PatternTokenizer(override val name: String, pattern: String = "\\W+",
 case class KeywordTokenizer(override val name: String, bufferSize: Int = 256) extends CustomizedTokenizer(name) {
   override def build(source: XContentBuilder): Unit = {
     source.field("type", "keyword")
-    source.field("bufferSize", bufferSize)
+    source.field("buffer_size", bufferSize)
   }
 
   @deprecated("use new analysis package", "7.7.0")
@@ -158,7 +158,7 @@ case class PathHierarchyTokenizer(
     source.field("type", "path_hierarchy")
     source.field("delimiter", delimiter.toString)
     source.field("replacement", replacement.toString)
-    if (bufferSize > 1024) source.field("buffer_size", bufferSize)
+    if (bufferSize != 1024) source.field("buffer_size", bufferSize)
     if (reverse) source.field("reverse", reverse)
     if (skip > 0) source.field("skip", skip)
   }

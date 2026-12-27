@@ -23,6 +23,7 @@ object HighlightBuilderFn {
     highlight.options.highlightQuery.map(QueryBuilderFn.apply).foreach { highlight =>
       builder.rawField("highlight_query", highlight)
     }
+    highlight.options.highlightFilter.foreach(builder.field("highlight_filter", _))
     if (highlight.options.matchedFields.nonEmpty)
       builder.array("matched_fields", highlight.options.matchedFields.toArray)
     highlight.options.noMatchSize.foreach(builder.field("no_match_size", _))

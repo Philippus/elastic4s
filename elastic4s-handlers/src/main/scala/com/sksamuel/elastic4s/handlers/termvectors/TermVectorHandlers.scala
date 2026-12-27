@@ -38,10 +38,20 @@ trait TermVectorHandlers {
       request.maxWordLength.foreach(builder.field("max_word_length", _))
       builder.endObject()
 
+      if (request.perFieldAnalyzer.nonEmpty) {
+        builder.startObject("per_field_analyzer")
+        request.perFieldAnalyzer.foreach { case (field, analyzer) => builder.field(field, analyzer) }
+        builder.endObject()
+      }
+
       builder.endObject()
 
       val params = scala.collection.mutable.Map.empty[String, Any]
       request.realtime.foreach(params.put("realtime", _))
+      request.routing.foreach(params.put("routing", _))
+      request.preference.foreach(params.put("preference", _))
+      request.version.foreach(params.put("version", _))
+      request.versionType.foreach(params.put("version_type", _))
 
       ElasticRequest("GET", endpoint, params.toMap, HttpEntity(builder.string, "application/json"))
     }
@@ -81,6 +91,16 @@ trait TermVectorHandlers {
         r.minWordLength.foreach(builder.field("min_word_length", _))
         r.maxWordLength.foreach(builder.field("max_word_length", _))
         builder.endObject()
+
+        if (r.perFieldAnalyzer.nonEmpty) {
+          builder.startObject("per_field_analyzer")
+          r.perFieldAnalyzer.foreach { case (field, analyzer) => builder.field(field, analyzer) }
+          builder.endObject()
+        }
+
+        r.routing.foreach(builder.field("routing", _))
+        r.version.foreach(builder.field("version", _))
+        r.versionType.foreach(builder.field("version_type", _))
 
         builder.endObject()
 
