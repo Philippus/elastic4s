@@ -9,6 +9,7 @@
             "text": "clocks by culdpaly",
             "term": {
                 "field": "names",
+                "accuracy": 0.6,
                 "max_edits": 2,
                 "shard_size": 2,
                 "suggest_mode": "popular"
