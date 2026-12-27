@@ -33,6 +33,18 @@ object GeoBoundingBoxQueryBodyFn {
         builder.field("bottom_right", bottomright)
     }
 
+    q.cornersOGC.foreach {
+      case (bottomLeft, topRight) =>
+        builder.startObject("bottom_left")
+        builder.field("lat", bottomLeft.lat)
+        builder.field("lon", bottomLeft.long)
+        builder.endObject()
+        builder.startObject("top_right")
+        builder.field("lat", topRight.lat)
+        builder.field("lon", topRight.long)
+        builder.endObject()
+    }
+
     builder.endObject().endObject().endObject()
   }
 }
