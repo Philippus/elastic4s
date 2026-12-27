@@ -1,6 +1,8 @@
 package com.sksamuel.elastic4s.requests.searches.aggs
 
+import com.sksamuel.elastic4s.handlers.script.ScriptBuilderFn
 import com.sksamuel.elastic4s.json.{XContentBuilder, XContentFactory}
+import com.sksamuel.elastic4s.requests.script.ScriptType
 import com.sksamuel.elastic4s.requests.searches.DateHistogramInterval
 import com.sksamuel.elastic4s.requests.searches.aggs.builders.{
   AdjacencyMatrixAggregationBuilder,
@@ -210,7 +212,14 @@ object BucketScriptPipelineAggBuilder {
     builder.endObject()
     agg.format.foreach(builder.field("format", _))
     agg.gapPolicy.foreach(policy => builder.field("gap_policy", policy.toString.toLowerCase))
-    builder.field("script", agg.script.script)
+    val script  = agg.script
+    if (
+      script.scriptType == ScriptType.Source && script.lang.isEmpty && script.params.isEmpty &&
+      script.paramsRaw.isEmpty && script.options.isEmpty
+    )
+      builder.field("script", script.script)
+    else
+      builder.rawField("script", ScriptBuilderFn(script))
     builder.endObject()
     AggMetaDataFn(agg, builder)
     builder.endObject()
