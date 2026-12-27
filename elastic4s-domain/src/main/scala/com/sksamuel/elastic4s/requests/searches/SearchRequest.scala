@@ -15,8 +15,10 @@ import com.sksamuel.elastic4s.requests.searches.sort.{FieldSort, Sort}
 import com.sksamuel.elastic4s.requests.searches.suggestion.Suggestion
 import com.sksamuel.elastic4s.requests.searches.term.TermQuery
 
+import scala.annotation.nowarn
 import scala.concurrent.duration.{Duration, FiniteDuration}
 
+@nowarn("cat=deprecation")
 case class SearchRequest(
     indexes: Indexes,
     aggs: Seq[AbstractAggregation] = Nil,
@@ -33,6 +35,10 @@ case class SearchRequest(
     rescorers: Seq[Rescore] = Nil,
     trackScores: Option[Boolean] = None,
     indicesOptions: Option[IndicesOptionsRequest] = None,
+    @deprecated(
+      "inners is never sent to Elasticsearch, which has no top-level inner_hits search key; use inner hits on a nested, has_child or has_parent query or on collapse",
+      "9.5.3"
+    )
     inners: Seq[InnerHit] = Nil,
     indexBoosts: Seq[(String, Double)] = Nil,
     keepAlive: Option[String] = None,
@@ -79,8 +85,16 @@ case class SearchRequest(
 
   def bool(block: => BoolQuery): SearchRequest = query(block)
 
+  @deprecated(
+    "inners is never sent to Elasticsearch, which has no top-level inner_hits search key; use inner hits on a nested, has_child or has_parent query or on collapse",
+    "9.5.3"
+  )
   def inner(first: InnerHit, rest: InnerHit*): SearchRequest = inner(first +: rest)
 
+  @deprecated(
+    "inners is never sent to Elasticsearch, which has no top-level inner_hits search key; use inner hits on a nested, has_child or has_parent query or on collapse",
+    "9.5.3"
+  )
   def inner(inners: Iterable[InnerHit]): SearchRequest = copy(inners = inners.toSeq)
 
   def searchAfter(values: Seq[Any]): SearchRequest = copy(searchAfter = values)
