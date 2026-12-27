@@ -41,11 +41,21 @@ object HighlightBuilderFn {
     }
 
     if (highlight.fields.nonEmpty) {
-      builder.startObject("fields")
-      highlight.fields.foreach { field =>
-        builder.rawField(field.field, HighlightFieldBuilderFn(field))
+      if (highlight.options.useExplicitFieldOrder.contains(true)) {
+        builder.startArray("fields")
+        highlight.fields.foreach { field =>
+          builder.startObject()
+          builder.rawField(field.field, HighlightFieldBuilderFn(field))
+          builder.endObject()
+        }
+        builder.endArray()
+      } else {
+        builder.startObject("fields")
+        highlight.fields.foreach { field =>
+          builder.rawField(field.field, HighlightFieldBuilderFn(field))
+        }
+        builder.endObject()
       }
-      builder.endObject()
     }
 
     highlight.options.options.foreach(options => options.foreach { case (k, v) => builder.autofield(k, v) })
