@@ -15,4 +15,15 @@ class TermSuggestionBuilderFnTest extends AnyFunSuite with Matchers {
     TermSuggestionBuilderFn(suggestion).string shouldBe
       """{"text":"culdpaly","term":{"field":"names","max_edits":2}}"""
   }
+
+  test("term suggestion writes accuracy") {
+    val suggestion = TermSuggestion("s", "names").text("culdpaly").accuracy(0.6)
+    TermSuggestionBuilderFn(suggestion).string shouldBe
+      """{"text":"culdpaly","term":{"field":"names","accuracy":0.6}}"""
+  }
+
+  test("term suggestion does not write accuracy when it is not set") {
+    TermSuggestionBuilderFn(TermSuggestion("s", "names").text("culdpaly")).string shouldBe
+      """{"text":"culdpaly","term":{"field":"names"}}"""
+  }
 }

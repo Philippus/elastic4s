@@ -14,6 +14,7 @@ object TermSuggestionBuilderFn {
     builder.startObject("term")
     builder.field("field", term.fieldname)
     term.analyzer.foreach(builder.field("analyzer", _))
+    term.accuracy.foreach(builder.field("accuracy", _))
     term.maxEdits.foreach(builder.field("max_edits", _))
     term.minWordLength.foreach(builder.field("min_word_length", _))
     term.maxInspections.foreach(builder.field("max_inspections", _))
