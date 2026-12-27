@@ -98,7 +98,7 @@ case class PatternTokenizer(override val name: String, pattern: String = "\\W+",
 case class KeywordTokenizer(override val name: String, bufferSize: Int = 256) extends CustomizedTokenizer(name) {
   override def build(source: XContentBuilder): Unit = {
     source.field("type", "keyword")
-    source.field("bufferSize", bufferSize)
+    source.field("buffer_size", bufferSize)
   }
 
   @deprecated("use new analysis package", "7.7.0")
