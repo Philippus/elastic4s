@@ -14,6 +14,7 @@ object FuzzyQueryBodyFn {
     q.prefixLength.foreach(builder.field("prefix_length", _))
     q.transpositions.foreach(builder.field("transpositions", _))
     q.fuzziness.foreach(builder.field("fuzziness", _))
+    q.rewrite.foreach(builder.field("rewrite", _))
     q.boost.foreach(builder.field("boost", _))
     q.queryName.foreach(builder.field("_name", _))
     builder.endObject()

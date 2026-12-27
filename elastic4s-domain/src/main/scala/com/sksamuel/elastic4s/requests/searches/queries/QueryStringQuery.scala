@@ -33,6 +33,7 @@ case class QueryStringQuery(
     quoteFieldSuffix: Option[String] = None,
     queryName: Option[String] = None,
     rewrite: Option[String] = None,
+    @deprecated("split_on_whitespace is not supported by Elasticsearch and is no longer sent", "9.5.3")
     splitOnWhitespace: Option[Boolean] = None,
     tieBreaker: Option[Double] = None,
     `type`: Option[MultiMatchQueryBuilderType] = None,
@@ -49,6 +50,7 @@ case class QueryStringQuery(
 
   def asfields(fields: String*): QueryStringQuery = copy(fields = fields.map(f => (f, None)))
 
+  @deprecated("split_on_whitespace is not supported by Elasticsearch and is no longer sent", "9.5.3")
   def splitOnWhitespace(splitOnWhitespace: Boolean): QueryStringQuery =
     copy(splitOnWhitespace = splitOnWhitespace.some)
 

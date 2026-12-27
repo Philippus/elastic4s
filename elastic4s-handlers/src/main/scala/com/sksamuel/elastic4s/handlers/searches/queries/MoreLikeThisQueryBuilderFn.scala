@@ -62,6 +62,7 @@ object MoreLikeThisQueryBuilderFn {
     q.analyzer.foreach(builder.field("analyzer", _))
     q.minShouldMatch.foreach(builder.field("minimum_should_match", _))
     q.boostTerms.foreach(builder.field("boost_terms", _))
+    q.failOnUnsupportedField.foreach(builder.field("fail_on_unsupported_field", _))
     q.include.foreach(builder.field("include", _))
     q.boost.foreach(builder.field("boost", _))
     q.queryName.foreach(builder.field("_name", _))
