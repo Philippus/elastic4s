@@ -9,7 +9,6 @@ object GeoBoundingBoxQueryBodyFn {
   def apply(q: GeoBoundingBoxQuery): XContentBuilder = {
     val builder = XContentFactory.jsonBuilder().startObject("geo_bounding_box")
 
-    q.geoExecType.map(EnumConversions.geoExecType).foreach(builder.field("type", _))
     q.ignoreUnmapped.foreach(builder.field("ignore_unmapped", _))
     q.validationMethod.map(EnumConversions.geoValidationMethod).foreach(builder.field("validation_method", _))
     q.queryName.foreach(builder.field("_name", _))
