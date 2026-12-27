@@ -112,7 +112,7 @@ trait UpdateHandlers {
       )
       request.preference.foreach(params.put("preference", _))
       request.pipeline.foreach(params.put("pipeline", _))
-      request.size.foreach(params.put("max_docs", _))
+      request.maxDocs.foreach(params.put("max_docs", _))
 
       request.indicesOptions.foreach { opts =>
         IndicesOptionsParams(opts).foreach { case (key, value) => params.put(key, value) }

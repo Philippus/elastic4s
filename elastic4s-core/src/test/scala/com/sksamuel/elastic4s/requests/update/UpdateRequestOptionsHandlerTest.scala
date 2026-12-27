@@ -6,8 +6,10 @@ import com.sksamuel.elastic4s.requests.searches.queries.matches.MatchAllQuery
 import org.scalatest.flatspec.AnyFlatSpec
 import org.scalatest.matchers.should.Matchers
 
+import scala.annotation.nowarn
 import scala.concurrent.duration.*
 
+@nowarn("cat=deprecation")
 class UpdateRequestOptionsHandlerTest extends AnyFlatSpec with Matchers with UpdateHandlers {
 
   "UpdateHandler" should "send timeout in milliseconds" in {
@@ -22,18 +24,17 @@ class UpdateRequestOptionsHandlerTest extends AnyFlatSpec with Matchers with Upd
     )
   }
 
-  "SyncUpdateByQueryHandler" should "send pipeline and map size to max_docs" in {
+  "SyncUpdateByQueryHandler" should "send pipeline and max_docs" in {
     val params = SyncUpdateByQueryHandler.build(
-      UpdateByQueryRequest("idx", MatchAllQuery(), pipeline = Some("p1")).size(10)
+      UpdateByQueryRequest("idx", MatchAllQuery(), pipeline = Some("p1")).maxDocs(10)
     ).params
     params should contain("pipeline" -> "p1")
     params should contain("max_docs" -> "10")
-    params should not contain key("size")
   }
 
-  "AsyncUpdateByQueryHandler" should "send pipeline and map size to max_docs" in {
+  "AsyncUpdateByQueryHandler" should "send pipeline and max_docs" in {
     val params = AsyncUpdateByQueryHandler.build(
-      UpdateByQueryAsyncRequest("idx", MatchAllQuery(), pipeline = Some("p1")).size(10)
+      UpdateByQueryAsyncRequest("idx", MatchAllQuery(), pipeline = Some("p1")).maxDocs(10)
     ).params
     params should contain("pipeline" -> "p1")
     params should contain("max_docs" -> "10")
@@ -43,5 +44,14 @@ class UpdateRequestOptionsHandlerTest extends AnyFlatSpec with Matchers with Upd
     val params = AsyncUpdateByQueryHandler.build(UpdateByQueryAsyncRequest("idx", MatchAllQuery())).params
     params should not contain key("pipeline")
     params should not contain key("max_docs")
+  }
+
+  it should "not send the deprecated size, which Elasticsearch rejects" in {
+    val sync  = SyncUpdateByQueryHandler.build(UpdateByQueryRequest("idx", MatchAllQuery()).size(10)).params
+    val async = AsyncUpdateByQueryHandler.build(UpdateByQueryAsyncRequest("idx", MatchAllQuery()).size(10)).params
+    sync should not contain key("size")
+    sync should not contain key("max_docs")
+    async should not contain key("size")
+    async should not contain key("max_docs")
   }
 }
