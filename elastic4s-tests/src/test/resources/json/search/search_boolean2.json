@@ -38,7 +38,8 @@
             ],
             "boost": 2.4,
             "_name": "booly",
-            "minimum_should_match": "2"
+            "minimum_should_match": "2",
+            "adjust_pure_negative": false
         }
     },
     "size": 5
