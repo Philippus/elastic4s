@@ -22,7 +22,8 @@ case class LongField(
     meta: Map[String, String] = Map.empty,
     timeSeriesDimension: Option[Boolean] = None,
     timeSeriesMetric: Option[String] = None,
-    fields: List[ElasticField] = Nil
+    fields: List[ElasticField] = Nil,
+    indexTerms: Option[Boolean] = None
 ) extends NumberField[Long] {
   override def `type`: String = LongField.`type`
 }
