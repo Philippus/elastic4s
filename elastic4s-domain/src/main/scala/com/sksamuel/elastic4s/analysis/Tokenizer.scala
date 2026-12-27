@@ -65,7 +65,7 @@ case class KeywordTokenizer(override val name: String, bufferSize: Int = 256) ex
   override def build: XContentBuilder = {
     val b = XContentFactory.jsonBuilder()
     b.field("type", "keyword")
-    b.field("bufferSize", bufferSize)
+    b.field("buffer_size", bufferSize)
   }
 
   def bufferSize(bufferSize: Int): KeywordTokenizer = copy(bufferSize = bufferSize)
