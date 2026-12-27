@@ -4,14 +4,18 @@ import com.sksamuel.elastic4s.requests.searches.GeoPoint
 import com.sksamuel.elastic4s.requests.searches.queries.Query
 import com.sksamuel.elastic4s.ext.OptionImplicits.*
 
+import scala.annotation.nowarn
+
 case class Corners(top: Double, left: Double, bottom: Double, right: Double)
 
+@nowarn("cat=deprecation")
 case class GeoBoundingBoxQuery(
     field: String,
     corners: Option[Corners] = None,
     geohash: Option[(String, String)] = None,
     cornersOGC: Option[(GeoPoint, GeoPoint)] = None,
     queryName: Option[String] = None,
+    @deprecated("Elasticsearch no longer accepts type on geo_bounding_box queries and it is not sent", "9.5.3")
     geoExecType: Option[GeoExecType] = None,
     validationMethod: Option[GeoValidationMethod] = None,
     ignoreUnmapped: Option[Boolean] = None
@@ -37,7 +41,9 @@ case class GeoBoundingBoxQuery(
   def withCornersOGC(bottomLeft: GeoPoint, topRight: GeoPoint): GeoBoundingBoxQuery =
     copy(cornersOGC = Some(bottomLeft, topRight))
 
+  @deprecated("Elasticsearch no longer accepts type on geo_bounding_box queries and it is not sent", "9.5.3")
   def `type`(geoExecType: GeoExecType): GeoBoundingBoxQuery   = withType(geoExecType)
+  @deprecated("Elasticsearch no longer accepts type on geo_bounding_box queries and it is not sent", "9.5.3")
   def withType(geoExecType: GeoExecType): GeoBoundingBoxQuery = copy(geoExecType = geoExecType.some)
 
   def ignoreUnmapped(ignore: Boolean): GeoBoundingBoxQuery     = withIgnoreUnmapped(ignore)

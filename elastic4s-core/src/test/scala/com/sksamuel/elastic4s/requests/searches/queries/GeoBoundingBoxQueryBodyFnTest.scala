@@ -7,6 +7,9 @@ import org.scalatest.GivenWhenThen
 import org.scalatest.funsuite.AnyFunSuite
 import org.scalatest.matchers.should.Matchers
 
+import scala.annotation.nowarn
+
+@nowarn("cat=deprecation")
 class GeoBoundingBoxQueryBodyFnTest extends AnyFunSuite with Matchers with GivenWhenThen {
 
   test("Should correctly build geo box search with top_left and bottom_right corners") {
@@ -59,7 +62,7 @@ class GeoBoundingBoxQueryBodyFnTest extends AnyFunSuite with Matchers with Given
     queryBody.string shouldEqual buildBasicGeoBoxQuery()
   }
 
-  test("Should correctly handle `type`") {
+  test("Should not write `type`, which Elasticsearch no longer accepts") {
     Given("some geo bouding box query with type specified")
     val geoQuery = GeoBoundingBoxQuery("locationField")
       .withCorners(
@@ -76,7 +79,6 @@ class GeoBoundingBoxQueryBodyFnTest extends AnyFunSuite with Matchers with Given
     queryBody.string shouldEqual """
                                      |{
                                      |  "geo_bounding_box": {
-                                     |    "type": "memory",
                                      |    "locationField": {
                                      |      "top_left": {
                                      |        "lat": 1.1,
