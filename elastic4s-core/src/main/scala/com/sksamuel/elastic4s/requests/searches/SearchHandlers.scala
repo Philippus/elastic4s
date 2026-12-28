@@ -97,6 +97,7 @@ trait SearchHandlers {
       }
 
       request.typedKeys.map(_.toString).foreach(params.put("typed_keys", _))
+      request.includeNamedQueriesScore.map(_.toString).foreach(params.put("include_named_queries_score", _))
 
       val body = request.source.getOrElse(SearchBodyBuilderFn(request, customAggregationHandler).string)
       ElasticRequest("POST", endpoint, params.toMap, HttpEntity(body, "application/json"))

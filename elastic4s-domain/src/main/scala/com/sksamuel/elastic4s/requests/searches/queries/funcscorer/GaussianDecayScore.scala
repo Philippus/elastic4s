@@ -11,7 +11,8 @@ case class GaussianDecayScore(
     decay: Option[Double] = None,
     weight: Option[Double] = None,
     multiValueMode: Option[MultiValueMode] = None,
-    override val filter: Option[Query] = None
+    override val filter: Option[Query] = None,
+    override val name: Option[String] = None
 ) extends ScoreFunction {
 
   def multiValueMode(multiValueMode: MultiValueMode): GaussianDecayScore =
@@ -21,4 +22,5 @@ case class GaussianDecayScore(
   def decay(decay: Double): GaussianDecayScore   = copy(decay = decay.some)
   def offset(offset: Any): GaussianDecayScore    = copy(offset = offset.some)
   def filter(filter: Query): GaussianDecayScore  = copy(filter = filter.some)
+  def name(name: String): GaussianDecayScore     = copy(name = name.some)
 }

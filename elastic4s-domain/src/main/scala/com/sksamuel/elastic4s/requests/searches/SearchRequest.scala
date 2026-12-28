@@ -68,7 +68,8 @@ case class SearchRequest(
     ext: Map[String, Any] = Map.empty,
     knn: Option[Knn] = None,
     multipleKnn: Seq[Knn] = Nil,
-    pit: Option[Pit] = None
+    pit: Option[Pit] = None,
+    includeNamedQueriesScore: Option[Boolean] = None
 ) {
 
   /** Adds a single string query to this search
@@ -310,6 +311,8 @@ case class SearchRequest(
   def collapse(collapse: CollapseRequest): SearchRequest = copy(collapse = collapse.some)
 
   def typedKeys(enabled: Boolean): SearchRequest = copy(typedKeys = enabled.some)
+
+  def includeNamedQueriesScore(enabled: Boolean): SearchRequest = copy(includeNamedQueriesScore = enabled.some)
 
   def runtimeMappings(mappings: RuntimeMapping*): SearchRequest = runtimeMappings(mappings)
 
