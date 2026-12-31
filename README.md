@@ -85,7 +85,7 @@ libraryDependencies ++= Seq(
 
 The basic usage is that you create an instance of a client and then invoke the `execute` method with the requests you
 want to perform. The execute method is asynchronous and will return a standard Scala `Future[T]`
-(or use one of the [Alternative executors](#alternative-executors)) where T is the response
+(or use one of the [alternative executors](#executors)) where T is the response
 type appropriate for your request type. For example a _search_ request will return a response of type `SearchResponse`
 which contains the results of the search.
 
